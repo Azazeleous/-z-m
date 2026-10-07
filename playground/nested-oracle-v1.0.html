@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azazeleous • Nested Oracle v1.0</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #080810;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+            color: #e2e8f0;
+        }
+
+        #artCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            z-index: 1;
+        }
+
+        /* Glassmorphic control panel */
+        .control-panel {
+            position: absolute;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+
+            z-index: 10;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px rgba(255, 255, 255, 0.08) solid;
+            border-radius: 16px;
+            padding: 16px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            width: calc(100% - 32px);
+            max-width: 680px;
+            transition: opacity 0.3s ease;
+        }
+
+        .control-group {
+
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #94a3b8;
+            font-weight: 600;
+        }
+
+        select, input[type="range"] {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #f8fafc;
+            padding: 8px 12px;
+            border-radius: 8px;
+
+            font-size: 14px;
+            outline: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        select:focus, input[type="range"]:focus {
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 120px;
+            height: 6px;
+            background: rgba(30, 41, 59, 0.8);
+            padding: 0;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+
+            -webkit-appearance: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #f8fafc;
+            cursor: pointer;
+        }
+
+        .stats {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            z-index: 10;
+            font-size: 12px;
+            font-family: monospace;
+            color: rgba(255, 255, 255, 0.4);
+            pointer-events: none;
+            background: rgba(0,0,0,0.2);
+            padding: 4px 8px;
+
+            border-radius: 4px;
+        }
+
+        /* Responsive styling for small mobile viewports */
+        @media (max-width: 480px) {
+            .control-panel {
+                bottom: 12px;
+                padding: 12px;
+                gap: 12px;
+            }
+            .control-group {
+                flex: 1 1 calc(50% - 6px);
+            }
+            input[type="range"] {
+                width: 100%;
+            }
+        }
+    
+.overlay{position:relative;z-index:5;width:min(960px,94vw);margin:5vh auto;background:rgba(2,5,15,.68);border:1px solid #647b93;border-radius:26px;padding:24px;box-shadow:0 25px 90px #0008;backdrop-filter:blur(8px)}h1{font-size:clamp(22px,4vw,36px);letter-spacing:.05em}.subtitle{color:#a9b8ce;margin:8px 0 18px}.doll{background:#080c19bb;border:1px solid #43576b;border-radius:20px;padding:18px;margin:12px 0}.doll .doll{border-color:#7466a6;background:#100f21bb}.equation{font:clamp(15px,2.4vw,22px) Georgia,serif;text-align:center;padding:12px;line-height:1.8;color:#d4f9f2}#knot{width:100%;height:180px;display:block}.checks{font:13px monospace;color:#a8dccb;white-space:pre-wrap;overflow-wrap:anywhere}textarea{width:100%;height:120px;background:#060a13;color:#deebfc;padding:12px;border-radius:10px;border:1px solid #465777;font:13px monospace}button{background:#142b39;color:#cffced;border:1px solid #547f8a;border-radius:8px;padding:10px;margin:6px 6px 6px 0;cursor:pointer}button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid #6ff8d0}.small{font-size:12px;color:#a7b7cc;line-height:1.6}summary{cursor:pointer;padding:8px}html,body{height:auto;min-height:100%;overflow:auto}#artCanvas{position:fixed}.control-panel{position:relative;left:auto;transform:none;bottom:auto;margin:20px auto;z-index:8}.stats{position:fixed}footer{position:relative;z-index:8;text-align:center;padding:12px;color:#a3b4c9}@media(max-width:500px){.overlay{padding:12px}.doll{padding:10px}}
+</style>
+</head>
+<body>
+
+
+    <div class="stats" id="fpsDisplay">FPS: --</div>
+    <canvas id="artCanvas"></canvas>
+
+    <main class="overlay"><h1>AZAZELEOUS / NESTED ORACLE</h1><p class="subtitle">Color field → toroidal weave → state transitions → evidence</p><section class="doll"><canvas id="knot" aria-label="Procedural projected torus knot"></canvas><section class="doll"><div class="equation">P<sub>ij</sub>(u) = Pr(S<sub>t+1</sub> = j | S<sub>t</sub> = i, U<sub>t</sub> = u)<br>P<sub>ij</sub> ≥ 0 &nbsp; · &nbsp; ∑<sub>j</sub> P<sub>ij</sub> = 1</div><section class="doll"><div class="equation">d<sub>i</sub> ≥ 0 &nbsp; · &nbsp; ∑<sub>i</sub> d<sub>i</sub> = 1 &nbsp; · &nbsp; dP<sup>π</sup> = d<br>E<sub>d</sub>[R] = ∑<sub>i</sub> d<sub>i</sub>R(i)</div><details open><summary>Pulse / supplied matrix audit</summary><p class="small">Supply JSON with P (square transition matrix), d (distribution), and optionally R (state rewards). P must describe one fixed policy or control. No dataset is prefilled. This checks mathematical consistency; it does not establish measured transition frequencies, ergodicity, policy convergence or real-world stability.</p><textarea id="matrixInput" aria-label="Matrix dataset JSON" placeholder='Required keys: P, d. Optional: R, source.'></textarea><button id="pulse">Pulse</button><button id="exportAudit">Export audit</button><pre class="checks" id="audit" role="status" aria-live="polite">Awaiting supplied dataset. No fabricated probabilities.</pre></details></section></section></section><details><summary>Nested provenance</summary><section class="doll small">GenerativeColorEngine supplies the mathematical color field. Torus geometry is procedural art. The MHTML attachment is a saved search page and visual archive, not an executable mathematics backend. No external telemetry, agent or GitHub ledger is connected. Source hash: 184dc618d9a1240a5f111197f4f643135818fb19fdb25bb4767499615702b7a9</section></details></main>
+<div class="control-panel">
+        <div class="control-group">
+            <label for="paletteSel">Color Mode</label>
+            <select id="paletteSel">
+                <option value="ember">Ember Engine</option>
+                <option value="ion" selected>Ion Engine</option>
+                <option value="nebula">Nebula Engine</option>
+                <option value="cosmic">Cosmic Engine</option>
+            </select>
+        </div>
+
+        <div class="control-group">
+            <label for="speedSlider">Phase Speed</label>
+            <input type="range" id="speedSlider" min="0" max="2" step="0.1" value="0.8">
+        </div>
+
+
+        <div class="control-group">
+            <label for="densitySlider">Wave Complexity</label>
+            <input type="range" id="densitySlider" min="1" max="5" step="0.2" value="2.6">
+        </div>
+
+        <div class="control-group">
+            <label for="renderMode">Style</label>
+            <select id="renderMode">
+                <option value="fluid">Fluid Strands</option>
+                <option value="matrix">Phase Grid</option>
+                <option value="aurora">Aurora Horizon</option>
+            </select>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById("artCanvas");
+        const ctx = canvas.getContext("2d");
+        const paletteSel = document.getElementById("paletteSel");
+
+        const speedSlider = document.getElementById("speedSlider");
+        const densitySlider = document.getElementById("densitySlider");
+        const renderMode = document.getElementById("renderMode");
+        const fpsDisplay = document.getElementById("fpsDisplay");
+
+        let W = window.innerWidth;
+        let H = window.innerHeight;
+        const TAU = Math.PI * 2;
+        let t = 0; let previousTime=performance.now();
+
+        // Custom UI states linked to rendering loop
+        let speedMultiplier = parseFloat(speedSlider.value);
+        let waveComplexity = parseFloat(densitySlider.value);
+
+        // Track frames for diagnostics
+        let lastFrameTime = performance.now();
+        let frameCount = 0;
+        let fps = 0;
+
+
+        function resizeCanvas() {
+            W = window.innerWidth;
+            H = window.innerHeight;
+            canvas.width = W;
+            canvas.height = H;
+        }
+        window.addEventListener("resize", resizeCanvas);
+        resizeCanvas();
+
+        // --- Integrated User Mathematical Engine ---
+
+        function gradientAnchor(p, t){
+            // p=0..1 position along palette
+            // fast “color engine” producing RGB anchors without parsing HSL strings
+            // uses palette type to shape frequencies
+            const kind = paletteSel.value;
+            const k = (kind==="ember") ? 1.2 : (kind==="ion") ? 1.0 : (kind==="nebula") ? 0.9 : 0.8;
+            
+            const rr = 128 + 110*Math.sin(TAU*(t*k + p*0.55 + (kind==="ember"?0.1:0.0)));
+
+            const gg = 128 + 110*Math.sin(TAU*(t*k*1.1 + p*0.65 + (kind==="ion"?0.2:0.45)));
+            const bb = 128 + 110*Math.sin(TAU*(t*k*0.9 + p*0.75 + (kind==="nebula"?0.35:0.65)));
+            
+            return [clamp255(rr), clamp255(gg), clamp255(bb)];
+        }
+
+        function clamp01(x){ return Math.max(0, Math.min(1, x)); }
+        function clamp255(x){ return Math.max(0, Math.min(255, x)); }
+        function lerp(a,b,t){ return a+(b-a)*t; }
+
+        // Parallax input variables
+        let aimX = 0, aimY = 0;
+        let currentX = 0, currentY = 0; // Smoothed rendering positions for easing
+
+        addEventListener("pointermove", (e) => {
+            aimX = (e.clientX / W - 0.5) * 2;
+            aimY = (e.clientY / H - 0.5) * 2;
+        }, {passive: true});
+
+
+        // --- Interactive Mathematical Render Styles ---
+
+        function drawFluidStrands() {
+            const totalLines = 45;
+            ctx.lineWidth = 2;
+            
+            for (let i = 0; i < totalLines; i++) {
+                const normI = i / totalLines;
+                const rgb = gradientAnchor(normI, t * 0.2);
+                ctx.strokeStyle = `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${0.15 + (1 - normI) * 0.25})`;
+
+                ctx.beginPath();
+                for (let x = 0; x <= W; x += 15) {
+                    const normX = x / W;
+                    
+                    // Complex noise wave utilizing the user's parallax inputs
+                    const wave1 = Math.sin(normX * waveComplexity * 3 + t + normI * 2) * 80;
+                    const wave2 = Math.cos(normX * 1.5 - t * 0.7 + normI * TAU) * 40;
+                    
+
+                    // Inject parallax interpolation effect into coordinate distortion
+                    const parallaxY = currentY * 90 * Math.sin(normX * Math.PI + t);
+                    const parallaxX = currentX * 50 * normI;
+
+                    const y = (H * 0.5) + wave1 + wave2 + parallaxY + (normI - 0.5) * (H * 0.5);
+                    
+                    if (x === 0) {
+                        ctx.moveTo(x + parallaxX, y);
+                    } else {
+                        ctx.lineTo(x + parallaxX, y);
+                    }
+                }
+                ctx.stroke();
+            }
+        }
+
+        function drawQuantumGrid() {
+            const columns = 24;
+            const rows = 16;
+
+            const cellW = W / columns;
+            const cellH = H / rows;
+
+            for (let c = 0; c <= columns; c++) {
+                for (let r = 0; r <= rows; r++) {
+                    const normC = c / columns;
+                    const normR = r / rows;
+                    
+                    // Combining spatial coordinates with time for unique palette placements
+                    const colorPos = (normC + normR) * 0.5;
+                    const rgb = gradientAnchor(colorPos, t * 0.15);
+                    
+                    // Distortion calculation utilizing parallax influences
+                    const distX = Math.sin(normR * Math.PI * waveComplexity + t + currentY * 2) * 20;
+                    const distY = Math.cos(normC * Math.PI * waveComplexity + t + currentX * 2) * 20;
+
+                    const posX = c * cellW + distX + (currentX * 15);
+                    const posY = r * cellH + distY + (currentY * 15);
+
+
+                    ctx.fillStyle = `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, 0.45)`;
+                    ctx.beginPath();
+                    ctx.arc(posX, posY, 2.5 + (Math.sin(t + colorPos * 10) * 1.5), 0, TAU);
+                    ctx.fill();
+                }
+            }
+        }
+
+        function drawAuroraHorizon() {
+            const slices = 60;
+            const sliceWidth = W / slices;
+            
+            for (let i = 0; i < slices; i++) {
+                const normI = i / slices;
+                const rgb = gradientAnchor(normI, t * 0.1);
+                
+                // Construct seamless gradient columns
+                const grad = ctx.createLinearGradient(i * sliceWidth, 0, i * sliceWidth, H);
+                grad.addColorStop(0, '#04040c');
+
+                
+                const waveHeightNorm = 0.5 + Math.sin(normI * waveComplexity + t) * 0.2 + (currentY * 0.15);
+                const safeColorStop = clamp01(waveHeightNorm);
+                
+                grad.addColorStop(safeColorStop, `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, 0.3)`);
+                grad.addColorStop(1, '#020205');
+
+                ctx.fillStyle = grad;
+                ctx.fillRect(i * sliceWidth, 0, sliceWidth + 1, H);
+            }
+        }
+
+        // --- Main Simulation Loop ---
+
+        function renderLoop() {
+            // Performance / Diagnostics tracking
+            frameCount++;
+            const now = performance.now();
+            if (now >= lastFrameTime + 1000) {
+
+                fps = Math.round((frameCount * 1000) / (now - lastFrameTime));
+                fpsDisplay.textContent = `FPS: ${fps}`;
+                frameCount = 0;
+                lastFrameTime = now;
+            }
+
+            // Smooth out raw pointer parallax inputs using interpolation
+            currentX = lerp(currentX, aimX, 0.08);
+            currentY = lerp(currentY, aimY, 0.08);
+
+            // Update simulation runtime clock
+            const delta=Math.min((now-previousTime)/1000,0.1); previousTime=now; if(!document.hidden && !matchMedia("(prefers-reduced-motion: reduce)").matches) t += delta * speedMultiplier;
+
+            // Render backgrounds & clear buffers
+            if (renderMode.value === "fluid") {
+                // Persistent translucent trailing clear for motion blur trail aesthetics
+                ctx.fillStyle = "rgba(8, 8, 16, 0.07)";
+                ctx.fillRect(0, 0, W, H);
+                drawFluidStrands();
+
+            } else if (renderMode.value === "matrix") {
+                ctx.fillStyle = "#06060c";
+                ctx.fillRect(0, 0, W, H);
+                drawQuantumGrid();
+            } else if (renderMode.value === "aurora") {
+                ctx.clearRect(0, 0, W, H);
+                drawAuroraHorizon();
+            }
+
+            requestAnimationFrame(renderLoop);
+        }
+
+        // --- Control Panel Input Listeners ---
+
+        speedSlider.addEventListener("input", (e) => {
+            speedMultiplier = parseFloat(e.target.value);
+        });
+
+        densitySlider.addEventListener("input", (e) => {
+
+            waveComplexity = parseFloat(e.target.value);
+        });
+
+        renderMode.addEventListener("change", () => {
+            // Full refresh clear when swapping modes to avoid cross-render artifacts
+            ctx.fillStyle = "#080810";
+            ctx.fillRect(0, 0, W, H);
+        });
+
+        // Initialize frame loop sequence on layout load
+        window.onload = function() {
+            requestAnimationFrame(renderLoop);
+        };
+    </script>
+
+<script>
+(()=>{'use strict';const q=id=>document.getElementById(id),cv=q('knot'),cx=cv.getContext('2d');let phase=0,prev=performance.now(),lastAudit=null;
+function draw(now){const dt=Math.min((now-prev)/1000,.1);prev=now;if(!document.hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches)phase+=dt*.35;const r=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio,2);if(cv.width!==Math.round(r.width*dpr)||cv.height!==Math.round(r.height*dpr)){cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);}cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,r.width,r.height);cx.lineWidth=3;cx.strokeStyle='#88f1e6';cx.shadowColor='#6897fa';cx.shadowBlur=14;cx.beginPath();for(let i=0;i<=600;i++){const a=i/600*Math.PI*2,x=(2+Math.cos(3*a))*Math.cos(2*a),y=(2+Math.cos(3*a))*Math.sin(2*a),z=Math.sin(3*a),xx=x*Math.cos(phase)-z*Math.sin(phase),zz=x*Math.sin(phase)+z*Math.cos(phase),scale=25/(1+zz*.1),px=r.width/2+xx*scale,py=r.height/2+y*scale*.7;i?cx.lineTo(px,py):cx.moveTo(px,py);}cx.stroke();requestAnimationFrame(draw);}requestAnimationFrame(draw);
+function auditDataset(obj){const P=obj.P,d=obj.d,n=Array.isArray(P)?P.length:0,tol=1e-9;if(!n||n>200||!Array.isArray(d)||d.length!==n)throw Error('Provide square P and matching d, with 1–200 states.');const finite=v=>typeof v==='number'&&Number.isFinite(v);for(let i=0;i<n;i++){if(!Array.isArray(P[i])||P[i].length!==n||P[i].some(v=>!finite(v)||v<0))throw Error('P row '+i+' must contain n finite nonnegative values.');if(Math.abs(P[i].reduce((a,b)=>a+b,0)-1)>tol)throw Error('P row '+i+' does not sum to 1.');}if(d.some(v=>!finite(v)||v<0)||Math.abs(d.reduce((a,b)=>a+b,0)-1)>tol)throw Error('d must be finite, nonnegative and sum to 1.');const residual=Math.max(...d.map((v,j)=>Math.abs(P.reduce((sum,row,i)=>sum+d[i]*row[j],0)-v)));let reward=null;if(obj.R!==undefined){if(!Array.isArray(obj.R)||obj.R.length!==n||obj.R.some(v=>!finite(v)))throw Error('R must have n finite rewards.');reward=d.reduce((sum,v,i)=>sum+v*obj.R[i],0);}return{states:n,rowStochastic:true,simplex:true,stationarityResidual:residual,stationaryWithinTolerance:residual<=tol,expectedReward:reward,tolerance:tol,source:typeof obj.source==='string'?obj.source.slice(0,500):'user-supplied dataset; source not independently verified'};}
+q('pulse').onclick=()=>{try{const text=q('matrixInput').value;if(text.length>2000000)throw Error('Dataset exceeds 2 MB.');lastAudit={timestamp:new Date().toISOString(),...auditDataset(JSON.parse(text))};q('audit').textContent=JSON.stringify(lastAudit,null,2);}catch(e){lastAudit=null;q('audit').textContent='Audit rejected: '+e.message;}};
+q('exportAudit').onclick=()=>{if(!lastAudit){q('audit').textContent='Run a successful audit first.';return;}const u=URL.createObjectURL(new Blob([JSON.stringify(lastAudit,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='azazeleous-audit.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};window.auditDataset=auditDataset;
+if(document.modelContext?.registerTool){
+ const lifecycle=new AbortController();window.addEventListener('pagehide',()=>lifecycle.abort(),{once:true});
+ const tool={name:'audit_transition_dataset',title:'Audit transition dataset',description:'Validate a supplied fixed-policy transition matrix and state distribution, update the visible audit and return residuals. Does not certify learning convergence or control stability.',inputSchema:{type:'object',properties:{P:{type:'array',items:{type:'array',items:{type:'number'}}},d:{type:'array',items:{type:'number'}},R:{type:'array',items:{type:'number'}},source:{type:'string'}},required:['P','d'],additionalProperties:false},annotations:{readOnlyHint:false,untrustedContentHint:true},execute(input){const text=JSON.stringify(input);if(text.length>2000000)throw Error('Dataset exceeds 2 MB.');const result={timestamp:new Date().toISOString(),...auditDataset(input)};q('matrixInput').value=text;lastAudit=result;q('audit').textContent=JSON.stringify(result,null,2);return result;}};
+ try{Promise.resolve(document.modelContext.registerTool(tool,{signal:lifecycle.signal})).catch(e=>{q('audit').textContent='WebMCP registration failed: '+e.message;});}catch(e){q('audit').textContent='WebMCP registration failed: '+e.message;}
+}
+
+})();
+</script><footer>v1.0 · computed visuals / explicit evidence boundaries</footer></body>
+</html>
+
+
