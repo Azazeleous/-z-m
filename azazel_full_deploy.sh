@@ -13,7 +13,12 @@ ZIP_FILE="$DOWNLOADS_DIR/azazel_ai_presentation.zip"
 GITHUB_USER="Azazeleous"
 REPO_NAME="-z-m"
 BRANCH="main"
-TOKEN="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"
+# Authentication is provided by gh auth; never embed tokens here.
+command -v gh >/dev/null 2>&1 || { printf "%s
+" "Install GitHub CLI and run gh auth login." >&2; return 1 2>/dev/null || exit 1; }
+gh auth status --hostname github.com >/dev/null 2>&1 || { printf "%s
+" "Run gh auth login --hostname github.com first." >&2; return 1 2>/dev/null || exit 1; }
+gh auth setup-git --hostname github.com || { return 1 2>/dev/null || exit 1; }
 
 mkdir -p "$SYNC_DIR" "$AE/bin" "$AE/logs" "$AE/remedy" "$AE/cloud/NexusDrive" "$DOWNLOADS_DIR"
 
@@ -49,10 +54,10 @@ fi
 cd "$SYNC_DIR" || mkdir -p "$SYNC_DIR" && cd "$SYNC_DIR"
 [ -d ".git" ] || git init
 git remote remove origin 2>/dev/null || true
-git remote add origin "https://$GITHUB_USER:$TOKEN@github.com/$GITHUB_USER/$REPO_NAME.git"
+git remote add origin "https://github.com/$GITHUB_USER/$REPO_NAME.git"
 git config --local user.name "$GITHUB_USER"
 git config --local user.email "user@example.com"
-git config --local credential.protectProtocol false
+git config --local --unset-all credential.protectProtocol 2>/dev/null || true
 
 # ----------------------------------------------------------
 # 4. Commit & push AiPDF files
@@ -71,30 +76,18 @@ fi
 git fetch origin "$BRANCH" 2>/dev/null
 git checkout "$BRANCH" 2>/dev/null || git checkout -b "$BRANCH"
 
-GIT_ASKPASS_SCRIPT=$(mktemp)
-cat > "$GIT_ASKPASS_SCRIPT" <<EOL
-#!/bin/sh
-echo "$TOKEN"
-EOL
-chmod +x "$GIT_ASKPASS_SCRIPT"
 
 _log "Pushing AiPDF files to GitHub..."
-GIT_ASKPASS="$GIT_ASKPASS_SCRIPT" git push origin "$BRANCH" || _log "[!] Push failed"
-rm "$GIT_ASKPASS_SCRIPT"
+git push origin "$BRANCH" || _log "[!] Push failed"
+
 
 # ----------------------------------------------------------
 # 5. Pull back to verify sync
 # ----------------------------------------------------------
-GIT_ASKPASS_SCRIPT=$(mktemp)
-cat > "$GIT_ASKPASS_SCRIPT" <<EOL
-#!/bin/sh
-echo "$TOKEN"
-EOL
-chmod +x "$GIT_ASKPASS_SCRIPT"
 
 _log "Pulling repo back to verify sync..."
-GIT_ASKPASS="$GIT_ASKPASS_SCRIPT" git pull origin "$BRANCH" || _log "[!] Pull failed"
-rm "$GIT_ASKPASS_SCRIPT"
+git pull origin "$BRANCH" || _log "[!] Pull failed"
+
 
 # ----------------------------------------------------------
 # 6. Setup Azazel CLI folder
@@ -106,5 +99,5 @@ TDOC_PATH="$SYNC_DIR/azazel_full_deploy.sh"
 
 _log "Azazel CLI folder ready at $AZAZEL_DIR"
 _log "=== Azazel AiPDF Deploy COMPLETE ==="
-echo "[§] SESSION ALIVE — AiPDF FULL AUTOMATION VERIFIED"
+echo "[§] SESSION ALIVE — inspect logged push/pull results; deployment is not verified by this message."
 
