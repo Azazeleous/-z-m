@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>AZAZEL ⟁ AETHER | Resonance Phase Inlay</title>
+<style>
+:root{color-scheme:dark;--bg:#080817;--panel:#111329;--stroke:#363456;--mag:#f000ee;--cyan:#5ce9ff;--gold:#ffdb41;--txt:#edf1ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -15%,#3a124a 0,transparent 50%),var(--bg);font:14px/1.48 system-ui,sans-serif;color:var(--txt)}header{padding:16px 20px;border-bottom:1px solid var(--stroke);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}h1{font-size:19px;letter-spacing:.11em;margin:0}h1 b{color:var(--mag)}.eyeglyph{display:inline-grid;place-items:center;border-radius:50%;width:43px;height:43px;background:radial-gradient(circle,#031422 0 16%,#5ce9ff 17% 36%,#ecfaff 37% 52%,#142e82 54% 72%,#030612 75%);border:2px solid #6275b3;box-shadow:0 0 17px #ed00c770;position:relative}.eyeglyph:after{content:"⚡";font-size:33px;position:absolute;color:var(--gold);text-shadow:0 0 9px #ffcb38}small,.sub{color:#abb3d1}.wrap{max-width:1450px;margin:auto;display:grid;grid-template-columns:minmax(275px,370px) minmax(0,1fr);gap:14px;padding:14px}.panel{border:1px solid var(--stroke);border-radius:13px;background:#111329e8;padding:16px;min-width:0}.panel h2{font-size:13px;letter-spacing:.12em;color:var(--cyan);margin:0 0 10px;text-transform:uppercase}label{display:block;font-weight:650;margin:12px 0 5px}textarea,input{font:inherit;width:100%;color:var(--txt);background:#080d20;border:1px solid #444668;border-radius:8px;padding:9px}textarea{min-height:95px;resize:vertical}input[type=range]{padding:0;accent-color:var(--mag);cursor:pointer}button{border:1px solid #785f95;color:var(--txt);background:#342449;border-radius:8px;padding:9px 12px;font-weight:700;cursor:pointer}button:hover{border-color:var(--mag)}button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.buttons{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.tag{display:inline-block;margin:3px;padding:4px 7px;background:#191c3c;border:1px solid #373863;border-radius:7px;font-family:monospace;font-size:12px}.plot{position:relative;min-height:430px;padding:0;overflow:hidden;background:radial-gradient(circle,#0b163a,#050610 70%)}canvas{display:block;width:100%;height:470px}.hud{position:absolute;left:15px;top:12px;pointer-events:none;font:12px ui-monospace,monospace;color:var(--cyan);text-shadow:0 0 8px #040513}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.metric{background:#080c1e;padding:12px;border:1px solid var(--stroke);border-radius:9px;overflow-wrap:anywhere}.metric b{display:block;font-size:17px;color:var(--gold)}.metric span{font-size:11px;color:#a7b3d2}a{color:var(--cyan);overflow-wrap:anywhere}#player{margin-top:9px}#player iframe,#player video{width:100%;min-height:190px;aspect-ratio:16/9;border:0;border-radius:9px;background:#050508}details{margin-top:12px;border-top:1px solid var(--stroke);padding-top:10px}summary{cursor:pointer;color:var(--gold)}code{font-size:12px}footer{padding:15px 20px;color:#aaaac7;border-top:1px solid var(--stroke)}@media(max-width:760px){.wrap{grid-template-columns:1fr}.plot{min-height:340px}canvas{height:370px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div style="display:flex;align-items:center;gap:12px"><span class="eyeglyph" aria-hidden="true"></span><div><h1>AZAZEL <b>⟁</b> AETHER</h1><div class="sub">RESONANT OSCILLATORS / SYMPLECTIC PHASE-SPACE INLAY</div></div></div><small id="state">LOCAL COMPUTATION · NO NETWORK INPUT</small></header>
+<main class="wrap">
+<section class="panel" aria-label="Controls">
+<h2>01 / Sentence transformation</h2>
+<label for="phrase">Text → initial conditions</label>
+<textarea id="phrase" maxlength="2000" spellcheck="false">█████ resonant oscillatory systems and symplectic phase-space engines</textarea>
+<div class="buttons"><button id="transform">Transform sentence ⟁</button><button id="pause" aria-pressed="false">Pause</button><button id="reset">Reset trajectory</button></div>
+<div id="tokens" aria-live="polite"></div>
+<label for="coupling">Nearest-neighbor coupling κ <output id="kout">0.45</output></label><input id="coupling" type="range" min="0" max="1.4" step=".05" value=".45">
+<label for="speed">Playback speed <output id="speedout">1.00×</output></label><input id="speed" type="range" min=".25" max="2.0" step=".25" value="1">
+<h2 style="margin-top:24px">02 / HREF · Embedded video</h2>
+<p class="sub">Paste a direct HTTPS .mp4/.webm or YouTube/Vimeo URL. Loading is manual; unsupported URLs remain links.</p>
+<label for="video-url">Media URL</label><input id="video-url" inputmode="url" type="url" placeholder="https://...">
+<div class="buttons"><button id="attach">Create link / embed</button><button id="unload">Unload media</button></div>
+<div id="media-status" aria-live="polite" class="sub">No external media loaded.</div>
+<div id="media-link"></div><div id="player"></div>
+<details><summary>Mathematical contract / provenance</summary><p>For N=7, H = ½ Σ(pᵢ² + ωᵢ²qᵢ²) + κ/2 Σ(qᵢ − qᵢ₊₁)² with periodic neighbors. Force is −∂H/∂q. A kick–drift–kick velocity-Verlet step updates p/2 → q → p/2 at fixed Δt=1/120. Each text token selects deterministic initial q/p and intrinsic frequency. This is a local numerical model, not hardware sensing, semantic AI, or physical verification. κ changes reset the energy baseline. SHA-256 validation is not implied by this page.</p></details>
+</section>
+<section>
+<div class="panel plot"><canvas id="field" aria-label="Computed seven-resonator phase portrait"></canvas><div class="hud" id="hud">PHASE SPACE · q/p · COMPUTED</div></div>
+<div class="metrics"><div class="metric"><span>Hamiltonian H</span><b id="energy">—</b></div><div class="metric"><span>Relative energy drift</span><b id="drift">—</b></div><div class="metric"><span>Integrator steps</span><b id="steps">0</b></div><div class="metric"><span>Nodes</span><b>7</b></div><div class="metric"><span>Solver</span><b>Verlet</b></div><div class="metric"><span>Boundary</span><b>Periodic</b></div></div>
+<p class="sub">Cyan and gold trajectories track computed positions and conjugate momenta; the orbit is not a fabricated sensor measurement. Rendering may slow when this tab is hidden.</p>
+</section>
+</main>
+<footer>AZAZEL / AETHER • Public-safe standalone HTML • No API keys, cookies, telemetry exfiltration or remote scripts • Designed for <a href="https://github.com/Azazeleous/-z-m">Azazeleous/-z-m</a></footer>
+<script>
+"use strict";
+(function(){
+const N=7,DT=1/120,TAU=Math.PI*2;
+const $=id=>document.getElementById(id);
+const c=$("field"),g=c.getContext("2d");
+let q=new Float64Array(N),p=new Float64Array(N),omega=new Float64Array(N),k=0.45,base=1,steps=0,playing=true,acc=0,last=0,traces=Array.from({length:N},()=>[]);
+const colors=["#5ce9ff","#ffe43d","#f000ee","#9fffbc","#ffaa4b","#bb9cff","#68baff"];
+function hash(s){let h=2166136261>>>0;for(const ch of s){h=Math.imul(h^ch.codePointAt(0),16777619)>>>0}return h>>>0}
+function setSentence(){
+ const source=$("phrase").value.trim();const words=source.match(/[\p{L}\p{N}]+/gu)||[];
+ const seeds=words.length?words:["∅"];let html=[];
+ for(let i=0;i<N;i++){let w=seeds[i%seeds.length],h=hash(w+":"+i);omega[i]=.7+(h%1200)/1000;
+ q[i]=(((h>>>5)%2001)/1000-1)*.65;
+ p[i]=(((h>>>15)%2001)/1000-1)*.55;
+ if(i<seeds.length)html.push({word:w,node:i+1});}
+ const t=$("tokens");t.replaceChildren();
+ for(const x of html.slice(0,7)){const el=document.createElement("span");el.className="tag";el.textContent=x.word+" → Ω"+x.node;t.append(el)}
+ traces=Array.from({length:N},()=>[]);steps=0;acc=0;base=energy();
+ $("state").textContent=source?"PHRASE-SEEDED · LOCAL NUMERICAL MODEL":"EMPTY TEXT · DEFAULT SEED";
+ updateReadouts();
+}
+function force(a){
+ const f=new Float64Array(N);
+ for(let i=0;i<N;i++)f[i]=-omega[i]*omega[i]*a[i]-k*(2*a[i]-a[(i+N-1)%N]-a[(i+1)%N]);
+ return f;
+}
+function advance(){
+ const f0=force(q);for(let i=0;i<N;i++){p[i]+=f0[i]*DT/2;q[i]+=p[i]*DT}
+ const f1=force(q);for(let i=0;i<N;i++)p[i]+=f1[i]*DT/2;
+ steps++;
+ if(steps%3===0)for(let i=0;i<N;i++){let t=traces[i];t.push([q[i],p[i]]);if(t.length>360)t.shift()}
+}
+function energy(){
+ let h=0;for(let i=0;i<N;i++){const d=q[i]-q[(i+1)%N];h+=(p[i]*p[i]+omega[i]*omega[i]*q[i]*q[i]+k*d*d)/2}return h;
+}
+function updateReadouts(){
+ const h=energy();$("energy").textContent=h.toFixed(6);
+ $("drift").textContent=(base>1e-12?((h-base)/base*100).toFixed(4)+"%":"0%");
+ $("steps").textContent=steps.toLocaleString("en-US");
+}
+function resize(){
+ const rect=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);c.width=Math.round(rect.width*d);c.height=Math.round(rect.height*d);g.setTransform(d,0,0,d,0,0);
+}
+function draw(){
+ const w=c.clientWidth,h=c.clientHeight;
+ g.clearRect(0,0,w,h);
+ g.fillStyle="#060b1c";g.fillRect(0,0,w,h);
+ const cx=w/2,cy=h/2,scale=Math.min(w,h)*.26;
+ g.strokeStyle="#24405a";g.lineWidth=1;
+ for(let m=-2;m<=2;m++){g.beginPath();g.moveTo(cx+m*scale/2,0);g.lineTo(cx+m*scale/2,h);g.moveTo(0,cy+m*scale/2);g.lineTo(w,cy+m*scale/2);g.stroke()}
+ for(let i=0;i<N;i++){
+  const trail=traces[i];if(trail.length>1){g.beginPath();trail.forEach((point,j)=>{const x=cx+point[0]*scale,y=cy-point[1]*scale;j?g.lineTo(x,y):g.moveTo(x,y)});g.globalAlpha=.65;g.strokeStyle=colors[i];g.lineWidth=1.5;g.stroke();g.globalAlpha=1}
+  const x=cx+q[i]*scale,y=cy-p[i]*scale;g.beginPath();g.arc(x,y,3.5,0,TAU);g.fillStyle=colors[i];g.shadowColor=colors[i];g.shadowBlur=12;g.fill();g.shadowBlur=0;
+ }
+ g.fillStyle="#7e94bd";g.font="12px monospace";g.fillText("q →",w-42,cy-8);g.fillText("p ↑",cx+7,20);
+}
+function frame(now){if(!last)last=now;const elapsed=Math.min((now-last)/1000,.07);last=now;if(playing){acc+=elapsed*Number($("speed").value);let n=0;while(acc>=DT&&n<18){advance();acc-=DT;n++}}draw();if(steps%3===0)updateReadouts();requestAnimationFrame(frame)}
+$("transform").onclick=setSentence;
+$("reset").onclick=setSentence;
+$("pause").onclick=()=>{playing=!playing;$("pause").textContent=playing?"Pause":"Resume";$("pause").setAttribute("aria-pressed",String(!playing))};
+$("coupling").oninput=()=>{k=Number($("coupling").value);$("kout").textContent=k.toFixed(2);traces=Array.from({length:N},()=>[]);base=energy();steps=0;acc=0;updateReadouts()};
+$("speed").oninput=()=>{$("speedout").textContent=Number($("speed").value).toFixed(2)+"×"};
+function clearMedia(){$("player").replaceChildren();$("media-link").replaceChildren();$("media-status").textContent="No external media loaded."}
+$("unload").onclick=clearMedia;
+$("attach").onclick=()=>{
+ clearMedia();let u;try{u=new URL($("video-url").value.trim());if(u.protocol!=="https:")throw Error("HTTPS required")}catch(e){$("media-status").textContent="Enter a valid HTTPS URL.";return}
+ const a=document.createElement("a");a.href=u.href;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Open original media link";$("media-link").append(a);
+ const host=u.hostname.toLowerCase();let src=null,type="";
+ const yt=(host==="youtube.com"||host==="www.youtube.com"||host==="m.youtube.com")&&u.pathname==="/watch"?u.searchParams.get("v"):host==="youtu.be"?u.pathname.slice(1):null;
+ if(yt&&/^[\w-]{11}$/.test(yt)){src="https://www.youtube-nocookie.com/embed/"+yt;type="iframe"}
+ else if(host==="vimeo.com"||host==="www.vimeo.com"){const m=u.pathname.match(/^\/(\d+)\/?$/);if(m){src="https://player.vimeo.com/video/"+m[1];type="iframe"}}
+ else if(/\.(mp4|webm)$/i.test(u.pathname)){src=u.href;type="video"}
+ if(type==="iframe"){const f=document.createElement("iframe");f.src=src;f.title="User-requested media embed";f.referrerPolicy="strict-origin-when-cross-origin";f.allow="fullscreen; picture-in-picture";f.setAttribute("allowfullscreen","");$("player").append(f)}
+ else if(type==="video"){const v=document.createElement("video");v.src=src;v.controls=true;v.preload="none";$("player").append(v)}
+ $("media-status").textContent=src?"Embedded media loaded on your request.":"External link created; provider does not support inline embedding here.";
+};
+window.addEventListener("resize",resize);
+resize();setSentence();requestAnimationFrame(frame);
+})();
+</script>
+</body></html>
