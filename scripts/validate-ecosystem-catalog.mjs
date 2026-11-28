@@ -1,13 +1,16 @@
 #!/usr/bin/env node
 /**
- * Validate the evidence-scoped Azazeleous repository catalog.
+ * Validate the evidence-scoped Azazeleous repository catalog and UI registry.
  * Built-in Node.js only; read-only; no network access.
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-const file = new URL('../ecosystem/REPOSITORY_CATALOG.json', import.meta.url);
-const catalog = JSON.parse(readFileSync(file, 'utf8'));
+const readJson = relative => JSON.parse(
+  readFileSync(new URL(relative, import.meta.url), 'utf8')
+);
+const catalog = readJson('../ecosystem/REPOSITORY_CATALOG.json');
+const projectRegistry = readJson('../ecosystem/PROJECT_REGISTRY.json');
 const allowedStates = new Set([
   'master',
   'adapter-candidate',
@@ -21,9 +24,12 @@ assert.equal(catalog.owner, 'Azazeleous', 'unexpected catalog owner');
 assert.equal(catalog.master_repository, 'Azazeleous/-z-m', 'master repository mismatch');
 assert.ok(Array.isArray(catalog.repositories), 'repositories must be an array');
 assert.ok(catalog.repositories.length >= 1, 'catalog must not be empty');
+assert.ok(Array.isArray(projectRegistry.projects), 'project registry must contain projects');
 
 const ids = new Set();
 const names = new Set();
+const registeredUrls = new Set(projectRegistry.projects.map(project => project.repository));
+
 for (const entry of catalog.repositories) {
   assert.equal(typeof entry.id, 'string');
   assert.match(entry.id, /^[a-z0-9][a-z0-9-]{1,63}$/, `invalid id: ${entry.id}`);
@@ -41,6 +47,13 @@ for (const entry of catalog.repositories) {
   assert.equal(typeof entry.role, 'string');
   assert.ok(entry.role.length > 12, `role description too short for ${entry.id}`);
   assert.equal(typeof entry.notes, 'string');
+
+  if (entry.integration_state !== 'excluded-from-mesh') {
+    assert.ok(
+      registeredUrls.has(entry.url),
+      `project registry is missing catalog repository: ${entry.repository}`
+    );
+  }
 }
 
 assert.ok(ids.has('nexus-master'), 'master catalog entry missing');
@@ -57,4 +70,6 @@ assert.equal(
   'Golden Atlas artifacts must remain inert until individually admitted'
 );
 
-console.log(`ECOSYSTEM_CATALOG_OK repositories=${catalog.repositories.length} schema=${catalog.schema_version}`);
+console.log(
+  `ECOSYSTEM_CATALOG_OK repositories=${catalog.repositories.length} ui_projects=${projectRegistry.projects.length} schema=${catalog.schema_version}`
+);
