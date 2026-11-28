@@ -1,0 +1,27 @@
+name: NEXUS bridge verification
+on:
+  push:
+    paths:
+      - 'core/bridge/**'
+      - 'ecosystem/**'
+      - 'package.json'
+      - '.github/workflows/nexus-bridge.yml'
+  pull_request:
+    paths:
+      - 'core/bridge/**'
+      - 'ecosystem/**'
+      - 'package.json'
+      - '.github/workflows/nexus-bridge.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node -e "JSON.parse(require('fs').readFileSync('ecosystem/PROJECT_REGISTRY.json')); JSON.parse(require('fs').readFileSync('ecosystem/WORKFLOW_REGISTRY.json')); JSON.parse(require('fs').readFileSync('package.json'));"
+      - run: npm test
