@@ -2,19 +2,73 @@
 
 Color field → toroidal weave → transition kernel → evidence. Nested panels unfold like Russian dolls, with the generative color field behind the torus and mathematical audit layers.
 
-![Animated color field behind a torus knot and nested transition and stationary-distribution panels](assets/nested-oracle-v1.0.gif)
+The repository is now the **master profile and integration spine** for the Azazeleous project family. It connects Windows 11 GAIA's Window and Samsung Galaxy A15 Termux through shared project/workflow registries and a loopback-first NEXUS bridge, while preserving specialist engines in their source repositories.
 
-The banner is computed visual art, not a telemetry recording. The interactive page preserves the source color engine's palette, phase-speed, wave-complexity and style controls and overlays nested panels with a projected torus and matrix audit.
+## Start here
 
-[Interactive HTML source / download](playground/nested-oracle-v1.0.html). Download and open it in a browser, or serve this repository locally:
+- [MUYPDF.AI Living System Edition 02](playground/muypdf-ai-living-system-v2.html)
+- [Master integration blueprint](docs/AZAZELEOUS_MASTER_INTEGRATION_BLUEPRINT.md)
+- [Full architecture and security matrix](docs/MUYPDF_AI_LIVING_ARCHITECTURE_EDITION_02.md)
+- [Project registry](ecosystem/PROJECT_REGISTRY.json)
+- [Workflow registry](ecosystem/WORKFLOW_REGISTRY.json)
+- [Shared NEXUS bridge](core/bridge/server.mjs)
+- [Windows GAIA's Window bootstrap](bootstrap/windows/GAIA-WINDOW.ps1)
+- [Samsung Termux bootstrap](bootstrap/termux/GAIA-TERMUX.sh)
+- [Termux safe ZIP Archive Forge](termux/nexus_archive_forge.sh)
+- [AZAZEL / Marino ledger notebook](notebooks/azazel_living_ledger.ipynb)
 
-```bash
-python3 -m http.server 8080 --bind 127.0.0.1
-```
+## Existing specialist repositories
 
-Then open `http://127.0.0.1:8080/playground/nested-oracle-v1.0.html`. No Pages deployment is claimed. GitHub displays this animated image; interactive JavaScript runs in the downloaded or served HTML.
+| Engine | Source repository | Integration role |
+|---|---|---|
+| OMNI-KERNEL | [OMNI-KERNEL-The-Oracle-Singularity](https://github.com/Azazeleous/OMNI-KERNEL-The-Oracle-Singularity) | Audio, Termux recovery, media |
+| CRYPTIC | [CRYPTIC](https://github.com/Azazeleous/CRYPTIC) | Provenance, ingestion, verification, scoped extension trust |
+| Geocore Tone Engine | [Geocore-Shepopalopadousard-Tone-Engine](https://github.com/Azazeleous/Geocore-Shepopalopadousard-Tone-Engine) | Shepard tone synthesis and WAV export |
+| Welcome Sentience | [Welcome-Sentience](https://github.com/NexusCryptic/Welcome-Sentience) | Public mesh and onboarding |
 
-## Doll I · Controlled transition kernel
+## Local bridge quick start
+
+Requires Node.js 20 or newer. The bridge uses Node built-ins only and binds to `127.0.0.1:6080`.
+
+**Windows:** `powershell -ExecutionPolicy Bypass -File .\bootstrap\windows\GAIA-WINDOW.ps1`
+
+**Termux:** `bash bootstrap/termux/GAIA-TERMUX.sh`
+
+Health: `http://127.0.0.1:6080/health`  
+Projects: `http://127.0.0.1:6080/api/projects`  
+Workflows: `http://127.0.0.1:6080/api/workflows`
+
+This is a local integration spine, not a claim that every specialist model, sensor, cloud provider, router, or remote device is already connected. See the [status and security boundaries](docs/AZAZELEOUS_MASTER_INTEGRATION_BLUEPRINT.md).
+
+## Nested Oracle — Doll I: Controlled transition kernel
+
+$$
+P_{ij}(u)=\Pr(S_{t+1}=j\mid S_t=i,U_t=u),\qquad P_{ij}(u)\ge0,\quad\sum_jP_{ij}(u)=1.
+$$
+
+For a fixed stationary policy, use its induced transition matrix:
+
+$$
+P^\pi_{ij}=\sum_u\pi(u\mid i)P_{ij}(u).
+$$
+
+## Doll II: Stationary visitation and weighted objectives
+
+$$
+\mathbf d\in\Delta^{n-1},\qquad d_i\ge0,\quad\sum_{i=1}^{n}d_i=1,\quad\mathbf dP^\pi=\mathbf d.
+$$
+
+The animated banner is computed visual art, not a telemetry recording. The interactive page preserves the source color engine controls and nested mathematical audit layers.
+
+---
+**The Architect / Nexus / Cryptic News LLC / Project: The Nexus Generation: GaiaSSoul / SERIES: The Nexus of Gaia / ID: 137451921129154222|040592|433855274**
+
+
+---
+
+## Original Nested Oracle research notes
+
+
 
 $$
 P_{ij}(u)=\Pr(S_{t+1}=j\mid S_t=i,U_t=u),\qquad P_{ij}(u)\ge0,\quad\sum_jP_{ij}(u)=1.
