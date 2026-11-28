@@ -162,3 +162,13 @@ The living architecture edition extends this profile repository with the NEXUS t
 - [AZAZEL Living Ledger notebook](notebooks/azazel_living_ledger.ipynb)
 
 This is an architecture and local implementation scaffold. External model, sensor, Azure DevOps, audio, geospatial, router, and device integrations are not represented as active unless separately configured and verified. Windows Hello remains the operating-system authentication authority.
+
+
+## Samsung A15 · Termux Omni-Node V14
+
+- [SS V14 Termux bootstrap](bootstrap/termux/GAIA-TERMUX-V14.sh)
+- [Device-neutral NEXUS CLI](tools/nx.mjs)
+- [Termux heartbeat adapter](core/bridge/termux-heartbeat.mjs)
+- [Termux A15 architecture and operations](docs/TERMUX_GAIA_OMNI_NODE_V14.md)
+
+Install on the Samsung A15 from Termux with the commands in the V14 guide. The bridge remains loopback-only by default; cross-device control requires an authenticated encrypted overlay and separately reviewed authorization. BLE presence, ADB pairing, browser automation, and OTA updates are distinct capabilities and are not represented as active until tested.
