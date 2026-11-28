@@ -59,6 +59,7 @@ for (const entry of catalog.repositories) {
 assert.ok(ids.has('nexus-master'), 'master catalog entry missing');
 assert.ok(ids.has('cryptic-core'), 'CRYPTIC catalog entry missing');
 assert.ok(ids.has('defi-workbench'), 'Defi- review entry missing');
+assert.ok(ids.has('living-system-graphing'), 'Graphing review entry missing');
 assert.equal(
   catalog.repositories.find(x => x.id === 'defi-workbench').integration_state,
   'security-review-required',
