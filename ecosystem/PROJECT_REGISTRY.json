@@ -43,8 +43,8 @@
       "id": "living-system-graphing",
       "name": "Living System Graphing",
       "repository": "https://github.com/Azazeleous/Graphing",
-      "role": "React/Vite visualizer, D3 graph panels, memory-stream panels and convergence views",
-      "status": "adapter-candidate"
+      "role": "React/Vite visualizer, D3 graph panels, memory-stream panels and convergence views; disconnected pending API security remediation",
+      "status": "security-review-required"
     },
     {
       "id": "defi-workbench",
