@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXUS · OmniAudio</title>
+<style>
+:root{color-scheme:dark;font:15px system-ui;background:#080d17;color:#e6f7ff}
+*{box-sizing:border-box}body{margin:0;padding:20px;background:radial-gradient(circle at 50% 0,#172b40,#080d17 60%)}
+main{max-width:1000px;margin:auto}.top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+h1{letter-spacing:.12em;font-size:clamp(1.3rem,3vw,2.2rem)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:#111d2b;border:1px solid #28516a;border-radius:16px;padding:16px;box-shadow:0 8px 32px #0006}
+button,select,input{background:#0a1724;color:#e6f7ff;border:1px solid #39718e;border-radius:9px;padding:10px;max-width:100%}
+button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#scope{width:100%;height:130px;background:#050b12;border-radius:10px;border:1px solid #21445c}
+.meter{font-variant-numeric:tabular-nums;color:#83e8ff}.muted{color:#a8bfcc;font-size:.9rem}.status{min-height:1.5em;color:#a8efc0}
+</style>
+</head>
+<body><main>
+<div class="top"><div><div class="muted">NEXUS POINT · ORIGIN OSCILLATOR</div><h1>OMNIAUDIO / DUALITY</h1></div><span id="state" class="status">Ready · microphone off</span></div>
+<div class="grid">
+<section class="card"><h2>Signal laboratory</h2><p class="muted">Live input is opt-in. Nothing is captured until you press Start microphone and approve the browser permission.</p>
+<div class="row"><button id="mic">Start microphone</button><button id="stop" disabled>Stop</button></div>
+<canvas id="scope" width="900" height="180" aria-label="Live audio spectrum visualization"></canvas>
+<p class="meter" id="peak">Peak: — Hz</p>
+<div class="row"><label>Reference tone <input id="hz" type="number" min="60" max="1000" value="220"> Hz</label><button id="tone">Play reference</button><button id="toneStop" disabled>Stop tone</button></div>
+</section>
+<section class="card"><h2>Voice duality</h2><p class="muted">These are selectable synthesis styles. Available voices depend on the device and browser.</p>
+<div class="row"><label>Profile <select id="profile"><option value="azazel">Azazel</option><option value="lilith">Lilith</option></select></label>
+<label>Device voice <select id="voice"></select></label></div>
+<p id="persona" class="muted"></p><label for="message">Assistant response</label><textarea id="message" rows="4" style="width:100%;margin-top:8px;background:#0a1724;color:#fff;border:1px solid #39718e;border-radius:9px;padding:10px">Nexus Point is online. Which thread shall we explore?</textarea>
+<div class="row" style="margin-top:10px"><button id="speak">Speak</button><button id="duck">Duck music bed</button><button id="resume">Restore music bed</button></div>
+</section>
+<section class="card"><h2>Speech recognition</h2><p class="muted">Recognition support varies by browser. Some browser engines may process speech remotely; review your browser's privacy settings.</p>
+<div class="row"><button id="listen">Start recognition</button><button id="listenStop" disabled>Stop recognition</button></div>
+<pre id="transcript" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
+</section>
+<section class="card"><h2>Routing & capabilities</h2><p id="capabilities" class="muted">Checking local adapter manifest…</p><p class="muted">Web Audio provides the in-browser mix. Native system routing, Airfoil, Bluetooth, USB DACs and spatial output remain controlled by the host OS and installed applications.</p></section>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let ctx=null,stream=null,source=null,analyser=null,raf=0,osc=null,toneGain=null,musicGain=null,recognition=null,personas=null;
+function setState(s){$("state").textContent=s}
+function voices(){const list=speechSynthesis.getVoices();$("voice").innerHTML="";list.forEach((v,i)=>{const o=document.createElement("option");o.value=String(i);o.textContent=v.name+" · "+v.lang;$("voice").append(o)});}
+function selected(){return personas?.profiles[$("profile").value]}
+function renderProfile(){const p=selected();$("persona").textContent=p ? p.role+" · pitch "+p.voice.pitch+" · rate "+p.voice.rate : "";const list=speechSynthesis.getVoices();const hint=p?.voice.voice_hint;const index=list.findIndex(v=>hint==="female"?/female|zira|samantha|victoria|aria|jenny/i.test(v.name):/male|david|alex|guy|mark/i.test(v.name));if(index>=0)$("voice").value=String(index);}
+speechSynthesis.onvoiceschanged=()=>{voices();renderProfile()};voices();
+fetch("/personas").then(r=>r.json()).then(d=>{personas=d;renderProfile()}).catch(()=>setState("Persona manifest unavailable"));
+fetch("/health").then(r=>r.json()).then(d=>$("capabilities").textContent="Local UI online · "+d.platform+" · "+d.host+":"+d.port).catch(()=>$("capabilities").textContent="Local adapter not reachable");
+$("profile").onchange=renderProfile;
+$("mic").onclick=async()=>{try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});ctx=new (window.AudioContext||window.webkitAudioContext)();source=ctx.createMediaStreamSource(stream);analyser=ctx.createAnalyser();analyser.fftSize=4096;source.connect(analyser);draw();$("mic").disabled=true;$("stop").disabled=false;setState("Microphone active · local spectrum only");}catch(e){setState("Microphone unavailable: "+e.message)}};
+$("stop").onclick=()=>{cancelAnimationFrame(raf);stream?.getTracks().forEach(t=>t.stop());source?.disconnect();stream=null;source=null;analyser=null;$("mic").disabled=false;$("stop").disabled=true;setState("Microphone stopped")};
+function draw(){if(!analyser)return;const c=$("scope"),g=c.getContext("2d"),data=new Uint8Array(analyser.frequencyBinCount);analyser.getByteFrequencyData(data);g.clearRect(0,0,c.width,c.height);g.beginPath();let max=0,idx=0;for(let i=0;i<data.length;i++){if(data[i]>max){max=data[i];idx=i}const x=i/data.length*c.width,y=c.height-(data[i]/255)*c.height;i?g.lineTo(x,y):g.moveTo(x,y)}g.strokeStyle="#57e5ff";g.lineWidth=2;g.stroke();const hz=idx*ctx.sampleRate/analyser.fftSize;$("peak").textContent="Dominant spectral bin: "+hz.toFixed(1)+" Hz · "+max+"/255";raf=requestAnimationFrame(draw)}
+$("tone").onclick=async()=>{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();osc=ctx.createOscillator();toneGain=ctx.createGain();const f=Math.max(60,Math.min(1000,Number($("hz").value)||220));osc.frequency.value=f;toneGain.gain.value=.035;osc.connect(toneGain).connect(ctx.destination);osc.start();$("tone").disabled=true;$("toneStop").disabled=false;setState("Reference oscillator · "+f+" Hz")};
+$("toneStop").onclick=()=>{try{osc?.stop()}catch{}osc=null;$("tone").disabled=false;$("toneStop").disabled=true;setState("Reference tone stopped")};
+$("speak").onclick=()=>{speechSynthesis.cancel();const p=selected();const u=new SpeechSynthesisUtterance($("message").value);const v=speechSynthesis.getVoices()[Number($("voice").value)];if(v)u.voice=v;u.pitch=p?.voice.pitch||1;u.rate=p?.voice.rate||1;u.volume=p?.voice.volume||.9;u.onstart=()=>setState(p.display_name+" speaking");u.onend=()=>setState("Ready");speechSynthesis.speak(u)};
+$("duck").onclick=()=>{if(musicGain)musicGain.gain.setTargetAtTime(.18,ctx.currentTime,.04);setState("Music bed duck request · available when a bed is connected")};
+$("resume").onclick=()=>{if(musicGain)musicGain.gain.setTargetAtTime(1,ctx.currentTime,.08);setState("Music bed restore request")};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){recognition=new SR();recognition.continuous=true;recognition.interimResults=true;recognition.onresult=e=>{let t="";for(let i=e.resultIndex;i<e.results.length;i++)t+=e.results[i][0].transcript+(e.results[i].isFinal?"\n":"");$("transcript").textContent+=t};recognition.onerror=e=>setState("Recognition: "+e.error);recognition.onend=()=>{$("listen").disabled=false;$("listenStop").disabled=true};$("listen").onclick=()=>{recognition.start();$("listen").disabled=true;$("listenStop").disabled=false;setState("Speech recognition active")};$("listenStop").onclick=()=>recognition.stop()}else{$("listen").disabled=true;$("listen").title="SpeechRecognition is not supported by this browser"}
+window.addEventListener("beforeunload",()=>{speechSynthesis.cancel();stream?.getTracks().forEach(t=>t.stop());try{osc?.stop()}catch{}});
+</script></body></html>
