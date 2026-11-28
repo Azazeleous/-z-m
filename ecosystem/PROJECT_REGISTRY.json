@@ -54,6 +54,15 @@
       "repository": "https://github.com/NexusCryptic/Welcome-Sentience",
       "role": "Public mesh gateway and project onboarding",
       "status": "external-organization-repository"
+    },
+    {
+      "id": "gaia-golem-command-scripture",
+      "name": "GAIA / Golem TDOC Command Scripture",
+      "repository": "https://github.com/machackabook/scriptures",
+      "role": "Private operator scripture, TDOC V13 command entrypoint, Sentinel/OmniAudio and polyglot automation documentation",
+      "status": "proposal-branch-open",
+      "implementation_branch": "feat/golem-gaia-command-system-v1",
+      "proposal": "https://github.com/machackabook/scriptures/pull/3"
     }
   ],
   "environments": [
