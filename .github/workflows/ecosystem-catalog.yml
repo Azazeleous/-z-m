@@ -1,0 +1,30 @@
+name: Ecosystem catalog validation
+
+on:
+  push:
+    branches: [main, "codex/**"]
+    paths:
+      - "ecosystem/REPOSITORY_CATALOG.json"
+      - "scripts/validate-ecosystem-catalog.mjs"
+      - ".github/workflows/ecosystem-catalog.yml"
+  pull_request:
+    paths:
+      - "ecosystem/REPOSITORY_CATALOG.json"
+      - "scripts/validate-ecosystem-catalog.mjs"
+      - ".github/workflows/ecosystem-catalog.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate catalog and safety gates
+        run: node scripts/validate-ecosystem-catalog.mjs
