@@ -63,6 +63,15 @@
       "status": "proposal-branch-open",
       "implementation_branch": "feat/golem-gaia-command-system-v1",
       "proposal": "https://github.com/machackabook/scriptures/pull/3"
+    },
+    {
+      "id": "omniaudio-universal",
+      "name": "NEXUS OMNIAUDIO Universal Assistant",
+      "repository": "https://github.com/Azazeleous/-z-m",
+      "role": "Cross-platform audio capability registry, local assistant surface, dual voice profiles, Lyria adapter and device routing contracts",
+      "status": "implemented-unverified",
+      "implementation_branch": "feat/omniaudio-universal-assistant-v15",
+      "specialist_source": "https://github.com/Azazeleous/OMNI-KERNEL-The-Oracle-Singularity"
     }
   ],
   "environments": [
