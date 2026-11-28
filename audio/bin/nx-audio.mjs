@@ -72,7 +72,7 @@ function profiles() {
   const data = JSON.parse(fs.readFileSync(PERSONAS,"utf8"));
   console.log(JSON.stringify(data,null,2));
 }
-function assistant(name, text) {
+function personaPrompt(name, text) {
   const data = JSON.parse(fs.readFileSync(PERSONAS,"utf8"));
   const profile = data.profiles[name];
   if (!profile) throw new Error("Unknown profile. Choose azazel or lilith.");
@@ -143,7 +143,7 @@ async function main() {
     if (!command || command==="help" || command==="--help") return printHelp();
     if (command==="doctor") return doctor();
     if (command==="profiles") return profiles();
-    if (command==="assistant") return assistant(args.shift(),args.join(" "));
+    if (command==="assistant") return await assistant(args.shift(),args.join(" "));\n    if (command==="prompt") return console.log(personaPrompt(args.shift(),args.join(" ")));
     if (command==="play") return play(args[0] || "");
     if (command==="ui" || command==="omniava" || command==="abracadabra") return openUi();
     if (command==="lyria") return await lyria(args.join(" "));
