@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "workflows": [
     {
       "id": "profile-doctor",
@@ -114,7 +114,8 @@
       "name": "Cross-device Project Sync",
       "projects": [
         "nested-oracle",
-        "cryptic"
+        "cryptic",
+        "ditto-marino"
       ],
       "targets": [
         "windows",
@@ -130,7 +131,63 @@
       ],
       "approval": "required-before-write",
       "risk": "medium"
+    },
+    {
+      "id": "ditto-source-to-adapter",
+      "name": "Ditto Authorized Source-to-Adapter Pipeline",
+      "projects": [
+        "ditto-marino",
+        "cryptic",
+        "nested-oracle"
+      ],
+      "targets": [
+        "ditto-pwa",
+        "windows",
+        "termux"
+      ],
+      "trigger": "manual-or-approved-schedule",
+      "steps": [
+        "select source and declare authorization",
+        "capture origin, revision, license and SHA-256 digests",
+        "inventory HTML, CSS, assets, APIs and runtime assumptions",
+        "normalize into versioned adapter manifest",
+        "map supported capabilities and report unsupported/native-only features",
+        "run static analysis and dependency/license checks",
+        "build isolated preview with network/filesystem denied by default",
+        "run UI, contract, accessibility and security checks",
+        "request human approval for external access, writes or deployment",
+        "produce reproducible PWA bundle and build receipt",
+        "register adapter and append provenance event"
+      ],
+      "approval": "required-before-external-access-write-or-deploy",
+      "risk": "high"
+    },
+    {
+      "id": "ditto-feature-bridge",
+      "name": "Ditto Reusable Feature Adapter",
+      "projects": [
+        "ditto-marino",
+        "nested-oracle",
+        "omni-kernel"
+      ],
+      "targets": [
+        "ditto-pwa",
+        "windows",
+        "termux"
+      ],
+      "trigger": "manual",
+      "steps": [
+        "declare feature contract and host requirements",
+        "select compatible adapter version",
+        "validate schemas and permissions",
+        "mount inside sandboxed capability boundary",
+        "run contract and integration tests",
+        "request approval for host-side actions",
+        "register feature and append provenance receipt"
+      ],
+      "approval": "required-for-host-permissions-or-external-actions",
+      "risk": "medium"
     }
   ],
-  "policy": "Workflow definitions are declarative. A workflow is not considered operational until its executor, permissions, and acceptance tests exist."
+  "policy": "Workflow definitions are declarative. A workflow is not operational until its executor, permissions and acceptance tests exist. Ditto remains a design specification until implemented and tested."
 }
