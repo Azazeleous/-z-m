@@ -9,7 +9,7 @@ const a=process.argv.slice(2), cmd=a[0]||'help';
 const out=x=>console.log(typeof x==='string'?x:JSON.stringify(x,null,2));
 async function get(p){const r=await fetch(BASE+p,{signal:AbortSignal.timeout(4000)});if(!r.ok)throw Error('HTTP '+r.status);return r.json();}
 async function post(p,d){const r=await fetch(BASE+p,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d),signal:AbortSignal.timeout(4000)});if(!r.ok)throw Error('HTTP '+r.status);return r.json();}
-function probe(name,bin,args=[]){const p=spawnSync(bin,args,{encoding:'utf8',timeout:8000});return {name,available:!p.error&&p.status===0,status:p.status,output:(p.stdout||p.stderr||p.error?.message||'').trim().slice(0,1200)};}
+function probe(name,bin,args=[]){const p=spawnSync(bin,args,{encoding:'utf8',timeout:8000});return {name,ok:!p.error&&p.status===0,available:!p.error&&p.status===0,status:p.status,output:(p.stdout||p.stderr||p.error?.message||'').trim().slice(0,1200)};}
 try{
  if(cmd==='health')out(await get('/health'));
  else if(cmd==='projects')out(await get('/api/projects'));
