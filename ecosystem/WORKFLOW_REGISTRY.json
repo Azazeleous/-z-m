@@ -4,38 +4,80 @@
     {
       "id": "profile-doctor",
       "name": "Profile Doctor",
-      "projects": ["nested-oracle", "omni-kernel"],
-      "targets": ["windows", "termux"],
+      "projects": [
+        "nested-oracle",
+        "omni-kernel"
+      ],
+      "targets": [
+        "windows",
+        "termux"
+      ],
       "trigger": "manual",
-      "steps": ["inspect platform and runtime", "verify workspace and dependencies", "write health report"],
+      "steps": [
+        "inspect platform and runtime",
+        "verify workspace and dependencies",
+        "write health report"
+      ],
       "approval": "none",
       "risk": "low"
     },
     {
       "id": "archive-ingest",
       "name": "Safe Archive Intake",
-      "projects": ["nested-oracle", "omni-kernel"],
-      "targets": ["termux", "windows"],
+      "projects": [
+        "nested-oracle",
+        "omni-kernel"
+      ],
+      "targets": [
+        "termux",
+        "windows"
+      ],
       "trigger": "manual",
-      "steps": ["discover user-selected archives", "inspect entries", "reject traversal and unsafe links", "extract into isolated staging folder", "hash extracted files", "write provenance record"],
+      "steps": [
+        "discover user-selected archives",
+        "inspect entries",
+        "reject traversal and unsafe links",
+        "extract into isolated staging folder",
+        "hash extracted files",
+        "write provenance record"
+      ],
       "approval": "required-before-extraction",
       "risk": "medium"
     },
     {
       "id": "evidence-ingest",
       "name": "Evidence Ingestion",
-      "projects": ["cryptic", "nested-oracle"],
-      "targets": ["windows", "termux"],
+      "projects": [
+        "cryptic",
+        "nested-oracle"
+      ],
+      "targets": [
+        "windows",
+        "termux"
+      ],
       "trigger": "manual-or-approved-schedule",
-      "steps": ["read allowlisted source", "normalize schema", "attach timestamps and content digest", "quarantine invalid payload", "append event record"],
+      "steps": [
+        "read allowlisted source",
+        "normalize schema",
+        "attach timestamps and content digest",
+        "quarantine invalid payload",
+        "append event record"
+      ],
       "approval": "source-authorization-required",
       "risk": "medium"
     },
     {
       "id": "golem-repository-ingest",
       "name": "Golem Repository Understanding",
-      "projects": ["cryptic", "cryptic-golem-runtime", "nested-oracle"],
-      "targets": ["windows", "termux"],
+      "projects": [
+        "cryptic",
+        "cryptic-golem-runtime",
+        "nested-oracle"
+      ],
+      "targets": [
+        "windows",
+        "termux"
+      ],
       "trigger": "manual-or-approved-schedule",
       "steps": [
         "inspect repository metadata and current revision",
@@ -51,31 +93,92 @@
     {
       "id": "audio-workbench",
       "name": "OmniAudio / Lyra Workbench",
-      "projects": ["omni-kernel", "geocore-tone"],
-      "targets": ["windows", "termux"],
+      "projects": [
+        "omni-kernel",
+        "geocore-tone"
+      ],
+      "targets": [
+        "windows",
+        "termux"
+      ],
       "trigger": "manual",
-      "steps": ["inspect audio devices", "select local speech or audio adapter", "process user-provided or consented audio", "record adapter and output provenance"],
+      "steps": [
+        "inspect audio devices",
+        "select local speech or audio adapter",
+        "process user-provided or consented audio",
+        "record adapter and output provenance"
+      ],
       "approval": "microphone-consent-required",
       "risk": "medium"
     },
     {
       "id": "model-minion-task",
       "name": "Scoped Minion Task",
-      "projects": ["cryptic", "nested-oracle"],
-      "targets": ["windows"],
+      "projects": [
+        "cryptic",
+        "nested-oracle"
+      ],
+      "targets": [
+        "windows"
+      ],
       "trigger": "manual",
-      "steps": ["define task and allowlisted sources", "issue scoped worker capability", "execute isolated worker", "validate result", "human review", "append evidence event"],
+      "steps": [
+        "define task and allowlisted sources",
+        "issue scoped worker capability",
+        "execute isolated worker",
+        "validate result",
+        "human review",
+        "append evidence event"
+      ],
       "approval": "required-for-external-actions",
       "risk": "high"
     },
     {
       "id": "cross-device-sync",
       "name": "Cross-device Project Sync",
-      "projects": ["nested-oracle", "cryptic"],
-      "targets": ["windows", "termux"],
+      "projects": [
+        "nested-oracle",
+        "cryptic"
+      ],
+      "targets": [
+        "windows",
+        "termux"
+      ],
       "trigger": "manual",
-      "steps": ["verify Git remote and branch", "pull approved manifest changes", "validate hashes", "apply local config without secrets", "record sync receipt"],
+      "steps": [
+        "verify Git remote and branch",
+        "pull approved manifest changes",
+        "validate hashes",
+        "apply local config without secrets",
+        "record sync receipt"
+      ],
       "approval": "required-before-write",
+      "risk": "medium"
+    },
+    {
+      "id": "gaia-golem-maintenance",
+      "name": "GAIA Golem Staged Device Maintenance",
+      "projects": [
+        "cryptic",
+        "cryptic-golem-runtime",
+        "nested-oracle",
+        "gaia-golem-command-scripture"
+      ],
+      "targets": [
+        "termux",
+        "windows"
+      ],
+      "trigger": "manual-or-approved-device-schedule",
+      "steps": [
+        "check paired device identity and runtime health",
+        "verify dependency observations against approved lock",
+        "build bounded repository and device manifests",
+        "evaluate Sentinel peer and integrity deltas",
+        "run read-only maintenance stages with per-stage checkpoints",
+        "emit local alert and append-only evidence receipt",
+        "prepare proposed Git changes for human review"
+      ],
+      "approval": "required-before-device-pairing-package-install-resource-change-or-Git-push",
       "risk": "medium"
     }
   ],
