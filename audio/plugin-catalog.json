@@ -1,0 +1,37 @@
+{
+  "schema_version":"1.0.0",
+  "scope":"curated discovery references; no plugin is installed automatically",
+  "total_commander":{
+    "catalog":"https://totalcmd.net/index.php/plugins?topic=audio",
+    "catalog_size_observed":80,
+    "plugin_classes":["Lister (WLX)","Packer (WCX)","File System (WFX)","Content (WDX)","Tools & Utilities"],
+    "entries":[
+      {"name":"1by1 Plugin","class":"Lister (WLX)","purpose":"Listen to track music and MIDI/Tracker files","status":"catalog-listed","url":"https://totalcmd.net/index.php/plugins"},
+      {"name":"MediaInfo","class":"Content (WDX)","purpose":"Audio/video metadata columns including duration, codec and bitrate","status":"catalog-listed","url":"https://totalcmd.net/index.php/plugins"},
+      {"name":"WFX SDR multichannel scanner recorder","class":"File System (WFX)","purpose":"SDR frequency scanning/recording presented as a virtual filesystem","status":"catalog-listed-specialist","url":"https://totalcmd.net/index.php/plugins?topic=audio"},
+      {"name":"Mmedia","class":"Lister (WLX)","purpose":"Multimedia preview/inspection","status":"catalog-listed","url":"https://totalcmd.net/index.php/plugins"},
+      {"name":"TCPlayer","class":"Lister (WLX)","purpose":"Historical audio player plugin","status":"review-required","warning":"Catalog page reports temporary removal due to antivirus detections; do not install without independent review.","url":"https://totalcmd.net/plugring/TCPlayer.html"}
+    ]
+  },
+  "rogue_amoeba":{
+    "airfoil":{"role":"macOS transmitter","status":"supported-product","url":"https://www.rogueamoeba.com/airfoil/"},
+    "airfoil_satellite":{"role":"network audio receiver and remote control","platforms":["macOS","Windows","iOS","Android"],"status":"supported-companion","url":"https://www.rogueamoeba.com/airfoil/satellite/"},
+    "airfoil_windows":{"role":"Windows transmitter","status":"retired-2019","url":"https://www.rogueamoeba.com/airfoil/windows/"},
+    "airfoil_speakers_linux":{"role":"Linux receiver","status":"unsupported","url":"https://www.rogueamoeba.com/airfoil/satellite/"},
+    "fission":{"role":"lossless audio editor","status":"not-a-router","url":"https://rogueamoeba.com/fission/"},
+    "loopback":{"role":"macOS virtual audio device/routing","status":"optional-platform-specific","url":"https://rogueamoeba.com/loopback/"},
+    "audio_hijack":{"role":"macOS audio capture/processing","status":"optional-platform-specific","url":"https://rogueamoeba.com/audiohijack/"}
+  },
+  "legacy_commands":{
+    "afplay":{"platform":"macOS","role":"single-file playback to default output","status":"documented"},
+    "allafplay":{"platform":"unknown","role":"unverified command spelling","status":"not-found"},
+    "open_array_relay":{"role":"architecture concept, not a standard executable","status":"adapter-contract-only"}
+  },
+  "policy":{
+    "verify_platform_and_architecture_before_install":true,
+    "review_license_and_maintenance":true,
+    "manual_operator_approval_required":true,
+    "never_bulk_install_catalog":true,
+    "plugins_do_not_gain_system_audio_permissions":true
+  }
+}
