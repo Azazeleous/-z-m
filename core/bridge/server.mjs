@@ -60,7 +60,7 @@ function validLocalAuthority(authority) {
   } catch { return false; }
 }
 function validOrigin(origin) {
-  if (origin === undefined) return true; // Native local clients commonly omit Origin.
+  if (origin === undefined) return true;
   if (typeof origin !== 'string' || origin === 'null') return false;
   try {
     const parsed = new URL(origin);
@@ -73,6 +73,10 @@ async function readBody(req) {
   const contentType = String(req.headers['content-type'] || '').toLowerCase();
   if (!/^application\/json(?:\s*;|$)/.test(contentType)) {
     throw new HttpError(415, 'content_type_must_be_application_json');
+  }
+  const declaredLength = Number(req.headers['content-length']);
+  if (Number.isFinite(declaredLength) && declaredLength > MAX_BODY) {
+    throw new HttpError(413, 'body_too_large');
   }
   const chunks = [];
   let bytes = 0;
@@ -116,12 +120,8 @@ function event(type, payload = {}) {
 }
 const server = http.createServer(async (req, res) => {
   try {
-    if (!validLocalAuthority(req.headers.host)) {
-      throw new HttpError(403, 'invalid_host_authority');
-    }
-    if (!validOrigin(req.headers.origin)) {
-      throw new HttpError(403, 'cross_origin_request_rejected');
-    }
+    if (!validLocalAuthority(req.headers.host)) throw new HttpError(403, 'invalid_host_authority');
+    if (!validOrigin(req.headers.origin)) throw new HttpError(403, 'cross_origin_request_rejected');
     const url = new URL(req.url, 'http://localhost');
     if (req.method === 'GET' && url.pathname === '/health') {
       return send(res, 200, {
@@ -139,19 +139,11 @@ const server = http.createServer(async (req, res) => {
     }
     if (req.method === 'POST' && url.pathname === '/api/events') {
       const input = await readBody(req);
-      if (!input || typeof input !== 'object' || Array.isArray(input)) {
-        throw new HttpError(400, 'event_body_must_be_object');
-      }
-      if (typeof input.type !== 'string' || !/^[a-z0-9._-]{1,64}$/i.test(input.type)) {
-        throw new HttpError(400, 'invalid_event_type');
-      }
+      if (!input || typeof input !== 'object' || Array.isArray(input)) throw new HttpError(400, 'event_body_must_be_object');
+      if (typeof input.type !== 'string' || !/^[a-z0-9._-]{1,64}$/i.test(input.type)) throw new HttpError(400, 'invalid_event_type');
       const payload = input.payload === undefined ? {} : input.payload;
-      if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
-        throw new HttpError(400, 'event_payload_must_be_object');
-      }
-      if (Buffer.byteLength(JSON.stringify(payload)) > MAX_BODY / 2) {
-        throw new HttpError(413, 'event_payload_too_large');
-      }
+      if (!payload || typeof payload !== 'object' || Array.isArray(payload)) throw new HttpError(400, 'event_payload_must_be_object');
+      if (Buffer.byteLength(JSON.stringify(payload)) > MAX_BODY / 2) throw new HttpError(413, 'event_payload_too_large');
       const saved = event(input.type, payload);
       return send(res, 201, { accepted: true, event: saved });
     }
@@ -161,12 +153,8 @@ const server = http.createServer(async (req, res) => {
     return send(res, 404, { error: 'not_found' });
   } catch (err) {
     const status = err instanceof HttpError ? err.status : 500;
-    if (status >= 500 && !(err instanceof HttpError)) {
-      console.error('[NEXUS] request failure:', err?.stack || err);
-    }
-    return send(res, status, {
-      error: err instanceof HttpError ? err.code : 'internal_error'
-    });
+    if (status >= 500 && !(err instanceof HttpError)) console.error('[NEXUS] request failure:', err?.stack || err);
+    return send(res, status, { error: err instanceof HttpError ? err.code : 'internal_error' });
   }
 });
 server.listen(PORT, HOST, () => console.log('[NEXUS] listening at http://' + HOST + ':' + PORT));
