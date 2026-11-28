@@ -163,3 +163,8 @@ The living architecture edition extends this profile repository with the NEXUS t
 - [AZAZEL Living Ledger notebook](notebooks/azazel_living_ledger.ipynb)
 
 This is an architecture and local implementation scaffold. External model, sensor, Azure DevOps, audio, geospatial, router, and device integrations are not represented as active unless separately configured and verified. Windows Hello remains the operating-system authentication authority.
+
+
+## CRYPTIC Golem command system
+
+The Golem runtime and plan-only workflow DAG are owned by [CRYPTIC](https://github.com/Azazeleous/CRYPTIC). The private operator scripture, TDOC V13 command entrypoint, Sentinel and OmniAudio architecture are maintained in [machackabook/scriptures](https://github.com/machackabook/scriptures), proposed in [scriptures PR #3](https://github.com/machackabook/scriptures/pull/3).
