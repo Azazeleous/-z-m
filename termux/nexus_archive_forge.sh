@@ -2,6 +2,7 @@
 # [SS][TDOC-META-WRAPPER-V13-§-TERMUX-GAIA-ARCHIVE-FORGE]
 # Nexus Archive Forge — safe profile bootstrap and user-selected ZIP extraction.
 # Does not execute archive contents, install archive payloads, or bypass Android permissions.
+main(){
 set +e
 umask 077
 LOG_DIR="$HOME/Æ/logs"; mkdir -p "$LOG_DIR" "$HOME/Æ"/{bin,downloads,docs,system,tmp,ledger}
@@ -54,7 +55,7 @@ SCAN_ROOTS=()
 if [ "${#SCAN_ROOTS[@]}" -eq 0 ]; then
   say "No accessible scan roots. Grant Termux storage permission and rerun."
   say "SESSION ALIVE — no archives extracted."
-  return 0 2>/dev/null || true
+  return 0
 fi
 
 CANDIDATES="$HOME/Æ/tmp/nexus_zip_candidates.txt"
@@ -64,16 +65,16 @@ for root in "${SCAN_ROOTS[@]}"; do
 done
 COUNT="$(wc -l < "$CANDIDATES" | tr -d ' ')"
 say "Found $COUNT ZIP archive(s) in accessible roots."
-if [ "$COUNT" -eq 0 ]; then say "Nothing to extract. SESSION ALIVE."; return 0 2>/dev/null || true; fi
+if [ "$COUNT" -eq 0 ]; then say "Nothing to extract. SESSION ALIVE."; return 0; fi
 nl -w2 -s') ' "$CANDIDATES"
 printf '\nSelect archive number to inspect/extract (blank cancels): '
 IFS= read -r PICK
-case "$PICK" in ''|*[!0-9]*) say "Cancelled."; return 0 2>/dev/null || true;; esac
+case "$PICK" in ''|*[!0-9]*) say "Cancelled."; return 0;; esac
 ARCHIVE="$(sed -n "${PICK}p" "$CANDIDATES")"
-[ -n "$ARCHIVE" ] && [ -f "$ARCHIVE" ] || { fail "Invalid selection"; return 0 2>/dev/null || true; }
+[ -n "$ARCHIVE" ] && [ -f "$ARCHIVE" ] || { fail "Invalid selection"; return 0; }
 say "Selected: $ARCHIVE"
 sha256sum "$ARCHIVE" | tee -a "$LOG"
-command -v unzip >/dev/null 2>&1 || { fail "unzip is required"; return 0 2>/dev/null || true; }
+command -v unzip >/dev/null 2>&1 || { fail "unzip is required"; return 0; }
 
 # Reject path traversal, absolute paths, and symlinks before extraction.
 if unzip -Z -1 "$ARCHIVE" 2>/dev/null | awk '
@@ -81,11 +82,11 @@ if unzip -Z -1 "$ARCHIVE" 2>/dev/null | awk '
   {n=split($0,a,"/"); for(i=1;i<=n;i++) if(a[i]=="..") bad=1}
   END{exit bad?0:1}'; then
   fail "Archive contains unsafe absolute/traversal paths; extraction refused."
-  return 0 2>/dev/null || true
+  return 0
 fi
 if unzip -Z -v "$ARCHIVE" 2>/dev/null | grep -qi 'Unix file attributes.*120000'; then
   fail "Archive may contain symlink entries; inspect manually. Extraction refused."
-  return 0 2>/dev/null || true
+  return 0
 fi
 DEST_ROOT="$HOME/Æ/downloads/extracted"
 mkdir -p "$DEST_ROOT"
@@ -94,7 +95,7 @@ DEST="$DEST_ROOT/${BASE}_$(date +%Y%m%d_%H%M%S)"
 mkdir -p "$DEST"
 printf 'Extract to isolated folder %s ? [y/N] ' "$DEST"
 IFS= read -r CONFIRM
-case "$CONFIRM" in y|Y|yes|YES) ;; *) say "User cancelled extraction"; rmdir "$DEST" 2>/dev/null; return 0 2>/dev/null || true;; esac
+case "$CONFIRM" in y|Y|yes|YES) ;; *) say "User cancelled extraction"; rmdir "$DEST" 2>/dev/null; return 0;; esac
 if unzip -n "$ARCHIVE" -d "$DEST" >> "$LOG" 2>&1; then
   find "$DEST" -type f -print0 | sort -z | xargs -0 -r sha256sum > "$DEST/SHA256SUMS"
   say "Extraction complete: $DEST"
@@ -103,3 +104,6 @@ else
   fail "Unzip returned an error. Inspect log: $LOG"
 fi
 say "SESSION ALIVE — inspect result and ledger log: $LOG"
+
+}
+main "$@"
