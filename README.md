@@ -8,9 +8,11 @@ The repository is now the **master profile and integration spine** for the Azaze
 
 - [MUYPDF.AI Living System Edition 02](playground/muypdf-ai-living-system-v2.html)
 - [Master integration blueprint](docs/AZAZELEOUS_MASTER_INTEGRATION_BLUEPRINT.md)
+- [CRYPTIC Golem profile integration](docs/CRYPTIC-GOLEM-PROFILE-INTEGRATION.md)
 - [Full architecture and security matrix](docs/MUYPDF_AI_LIVING_ARCHITECTURE_EDITION_02.md)
 - [Project registry](ecosystem/PROJECT_REGISTRY.json)
 - [Workflow registry](ecosystem/WORKFLOW_REGISTRY.json)
+- [CRYPTIC Golem runtime adapter](integrations/cryptic-golem/client.mjs)
 - [Shared NEXUS bridge](core/bridge/server.mjs)
 - [Windows GAIA's Window bootstrap](bootstrap/windows/GAIA-WINDOW.ps1)
 - [Samsung Termux bootstrap](bootstrap/termux/GAIA-TERMUX.sh)
@@ -22,15 +24,21 @@ The repository is now the **master profile and integration spine** for the Azaze
 | Engine | Source repository | Integration role |
 |---|---|---|
 | OMNI-KERNEL | [OMNI-KERNEL-The-Oracle-Singularity](https://github.com/Azazeleous/OMNI-KERNEL-The-Oracle-Singularity) | Audio, Termux recovery, media |
-| CRYPTIC | [CRYPTIC](https://github.com/Azazeleous/CRYPTIC) | Provenance, ingestion, verification, scoped extension trust |
+| CRYPTIC | [CRYPTIC](https://github.com/Azazeleous/CRYPTIC) | Provenance, ingestion, verification, scoped extension trust, model API and MCP runtime |
 | Geocore Tone Engine | [Geocore-Shepopalopadousard-Tone-Engine](https://github.com/Azazeleous/Geocore-Shepopalopadousard-Tone-Engine) | Shepard tone synthesis and WAV export |
 | Welcome Sentience | [Welcome-Sentience](https://github.com/NexusCryptic/Welcome-Sentience) | Public mesh and onboarding |
+
+## CRYPTIC Golem runtime
+
+The model-agnostic Golem runtime is implemented in the CRYPTIC specialist repository on the `feat/golem-mcp-runtime-v1` review branch. It provides a local OpenAI-compatible API, a stateless MCP tools endpoint, and provenance-preserving text/file ingestion. The profile-side client in `integrations/cryptic-golem/client.mjs` connects to that runtime without embedding credentials.
+
+See [the integration contract](docs/CRYPTIC-GOLEM-PROFILE-INTEGRATION.md) and [the CRYPTIC runtime architecture](https://github.com/Azazeleous/CRYPTIC/blob/feat/golem-mcp-runtime-v1/docs/CRYPTIC-GOLEM-MODEL-AND-MCP-FOUNDATION.md). Runtime execution and MCP-client conformance remain to be verified on the Termux and Windows hosts.
 
 ## Local bridge quick start
 
 Requires Node.js 20 or newer. The bridge uses Node built-ins only and binds to `127.0.0.1:6080`.
 
-**Windows:** `powershell -ExecutionPolicy Bypass -File .\bootstrap\windows\GAIA-WINDOW.ps1`
+**Windows:** `powershell -ExecutionPolicy Bypass -File .\\bootstrap\\windows\\GAIA-WINDOW.ps1`
 
 **Termux:** `bash bootstrap/termux/GAIA-TERMUX.sh`
 
@@ -43,52 +51,48 @@ This is a local integration spine, not a claim that every specialist model, sens
 ## Nested Oracle — Doll I: Controlled transition kernel
 
 $$
-P_{ij}(u)=\Pr(S_{t+1}=j\mid S_t=i,U_t=u),\qquad P_{ij}(u)\ge0,\quad\sum_jP_{ij}(u)=1.
+P_{ij}(u)=\\Pr(S_{t+1}=j\\mid S_t=i,U_t=u),\\qquad P_{ij}(u)\\ge0,\\quad\\sum_jP_{ij}(u)=1.
 $$
 
 For a fixed stationary policy, use its induced transition matrix:
 
 $$
-P^\pi_{ij}=\sum_u\pi(u\mid i)P_{ij}(u).
+P^\\pi_{ij}=\\sum_u\\pi(u\\mid i)P_{ij}(u).
 $$
 
 ## Doll II: Stationary visitation and weighted objectives
 
 $$
-\mathbf d\in\Delta^{n-1},\qquad d_i\ge0,\quad\sum_{i=1}^{n}d_i=1,\quad\mathbf dP^\pi=\mathbf d.
+\\mathbf d\\in\\Delta^{n-1},\\qquad d_i\\ge0,\\quad\\sum_{i=1}^{n}d_i=1,\\quad\\mathbf dP^\\pi=\\mathbf d.
 $$
 
 The animated banner is computed visual art, not a telemetry recording. The interactive page preserves the source color engine controls and nested mathematical audit layers.
 
 ---
+
 **The Architect / Nexus / Cryptic News LLC / Project: The Nexus Generation: GaiaSSoul / SERIES: The Nexus of Gaia / ID: 137451921129154222|040592|433855274**
-
-
----
 
 ## Original Nested Oracle research notes
 
-
-
 $$
-P_{ij}(u)=\Pr(S_{t+1}=j\mid S_t=i,U_t=u),\qquad P_{ij}(u)\ge0,\quad\sum_jP_{ij}(u)=1.
+P_{ij}(u)=\\Pr(S_{t+1}=j\\mid S_t=i,U_t=u),\\qquad P_{ij}(u)\\ge0,\\quad\\sum_jP_{ij}(u)=1.
 $$
 
 For a fixed stationary policy, use its induced transition matrix:
 
 $$
-P^\pi_{ij}=\sum_u\pi(u\mid i)P_{ij}(u).
+P^\\pi_{ij}=\\sum_u\\pi(u\\mid i)P_{ij}(u).
 $$
 
 ## Doll II · Stationary visitation and weighted objectives
 
 $$
-\mathbf d\in\Delta^{n-1},\qquad d_i\ge0,\quad\sum_{i=1}^{n}d_i=1,\quad\mathbf dP^\pi=\mathbf d.
+\\mathbf d\\in\\Delta^{n-1},\\qquad d_i\\ge0,\\quad\\sum_{i=1}^{n}d_i=1,\\quad\\mathbf dP^\\pi=\\mathbf d.
 $$
 
 $$
-\mathbb E_{\mathbf d}[R]=\sum_{i=1}^{n}d_iR(i),\qquad
-\operatorname{MSBE}_{\mathbf d}(V)=\sum_{i=1}^{n}d_i\big((T^\pi V)(i)-V(i)\big)^2.
+\\mathbb E_{\\mathbf d}[R]=\\sum_{i=1}^{n}d_iR(i),\\qquad
+\\operatorname{MSBE}_{\\mathbf d}(V)=\\sum_{i=1}^{n}d_i\\big((T^\\pi V)(i)-V(i)\\big)^2.
 $$
 
 Here R(i) is the expected immediate reward under the chosen policy and T^pi is that policy's Bellman operator. The MSBE is the squared expected Bellman residual; averaging squared single-transition TD errors generally includes additional conditional variance and is not the same quantity.
@@ -118,8 +122,8 @@ Reference: [Watkins and Dayan, Q-learning (1992)](https://link.springer.com/arti
 For a deterministic discrete-time plant x(t+1) = f(x(t), pi(x(t))) with equilibrium at 0, a standard sufficient route is a positive-definite Lyapunov function L and an invariant domain D such that:
 
 $$
-L(0)=0,\qquad L(x)>0\;(x\ne0),\qquad
-L(f(x,\pi(x)))-L(x)\le-\alpha(\|x\|)\quad(x\in D),
+L(0)=0,\\qquad L(x)>0\\;(x\\ne0),\\qquad
+L(f(x,\\pi(x)))-L(x)\\le-\\alpha(\\|x\\|)\\quad(x\\in D),
 $$
 
 where alpha is positive away from zero and appropriate continuity/bounding assumptions hold. This supports asymptotic stability within the certified domain. A global claim additionally requires global conditions such as radial unboundedness and forward completeness/invariance as appropriate. Disturbances and stochastic plants require corresponding robust or stochastic conditions; an expected decrease is not a pointwise deterministic guarantee.
@@ -148,9 +152,6 @@ Existing AiPDF and deployment files remain in this repository.
 ## WebMCP
 
 In compatible browsers, the page registers `audit_transition_dataset` through `document.modelContext.registerTool`. It accepts P, d, optional R and source; updates the visible audit; and returns the computed results. Unsupported browsers retain the ordinary Pulse controls. Registration and agent invocation require runtime verification. AIWEB Call is a published-media/business-call connector, not a GitHub or matrix execution backend, so no external calls are sent.
-
-
----
 
 ## MUYPDF.AI — Living System Edition 02
 
