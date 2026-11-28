@@ -26,3 +26,22 @@ Write-Stage "Project registry: $Root\ecosystem\PROJECT_REGISTRY.json"
 Write-Stage "Workflow registry: $Root\ecosystem\WORKFLOW_REGISTRY.json"
 Write-Stage "Desktop security boundary preserved: Windows Hello and Ctrl+Alt+Del remain OS-managed."
 Write-Stage "Bootstrap complete. Log=$Log"
+
+# Idempotent universal audio commands in the current user's PowerShell profile.
+$AudioProfile = $PROFILE
+$AudioMarker = '# >>> NEXUS OMNIAUDIO COMMANDS >>>'
+if (-not (Test-Path $AudioProfile)) { New-Item -ItemType File -Force -Path $AudioProfile | Out-Null }
+$ExistingProfile = Get-Content $AudioProfile -Raw -ErrorAction SilentlyContinue
+if (-not $ExistingProfile.Contains($AudioMarker)) {
+  Copy-Item $AudioProfile ($AudioProfile + '.nexus-backup-' + (Get-Date -Format 'yyyyMMddHHmmss')) -ErrorAction SilentlyContinue
+  $AudioBlock = @'
+# >>> NEXUS OMNIAUDIO COMMANDS >>>
+if (-not $env:NEXUS_REPO) { $env:NEXUS_REPO = Join-Path $HOME 'Azazeleous\-z-m' }
+function nx-audio { & node (Join-Path $env:NEXUS_REPO 'audio\bin\nx-audio.mjs') @args }
+function omniava { nx-audio ui }
+function abracadabra { nx-audio ui }
+# <<< NEXUS OMNIAUDIO COMMANDS <<<
+'@
+  Add-Content -Path $AudioProfile -Value $AudioBlock
+  Write-Stage "Omniaudio functions added to PowerShell profile."
+} else { Write-Stage "Omniaudio PowerShell functions already present." }
