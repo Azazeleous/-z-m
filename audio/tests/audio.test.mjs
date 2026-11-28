@@ -34,7 +34,9 @@ test("audio UI server exposes loopback health and refuses unknown paths",async()
     assert.ok(response,"server did not start");
     const body=await response.json();
     assert.equal(body.ok,true);
-    const manifest=await fetch(`http://127.0.0.1:${port}/registry`);\n    assert.equal(manifest.status,200);\n    const missing=await fetch(`http://127.0.0.1:${port}/missing`);
+    const manifest=await fetch(`http://127.0.0.1:${port}/registry`);
+    assert.equal(manifest.status,200);
+    const missing=await fetch(`http://127.0.0.1:${port}/missing`);
     assert.equal(missing.status,404);
   } finally {child.kill("SIGTERM")}
 });
