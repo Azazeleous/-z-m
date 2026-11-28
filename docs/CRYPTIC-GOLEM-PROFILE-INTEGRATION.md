@@ -16,6 +16,7 @@ The `-z-m` repository is the Azazeleous master profile and integration spine. It
 | Golem agent profile | `CRYPTIC/src/agent-runtime/` | Model-independent agent interface |
 | Provider adapter | `CRYPTIC/src/agent-runtime/provider.mjs` | Ollama/OpenAI-compatible inference |
 | MCP endpoint | `CRYPTIC/src/agent-runtime/server.mjs` | Typed tool discovery and invocation |
+| Workflow planner | `CRYPTIC/src/agent-runtime/workflow.mjs` | Capability registry and plan-only DAG validation/order |
 | Provenance ingestion | `CRYPTIC/src/agent-runtime/ingestion.mjs` | Hash-bound source observations |
 | Model/data roadmap | `CRYPTIC/docs/CRYPTIC-GOLEM-MODEL-AND-MCP-FOUNDATION.md` | Evolution and acceptance gates |
 | Profile orchestration | `-z-m` | Project registry, workflow registration, device adapters |
@@ -71,7 +72,7 @@ Golem request
 
 ## GAIA command scripture integration
 
-The operator command foundation is documented in the private [machackabook/scriptures repository](https://github.com/machackabook/scriptures), with the active proposal at [scriptures PR #3](https://github.com/machackabook/scriptures/pull/3).
+The Golem runtime now exposes a plan-only typed DAG planner through MCP. It rejects unregistered capabilities, duplicate step IDs, missing dependencies and cycles; it does not execute workflow stages. The operator command foundation is documented in the private [machackabook/scriptures repository](https://github.com/machackabook/scriptures), with the active proposal at [scriptures PR #3](https://github.com/machackabook/scriptures/pull/3).
 
 - Command scripture: `docs/GOLEM-GAIA-COMMAND-SCRIPTURE-V1.md`
 - Polyglot, Sentinel and OmniAudio architecture: `docs/GOLEM-POLYGLOT-AUTOMATION-AND-SENTINEL.md`
