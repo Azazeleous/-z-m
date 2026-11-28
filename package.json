@@ -9,7 +9,9 @@
   },
   "scripts": {
     "start": "node core/bridge/server.mjs",
-    "test": "node --test core/bridge/server.test.mjs",
-    "health": "node -e \"fetch('http://127.0.0.1:6080/health').then(r=>r.text()).then(console.log).catch(e=>{console.error(e.message);process.exitCode=1})\""
+    "test": "node --test core/bridge/server.test.mjs audio/tests/audio.test.mjs",
+    "health": "node -e \"fetch('http://127.0.0.1:6080/health').then(r=>r.text()).then(console.log).catch(e=>{console.error(e.message);process.exitCode=1})\"",
+    "audio:doctor": "node audio/bin/nx-audio.mjs doctor",
+    "audio:ui": "node audio/bin/nx-audio.mjs ui"
   }
 }

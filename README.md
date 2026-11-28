@@ -17,6 +17,9 @@ The repository is the **master profile and integration spine** for the Azazeleou
 - [Windows GAIA's Window bootstrap](bootstrap/windows/GAIA-WINDOW.ps1)
 - [Samsung Termux bootstrap](bootstrap/termux/GAIA-TERMUX.sh)
 - [Termux safe ZIP Archive Forge](termux/nexus_archive_forge.sh)
+- [NEXUS OMNIAUDIO subsystem](audio/README.md)
+- [Universal Omniaudio integration contract](docs/OMNIAUDIO-UNIVERSAL-INTEGRATION-V15.md)
+- [Curated audio / Total Commander plugin catalog](audio/plugin-catalog.json)
 - [AZAZEL / Marino ledger notebook](notebooks/azazel_living_ledger.ipynb)
 
 ## Living integration workflow
@@ -48,6 +51,10 @@ Projects: `http://127.0.0.1:6080/api/projects`
 Workflows: `http://127.0.0.1:6080/api/workflows`
 
 These commands are repository instructions, not proof that a host is currently configured or healthy. The bridge is local-only by default. Remote access requires authenticated encrypted transport and a separate authorization policy.
+
+## NEXUS OMNIAUDIO — universal audio and assistant surface
+
+The `audio/` subsystem provides a capability-aware `nx-audio` CLI, loopback assistant UI, Azazel/Lilith voice presentation profiles, opt-in browser spectrum/microphone tools, local CRYPTIC Golem chat routing, and a Gemini Lyria 3.5 generation adapter. Run `node audio/bin/nx-audio.mjs doctor` to inspect host capabilities; `node audio/bin/nx-audio.mjs ui` launches the local workbench on `127.0.0.1:6081`. See the [integration contract](docs/OMNIAUDIO-UNIVERSAL-INTEGRATION-V15.md) for Airfoil, Fission, `afplay`, Total Commander and platform limitations. Device-level audio and assistant capabilities require host-specific verification.
 
 ## Nested Oracle — controlled transition kernel
 

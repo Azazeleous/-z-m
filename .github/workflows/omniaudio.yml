@@ -1,0 +1,36 @@
+name: NEXUS Omniaudio Validation
+on:
+  push:
+    branches:
+      - "feat/omniaudio-*"
+    paths:
+      - "audio/**"
+      - "bootstrap/**"
+      - "ecosystem/**"
+      - "package.json"
+      - ".github/workflows/omniaudio.yml"
+  pull_request:
+    paths:
+      - "audio/**"
+      - "bootstrap/**"
+      - "ecosystem/**"
+      - "package.json"
+  workflow_dispatch:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Syntax checks
+        run: |
+          node --check audio/bin/nx-audio.mjs
+          node --check audio/server.mjs
+          bash -n bootstrap/termux/GAIA-TERMUX.sh
+      - name: Validate JSON manifests
+        run: |
+          node -e "for (const f of ['audio/registry.json','audio/personas.json','audio/plugin-catalog.json','ecosystem/PROJECT_REGISTRY.json','ecosystem/WORKFLOW_REGISTRY.json','package.json']) JSON.parse(require('fs').readFileSync(f,'utf8'));"
+      - name: Test profile and Omniaudio
+        run: npm test

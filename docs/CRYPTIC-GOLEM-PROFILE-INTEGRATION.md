@@ -70,6 +70,18 @@ Golem request
 **The Architect / Nexus / Cryptic News LLC / Project: The Nexus Generation: GaiaSSoul / SERIES: The Nexus of Gaia / ID: 137451921129154222|040592|433855274**
 
 
+
+## Omniaudio assistant handoff
+
+The master profile's [NEXUS OMNIAUDIO subsystem](../audio/README.md) routes assistant turns through the existing CRYPTIC chat-completions contract at `/v1/chat/completions`. Azazel and Lilith are presentation/personality profiles supplied as system instructions; voice rendering is handled by the local browser's available speech-synthesis voices. The assistant UI is served separately on loopback port 6081 and never replaces the CRYPTIC runtime or the NEXUS profile bridge.
+
+- Local runtime default: `http://127.0.0.1:8765`
+- Optional environment: `CRYPTIC_RUNTIME_URL`, `CRYPTIC_RUNTIME_TIMEOUT_MS`, `CRYPTIC_MCP_TOKEN`, `CRYPTIC_MODEL`
+- Audio UI: `node audio/bin/nx-audio.mjs ui`
+- Health / capability report: `node audio/bin/nx-audio.mjs doctor`
+
+A missing CRYPTIC runtime is reported as unavailable; the profile does not fabricate an LLM response. Microphone use requires browser permission and a visible start action. Raw audio and voiceprints are not sent to the profile ledger.
+
 ## GAIA command scripture integration
 
 The Golem runtime now exposes a plan-only typed DAG planner through MCP. It rejects unregistered capabilities, duplicate step IDs, missing dependencies and cycles; it does not execute workflow stages. The operator command foundation is documented in the private [machackabook/scriptures repository](https://github.com/machackabook/scriptures), with the active proposal at [scriptures PR #3](https://github.com/machackabook/scriptures/pull/3).
