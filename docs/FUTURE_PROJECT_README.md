@@ -297,32 +297,32 @@ Each item is an independently trackable deliverable. Work should proceed in orde
 This document evolves through reviewed changes—not silent autonomous rewrites.
 
 For every roadmap update:
-1. Inspect the current branch, open pull requests, registries, and capability ledger.
-2. Gather source evidence from the canonical repositories and user-provided project material.
-3. Compare current implementation with the roadmap; do not assume old claims remain true.
-4. Propose a bounded change with affected files, risk, test plan, rollback, and owner.
-5. Implement on a feature branch.
-6. Run relevant tests and record actual outputs.
-7. Update the capability ledger and this README in the same change.
-8. Open or update a pull request for review; do not self-merge a high-risk change.
-9. Preserve the prior state and append an evolution entry with date, commit, evidence, and known gaps.
-10. Re-evaluate dependent roadmap steps after every interface or schema change.
+101. Inspect the current branch, open pull requests, registries, and capability ledger.
+102. Gather source evidence from the canonical repositories and user-provided project material.
+103. Compare current implementation with the roadmap; do not assume old claims remain true.
+104. Propose a bounded change with affected files, risk, test plan, rollback, and owner.
+105. Implement on a feature branch.
+106. Run relevant tests and record actual outputs.
+107. Update the capability ledger and this README in the same change.
+108. Open or update a pull request for review; do not self-merge a high-risk change.
+109. Preserve the prior state and append an evolution entry with date, commit, evidence, and known gaps.
+110. Re-evaluate dependent roadmap steps after every interface or schema change.
 
 Suggested cadence: run a read-only health/coverage review daily when configured; review roadmap and evidence weekly; publish a versioned roadmap edition on each meaningful integration milestone. Scheduling is a future capability and is not implied to be active by this document.
 
 ## 10. Immediate next work queue
 
 The highest-leverage next sequence is:
-1. Validate both registry files against schemas and actual repository metadata.
-2. Run the existing bridge tests and add missing API contract tests.
-3. Inspect the current sanitizer/router implementation and replace any lossy or arbitrary-shell execution path with raw-preserving analysis and typed routing.
-4. Verify CRYPTIC Golem runtime and MCP contracts on Windows and Termux independently.
-5. Run Termux and Windows doctors and record real host receipts.
-6. Implement event envelope + append/replay tests.
-7. Add adapter manifests and start with read-only browser/device discovery.
-8. Add authenticated sync only after enrollment, revocation, and replay protection are tested.
-9. Update the dashboard from real bridge/ledger data.
-10. Release only when acceptance evidence exists for each included capability.
+111. Validate both registry files against schemas and actual repository metadata.
+112. Run the existing bridge tests and add missing API contract tests.
+113. Inspect the current sanitizer/router implementation and replace any lossy or arbitrary-shell execution path with raw-preserving analysis and typed routing.
+114. Verify CRYPTIC Golem runtime and MCP contracts on Windows and Termux independently.
+115. Run Termux and Windows doctors and record real host receipts.
+116. Implement event envelope + append/replay tests.
+117. Add adapter manifests and start with read-only browser/device discovery.
+118. Add authenticated sync only after enrollment, revocation, and replay protection are tested.
+119. Update the dashboard from real bridge/ledger data.
+120. Release only when acceptance evidence exists for each included capability.
 
 ## 11. Current baseline — 2026-11-28
 
