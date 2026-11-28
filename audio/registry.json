@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0.0",
+  "system": "NEXUS OMNIAUDIO",
+  "version": "15.0.0",
+  "principle": "One capability-gated audio contract with native adapters; unavailable routes remain visible and are never silently simulated.",
+  "capabilities": [
+    {"id":"audio.input","kind":"capture","platforms":["android","windows","macos","linux","browser"],"consent":"explicit"},
+    {"id":"audio.output","kind":"playback","platforms":["android","windows","macos","linux","browser"]},
+    {"id":"audio.spectrum","kind":"analysis","platforms":["browser","node"],"consent":"explicit-for-live-input"},
+    {"id":"audio.voice.duality","kind":"assistant","platforms":["android","windows","macos","linux","browser"]},
+    {"id":"audio.speech.recognition","kind":"speech","platforms":["browser","android-adapter","windows-adapter"],"consent":"explicit"},
+    {"id":"audio.speech.synthesis","kind":"speech","platforms":["browser","windows-adapter","macos-adapter","android-adapter"]},
+    {"id":"audio.spatial","kind":"rendering","platforms":["browser","windows","macos","android"],"status":"capability-dependent"},
+    {"id":"audio.network.receiver","kind":"transport","platforms":["airfoil-satellite","airplay","bluetooth","chromecast"],"status":"optional"},
+    {"id":"audio.music.generate","kind":"generation","platforms":["cloud-api"],"provider":"Google Lyria 3.5","requires_secret":"GEMINI_API_KEY"}
+  ],
+  "adapters": [
+    {"id":"web-audio","status":"implemented","entry":"audio/web/omniaudio.html","platforms":["modern-browsers"]},
+    {"id":"termux-media-player","status":"capability-detected","platforms":["android-termux"]},
+    {"id":"ffmpeg","status":"capability-detected","platforms":["android-termux","windows","macos","linux"]},
+    {"id":"pulseaudio-pipewire","status":"capability-detected","platforms":["linux","termux-when-configured"]},
+    {"id":"alsa","status":"capability-detected","platforms":["linux"]},
+    {"id":"afplay","status":"macos-only","platforms":["macos"]},
+    {"id":"airfoil-satellite","status":"optional-external-receiver","platforms":["android","ios","windows","macos"]},
+    {"id":"airfoil-mac-transmitter","status":"optional-external-transmitter","platforms":["macos"]},
+    {"id":"fission","status":"optional-editor-not-router","platforms":["macos"]},
+    {"id":"total-commander-plugins","status":"catalog-reference-only","platforms":["windows"]}
+  ],
+  "legacy_aliases": [
+    {"name":"allafplay","resolution":"unknown-command","replacement":"Use the platform adapter selected by nx-audio doctor; afplay is macOS-only."},
+    {"name":"fission-routing","resolution":"not-a-routing-engine","replacement":"Fission is an audio editor; use OS audio routing adapters for routing."}
+  ],
+  "safety": {
+    "microphone_requires_user_action": true,
+    "network_bind_default": "127.0.0.1",
+    "no_automatic_plugin_install": true,
+    "no_hidden_audio_payload_transport": true,
+    "ledger_stores_metadata_not_raw_audio": true
+  }
+}
