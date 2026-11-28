@@ -95,19 +95,26 @@
       "id": "audio-workbench",
       "name": "OmniAudio / Lyra Workbench",
       "projects": [
+        "omniaudio-universal",
         "omni-kernel",
         "geocore-tone"
       ],
       "targets": [
+        "android-termux",
         "windows",
-        "termux"
+        "macos",
+        "linux",
+        "browser"
       ],
       "trigger": "manual",
       "steps": [
-        "inspect audio devices",
-        "select local speech or audio adapter",
+        "inspect host platform and available audio devices",
+        "detect supported native playback, capture, conversion and network receiver adapters",
+        "select a user-approved local or remote audio route",
+        "request microphone permission only for an explicit capture session",
+        "apply speech ducking and restore the music bed after assistant output",
         "process user-provided or consented audio",
-        "record adapter and output provenance"
+        "record adapter metadata and verification scope without storing raw microphone samples"
       ],
       "approval": "microphone-consent-required",
       "risk": "medium"
@@ -180,6 +187,57 @@
         "prepare proposed Git changes for human review"
       ],
       "approval": "required-before-device-pairing-package-install-resource-change-or-Git-push",
+      "risk": "medium"
+    },
+    {
+      "id": "audio-assistant-session",
+      "name": "Omniaudio Dual-Voice Assistant Session",
+      "projects": [
+        "omniaudio-universal",
+        "cryptic",
+        "nested-oracle"
+      ],
+      "targets": [
+        "android-termux",
+        "windows",
+        "macos",
+        "linux",
+        "browser"
+      ],
+      "trigger": "manual",
+      "steps": [
+        "select Azazel or Lilith presentation profile",
+        "send conversation turn to the local CRYPTIC Golem runtime",
+        "render response using a device-available speech synthesis voice",
+        "duck a connected music bed during speech",
+        "yield speech output when the user interrupts",
+        "append non-sensitive session metadata and outcome"
+      ],
+      "approval": "explicit-user-action-for-microphone; local-runtime-required-for-model-response",
+      "risk": "medium"
+    },
+    {
+      "id": "lyria-media-generation",
+      "name": "Lyria 3.5 Music Generation",
+      "projects": [
+        "omniaudio-universal",
+        "nested-oracle"
+      ],
+      "targets": [
+        "windows",
+        "macos",
+        "linux",
+        "android-termux"
+      ],
+      "trigger": "manual",
+      "steps": [
+        "validate user music prompt",
+        "verify GEMINI_API_KEY exists only in local environment",
+        "submit prompt to documented Gemini Interactions endpoint",
+        "save generated audio and prompt sidecar locally",
+        "hash output and register media metadata for optional Obsidian indexing"
+      ],
+      "approval": "explicit-generation-request-and-provider-authentication",
       "risk": "medium"
     }
   ],
