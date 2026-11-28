@@ -77,6 +77,8 @@ Registry, workflow contract, loopback API, Windows launcher, Termux launcher, ma
 Add Node built-in tests for API routes, schema validation, event append/replay, and port conflict handling. Add a single cross-platform CLI doctor and package manifests.
 ### Stage 3 — specialist adapters
 Import or link exact pinned revisions of OMNI-KERNEL audio tools and CRYPTIC ingestion/provenance interfaces. Add Geocore WAV adapter. Each adapter receives contract tests.
+### Stage 3.5 — Omniaudio profile integration
+Add the capability-gated `audio/` subsystem, universal `nx-audio` command, local dual-voice assistant surface, Lyria 3.5 adapter, and curated optional plugin catalog. Keep OMNI-KERNEL as the versioned source for its stream, feedback and Termux recovery engines. Do not claim device audio, Airfoil, spatial output or microphone support healthy until host acceptance checks pass.
 ### Stage 4 — device and media integration
 Windows audio/PowerShell/browser automation and Termux:API/Lyra routes, each capability-gated and user-visible.
 ### Stage 5 — authenticated cross-device sync
@@ -101,6 +103,9 @@ git clone https://github.com/Azazeleous/-z-m.git "$HOME/Æ/NEXUS"
 bash "$HOME/Æ/NEXUS/bootstrap/termux/GAIA-TERMUX.sh"
 curl http://127.0.0.1:6080/health
 ```
+
+## Omniaudio profile integration
+The master profile now has a first implementation slice at `audio/`: capability registry, Azazel/Lilith presentation profiles, local assistant UI on `127.0.0.1:6081`, CRYPTIC Golem chat adapter, Web Audio spectrum/reference oscillator, optional music-bed ducking, Lyria 3.5 API adapter, and Windows/Termux command entrypoints. The existing NEXUS bridge remains on `127.0.0.1:6080`. See [Omniaudio universal integration](OMNIAUDIO-UNIVERSAL-INTEGRATION-V15.md). Hardware and native assistant-role integration remain unverified.
 
 ## Known gaps
 The bridge is local-only and intentionally does not yet relay data between devices. The Windows browser terminal, full three-region compositor, authenticated remote transport, model container runtime, live sensor adapters, Azure DevOps workers, and audio/media adapters still require implementation and acceptance testing. Existing specialist repositories are linked as sources of truth; their full contents have not been copied into this repository.
