@@ -5,11 +5,13 @@ on:
     branches: [main, "codex/**"]
     paths:
       - "ecosystem/REPOSITORY_CATALOG.json"
+      - "ecosystem/PROJECT_REGISTRY.json"
       - "scripts/validate-ecosystem-catalog.mjs"
       - ".github/workflows/ecosystem-catalog.yml"
   pull_request:
     paths:
       - "ecosystem/REPOSITORY_CATALOG.json"
+      - "ecosystem/PROJECT_REGISTRY.json"
       - "scripts/validate-ecosystem-catalog.mjs"
       - ".github/workflows/ecosystem-catalog.yml"
 
@@ -26,5 +28,5 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Validate catalog and safety gates
+      - name: Validate catalog and project registry consistency
         run: node scripts/validate-ecosystem-catalog.mjs
