@@ -19,10 +19,10 @@ test("CLI help is available without platform audio tools",()=>{
   assert.match(r.stdout,/OMNIAUDIO v15/);
 });
 test("voice prompt generation selects only known personas",()=>{
-  const good=spawnSync(process.execPath,[cli,"assistant","lilith","hello"],{encoding:"utf8"});
+  const good=spawnSync(process.execPath,[cli,"prompt","lilith","hello"],{encoding:"utf8"});
   assert.equal(good.status,0,good.stderr);
   assert.match(good.stdout,/Creative conversational counterpart/);
-  const bad=spawnSync(process.execPath,[cli,"assistant","unknown"],{encoding:"utf8"});
+  const bad=spawnSync(process.execPath,[cli,"prompt","unknown"],{encoding:"utf8"});
   assert.equal(bad.status,1);
 });
 test("audio UI server exposes loopback health and refuses unknown paths",async()=>{
@@ -34,7 +34,7 @@ test("audio UI server exposes loopback health and refuses unknown paths",async()
     assert.ok(response,"server did not start");
     const body=await response.json();
     assert.equal(body.ok,true);
-    const missing=await fetch(`http://127.0.0.1:${port}/missing`);
+    const manifest=await fetch(`http://127.0.0.1:${port}/registry`);\n    assert.equal(manifest.status,200);\n    const missing=await fetch(`http://127.0.0.1:${port}/missing`);
     assert.equal(missing.status,404);
   } finally {child.kill("SIGTERM")}
 });
