@@ -67,3 +67,14 @@ Golem request
 ---
 
 **The Architect / Nexus / Cryptic News LLC / Project: The Nexus Generation: GaiaSSoul / SERIES: The Nexus of Gaia / ID: 137451921129154222|040592|433855274**
+
+
+## GAIA command scripture integration
+
+The operator command foundation is documented in the private [machackabook/scriptures repository](https://github.com/machackabook/scriptures), with the active proposal at [scriptures PR #3](https://github.com/machackabook/scriptures/pull/3).
+
+- Command scripture: `docs/GOLEM-GAIA-COMMAND-SCRIPTURE-V1.md`
+- Polyglot, Sentinel and OmniAudio architecture: `docs/GOLEM-POLYGLOT-AUTOMATION-AND-SENTINEL.md`
+- TDOC V13 local command entrypoint: `scripts/tdoc-gaia-golem-v13.sh`
+
+This profile remains the routing and workflow registry; CRYPTIC remains the runtime implementation owner; scriptures holds the private operator documentation and device bootstrap reference. The TDOC script is a local Termux/Linux foundation, not a deployed cross-device controller. Its scheduled tasks are read-only and never auto-push.
