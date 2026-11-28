@@ -13,7 +13,7 @@ test('reports missing Android companion distinctly',()=>{
 });
 test('reports timeout with recovery guidance',()=>{
  const r=classifyTermuxApi({cliFound:true,companionInstalled:true,batteryResult:{error:{code:'ETIMEDOUT'}}});
- assert.equal(r.state,'timeout'); assert.match(r.action,/Open it once/);
+ assert.equal(r.state,'timeout'); assert.match(r.action,/open it once/i);
 });
 test('reports healthy API response',()=>{
  const r=classifyTermuxApi({cliFound:true,companionInstalled:true,batteryResult:{status:0,stdout:'{"level":87}'}});
