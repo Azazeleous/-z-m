@@ -23,7 +23,7 @@ Each stage must leave evidence. Unknown is not green.
 | `CRYPTIC` | Provenance, source registry, verification, error correction, enrollment and scoped runtime | Adapter candidate |
 | `OMNI-KERNEL` | Audio, Termux recovery, media utilities and source catalog | Adapter candidate |
 | `Geocore-Shepopalopadousard-Tone-Engine` | Browser tone synthesis and export | Adapter candidate |
-| `Graphing` | Living System visualization and graph panels | Adapter candidate |
+| `Graphing` | Living System visualization and graph panels | Security review required |
 | `Defi-` | Arbitrage analysis, paper evaluation, mining telemetry and ledger interfaces | Security review required |
 | `The-Golden-Atlas-Forge` | Historical specifications and source archive | Archive only |
 | `next.js` | Upstream framework fork | Excluded from mesh |
@@ -57,7 +57,7 @@ The machine-readable catalog records source evidence and known limitations. Upda
 
 - CRYPTIC owns its verification, provenance, enrollment, and policy implementation. The master consumes versioned evidence; it does not rewrite CRYPTIC's canonical state.
 - The master owns orchestration metadata and cross-project workflow admission, not specialist computation.
-- Graphing is a presentation/inspection surface. Camera, layout, animation and user interaction must not mutate authoritative kernel state.
+- Graphing is a presentation/inspection surface. Camera, layout, animation and user interaction must not mutate authoritative kernel state. Its current server also exposes memory and quarantine reads without an observed authentication middleware; keep it disconnected until [Graphing issue #1](https://github.com/Azazeleous/Graphing/issues/1) is resolved.
 - OMNI-KERNEL and Geocore provide media capabilities only through explicit local permissions and capability-scoped adapters.
 - Golden Atlas artifacts remain inert source material until individually reviewed, checksummed, licensed and tested.
 - Defi- remains disconnected from network-facing orchestration until its security review is closed with evidence.
@@ -122,9 +122,9 @@ Use its documented, versioned audio stream, feedback and Termux recovery artifac
 
 Keep synthesis in its browser runtime. Expose only a typed request/result boundary to the master: preset ID, duration bound, sample rate, output format, output digest and export manifest. Do not expose raw filesystem or shell access to the renderer.
 
-### 4. Graphing → read-only visualization
+### 4. Graphing → read-only visualization (security-gated)
 
-Consume normalized snapshots from the master and CRYPTIC. Treat the current Living System source registry's fingerprints and status labels as claims until each source is independently recomputed and tied to a commit or signed artifact. Visualization state must remain separate from kernel state.
+The visualization role is a good fit, but the current server binds to `0.0.0.0` and its `/v1/memory` and `/v1/genesis/status` GET routes return memory/quarantine data without an observed authentication middleware. Keep the repository disconnected until [Graphing issue #1](https://github.com/Azazeleous/Graphing/issues/1) is remediated and tested. After that, consume normalized snapshots from the master and CRYPTIC. Treat source-registry fingerprints and runtime labels as claims until independently recomputed and tied to a commit or signed artifact. Visualization state must remain separate from kernel state.
 
 ### 5. Defi- → quarantined review
 
@@ -163,7 +163,7 @@ A passing CI job proves only the tested commit and test profile. It does not pro
 - CRYPTIC: source adapter contract and extensive capability ledger are present; first integration candidate.
 - OMNI-KERNEL: versioned audio and recovery documentation is present; local adapter remains to be implemented.
 - Geocore: standalone React/Vite tone engine; no master adapter verified.
-- Graphing: React/Vite visual runtime with D3 and convergence modules; source fingerprints not independently verified.
+- Graphing: React/Vite visual runtime with D3 and convergence modules; [issue #1](https://github.com/Azazeleous/Graphing/issues/1) blocks integration pending authenticated reads, loopback-first binding and data minimization.
 - Defi-: issue #1 opened; do not connect until resolved.
 - Golden Atlas: archival repository with a placeholder README; artifact curation required.
 
