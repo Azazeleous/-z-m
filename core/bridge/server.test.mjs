@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
+import http from 'node:http';
 import { mkdtemp, rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
@@ -35,6 +36,22 @@ async function startBridge(t, overrides = {}) {
   }
   assert.equal(ready, true, 'bridge should start and pass health check');
   return { base, child };
+}
+function requestWithHost(base, host) {
+  const target = new URL(base);
+  return new Promise((resolve, reject) => {
+    const request = http.request({
+      hostname: target.hostname,
+      port: Number(target.port),
+      path: '/health',
+      headers: { host }
+    }, response => {
+      response.resume();
+      response.on('end', () => resolve(response.statusCode));
+    });
+    request.on('error', reject);
+    request.end();
+  });
 }
 
 test('NEXUS bridge health, registries, and append-only event endpoint', async t => {
@@ -70,11 +87,7 @@ test('NEXUS rejects cross-origin and DNS-rebinding-style requests', async t => {
     body: JSON.stringify({ type: 'blocked.event', payload: {} })
   });
   assert.equal(crossOrigin.status, 403);
-
-  const hostileHost = await fetch(base + '/health', {
-    headers: { host: 'attacker.example' }
-  });
-  assert.equal(hostileHost.status, 403);
+  assert.equal(await requestWithHost(base, 'attacker.example'), 403);
 });
 
 test('NEXUS validates JSON content type and event shape', async t => {
