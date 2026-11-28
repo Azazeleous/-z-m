@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import {spawnSync} from "node:child_process";
+import {spawnSync,spawn} from "node:child_process";
 import {fileURLToPath} from "node:url";
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..","..");
 const cli=path.join(ROOT,"audio","bin","nx-audio.mjs");
@@ -38,4 +38,3 @@ test("audio UI server exposes loopback health and refuses unknown paths",async()
     assert.equal(missing.status,404);
   } finally {child.kill("SIGTERM")}
 });
-import {spawn} from "node:child_process";
