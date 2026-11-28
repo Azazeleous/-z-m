@@ -16,6 +16,9 @@ The repository is now the **master profile and integration spine** for the Azaze
 - [Samsung Termux bootstrap](bootstrap/termux/GAIA-TERMUX.sh)
 - [Termux safe ZIP Archive Forge](termux/nexus_archive_forge.sh)
 - [AZAZEL / Marino ledger notebook](notebooks/azazel_living_ledger.ipynb)
+- [Ditto / Marino UCC PWA architecture](docs/DITTO_MARINO_UCC_PWA.md)
+- [Ditto capability manifest](ecosystem/DITTO_CAPABILITY_MANIFEST.json)
+- [Ditto source-to-adapter workflow](workflows/ditto-marino-source-to-adapter.json)
 
 ## Existing specialist repositories
 
