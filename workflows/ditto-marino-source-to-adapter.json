@@ -1,0 +1,37 @@
+{
+  "id": "ditto-source-to-adapter",
+  "name": "Ditto Authorized Source-to-Adapter Pipeline",
+  "version": "1.0.0",
+  "trigger": "manual-or-approved-schedule",
+  "approval": "required-before-external-access-write-or-deploy",
+  "risk": "high",
+  "steps": [
+    "select source and declare authorization",
+    "capture origin, revision, license and SHA-256 digests",
+    "inventory HTML, CSS, assets, APIs and runtime assumptions",
+    "normalize into versioned adapter manifest",
+    "map supported capabilities and report unsupported/native-only features",
+    "run static analysis and dependency/license checks",
+    "build isolated preview with network/filesystem denied by default",
+    "run UI, contract, accessibility and security checks",
+    "request human approval for external access, writes or deployment",
+    "produce reproducible PWA bundle and build receipt",
+    "register adapter and append provenance event"
+  ],
+  "outputs": [
+    "source-provenance.json",
+    "source-inventory.json",
+    "adapter-manifest.json",
+    "security-review.json",
+    "preview-build/",
+    "build-receipt.json"
+  ],
+  "constraints": [
+    "authorized source only",
+    "license and attribution preserved",
+    "no arbitrary shell execution",
+    "network deny-by-default",
+    "human approval for external side effects"
+  ],
+  "status": "declarative-not-executable"
+}
