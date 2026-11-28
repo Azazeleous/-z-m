@@ -81,6 +81,7 @@
       "trigger": "manual-or-approved-schedule",
       "steps": [
         "inspect repository metadata and current revision",
+        "plan selected stages as a typed dependency graph; reject unknown capabilities and cycles",
         "build bounded file manifest using ignore and secret-exclusion rules",
         "select sources for ingestion",
         "ingest selected files through CRYPTIC provenance tools",
