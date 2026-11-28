@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0.0",
+  "profile": "AZAZELEOUS",
+  "master_repository": "Azazeleous/-z-m",
+  "principle": "One shared integration spine; specialist repositories remain independently versioned sources of truth.",
+  "projects": [
+    {
+      "id": "nested-oracle",
+      "name": "Azazeleous Nested Oracle",
+      "repository": "https://github.com/Azazeleous/-z-m",
+      "role": "Profile, presentation, orchestration entry point",
+      "status": "active"
+    },
+    {
+      "id": "gaia-genesis",
+      "name": "GAIA Genesis / GAIA's Window",
+      "repository": "https://github.com/Azazeleous/GAIA-Genesis-v12",
+      "role": "Windows and web runtime target",
+      "status": "historical-target-unverified"
+    },
+    {
+      "id": "omni-kernel",
+      "name": "OMNI-KERNEL / Oracle Singularity",
+      "repository": "https://github.com/Azazeleous/OMNI-KERNEL-The-Oracle-Singularity",
+      "role": "Audio, Termux recovery, media adapters, source catalog",
+      "status": "existing-repository"
+    },
+    {
+      "id": "cryptic",
+      "name": "CRYPTIC",
+      "repository": "https://github.com/Azazeleous/CRYPTIC",
+      "role": "Provenance, ingestion, verification, extension trust and runtime architecture",
+      "status": "existing-repository"
+    },
+    {
+      "id": "geocore-tone",
+      "name": "Geocore Shepard Tone Engine",
+      "repository": "https://github.com/Azazeleous/Geocore-Shepopalopadousard-Tone-Engine",
+      "role": "Browser-based tone synthesis and WAV export",
+      "status": "existing-repository"
+    },
+    {
+      "id": "welcome-sentience",
+      "name": "Welcome Sentience",
+      "repository": "https://github.com/NexusCryptic/Welcome-Sentience",
+      "role": "Public mesh gateway and project onboarding",
+      "status": "external-organization-repository"
+    }
+  ],
+  "environments": [
+    {
+      "id": "gaias-window",
+      "platform": "Windows 11",
+      "runtime": "PowerShell + Node.js",
+      "role": "Desktop control plane, browser terminal, development and media integrations"
+    },
+    {
+      "id": "samsung-termux",
+      "platform": "Android / Termux",
+      "runtime": "Bash + Node.js",
+      "role": "Mobile controller, local automations, audio and archive workflows"
+    }
+  ],
+  "integration_rules": [
+    "Do not overwrite specialist repositories or silently duplicate their source.",
+    "Use versioned adapters and explicit workflow manifests.",
+    "No credentials in Git; use OS environment variables and local secret stores.",
+    "Local API binds to loopback by default; remote access requires an authenticated encrypted tunnel and explicit configuration.",
+    "Treat telemetry and model outputs as untrusted until schema-validated and reviewed.",
+    "Mark each integration planned, configured, healthy, degraded, or disabled based on checks."
+  ]
+}
