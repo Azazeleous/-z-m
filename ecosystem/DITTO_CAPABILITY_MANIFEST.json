@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "ditto-marino",
+  "name": "Ditto / Marino UCC PWA",
+  "status": "design-integrated-runtime-not-implemented",
+  "purpose": "Adaptive notebook PWA with authorized source ingestion, versioned polyglot adapters and reusable feature contracts.",
+  "source_policy": {
+    "authorization_required": true,
+    "license_and_attribution_preserved": true,
+    "source_provenance_required": true,
+    "untrusted_source_isolated": true
+  },
+  "pipeline": [
+    "discover",
+    "provenance",
+    "inspect",
+    "normalize",
+    "plan",
+    "sandbox",
+    "verify",
+    "approve",
+    "build",
+    "register",
+    "sync"
+  ],
+  "capability_model": {
+    "adapter_manifest_required": true,
+    "versioned_contracts": true,
+    "permission_declaration_required": true,
+    "unsupported_features_reported": true
+  },
+  "targets": [
+    "browser-pwa",
+    "windows-gaia-window",
+    "android-termux"
+  ],
+  "integrations": {
+    "nexus_bridge": "job coordination and registries",
+    "cryptic": "provenance and extension trust",
+    "omni_kernel": "optional media and Termux adapters"
+  },
+  "security": {
+    "network_default": "deny",
+    "host_filesystem_default": "none",
+    "arbitrary_shell": false,
+    "server_verified_approval": true,
+    "manual_approval_for_external_side_effects": true
+  },
+  "evidence_status": {
+    "cdp_bridge_patterns": "documented-in-upload",
+    "crostini_executor": "prototype-sketch-needs-hardening",
+    "replit_agent_scaffold": "prototype-scaffold-not-a-compiler",
+    "android_permission_escalation": "not-supported",
+    "full_app_morph_engine": "not-present-in-reviewed-files"
+  },
+  "acceptance_gates": [
+    "offline PWA notebook",
+    "deterministic source inventory and hashes",
+    "validated adapter schema",
+    "isolated preview",
+    "reproducible build",
+    "feature contract tests",
+    "server-verified approval",
+    "authenticated cross-device sync"
+  ]
+}

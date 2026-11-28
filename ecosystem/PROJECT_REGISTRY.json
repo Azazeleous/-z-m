@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "profile": "AZAZELEOUS",
   "master_repository": "Azazeleous/-z-m",
   "principle": "One shared integration spine; specialist repositories remain independently versioned sources of truth.",
@@ -10,6 +10,13 @@
       "repository": "https://github.com/Azazeleous/-z-m",
       "role": "Profile, presentation, orchestration entry point",
       "status": "active"
+    },
+    {
+      "id": "ditto-marino",
+      "name": "Ditto / Marino Universal Context Container PWA",
+      "repository": "https://github.com/Azazeleous/-z-m",
+      "role": "Adaptive notebook and polyglot app shell: authorized source/CSS intake, capability adapters, isolated previews/builds, reusable feature modules and cross-device workflows",
+      "status": "design-integrated-runtime-not-yet-implemented"
     },
     {
       "id": "gaia-genesis",
@@ -59,6 +66,12 @@
       "platform": "Android / Termux",
       "runtime": "Bash + Node.js",
       "role": "Mobile controller, local automations, audio and archive workflows"
+    },
+    {
+      "id": "ditto-pwa",
+      "platform": "Browser / installable PWA",
+      "runtime": "HTML + CSS + JavaScript and adapter-defined toolchains",
+      "role": "Adaptive notebook, app shell, preview and capability UI"
     }
   ],
   "integration_rules": [
@@ -67,6 +80,9 @@
     "No credentials in Git; use OS environment variables and local secret stores.",
     "Local API binds to loopback by default; remote access requires an authenticated encrypted tunnel and explicit configuration.",
     "Treat telemetry and model outputs as untrusted until schema-validated and reviewed.",
-    "Mark each integration planned, configured, healthy, degraded, or disabled based on checks."
+    "Mark each integration planned, configured, healthy, degraded, or disabled based on checks.",
+    "Only ingest source code and styles the operator owns or is authorized to use; preserve licenses and provenance.",
+    "Treat imported app packages as untrusted; inspect and sandbox before preview, build or execution.",
+    "Do not equate DOM/CSS adaptation with native app conversion or Android permission escalation."
   ]
 }
