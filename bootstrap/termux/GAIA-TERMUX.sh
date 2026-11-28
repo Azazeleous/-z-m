@@ -27,6 +27,19 @@ alias nx-workflows='curl -fsS http://127.0.0.1:6080/api/workflows'
 PROFILE_EOF
   log "Termux profile block installed with backup."
 else log "Termux profile block already exists."; fi
+if ! grep -Fq '# >>> NEXUS OMNIAUDIO COMMANDS >>>' "$PROFILE"; then
+  cp -p "$PROFILE" "$PROFILE.nexus-backup-audio.$(date +%s)" 2>/dev/null
+  cat >> "$PROFILE" <<'AUDIO_PROFILE_EOF'
+
+# >>> NEXUS OMNIAUDIO COMMANDS >>>
+export NEXUS_REPO="${NEXUS_REPO:-$HOME/Æ/NEXUS}"
+nx-audio() { node "$NEXUS_REPO/audio/bin/nx-audio.mjs" "$@"; }
+omniava() { nx-audio ui; }
+abracadabra() { nx-audio ui; }
+# <<< NEXUS OMNIAUDIO COMMANDS <<<
+AUDIO_PROFILE_EOF
+  log "Omniaudio command functions installed."
+else log "Omniaudio command functions already present."; fi
 if [ ! -d "$ROOT/.git" ]; then
   log "Repository not found at $ROOT."
   log "Clone with: git clone https://github.com/Azazeleous/-z-m.git \"$ROOT\""
