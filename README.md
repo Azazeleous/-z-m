@@ -94,3 +94,17 @@ Existing AiPDF and deployment files remain in this repository.
 ## WebMCP
 
 In compatible browsers, the page registers `audit_transition_dataset` through `document.modelContext.registerTool`. It accepts P, d, optional R and source; updates the visible audit; and returns the computed results. Unsupported browsers retain the ordinary Pulse controls. Registration and agent invocation require runtime verification. AIWEB Call is a published-media/business-call connector, not a GitHub or matrix execution backend, so no external calls are sent.
+
+
+---
+
+## MUYPDF.AI — Living System Edition 02
+
+The living architecture edition extends this profile repository with the NEXUS three-region compositor, model-container and minion-worker architecture, source-provenance ingestion pipeline, security model matrix, Termux Archive Forge, and Marino/AZAZEL ledger notebook.
+
+- [Open the interactive MUYPDF.AI presentation](playground/muypdf-ai-living-system-v2.html)
+- [Read the complete architecture and security blueprint](docs/MUYPDF_AI_LIVING_ARCHITECTURE_EDITION_02.md)
+- [Termux profile + safe ZIP Archive Forge](termux/nexus_archive_forge.sh)
+- [AZAZEL Living Ledger notebook](notebooks/azazel_living_ledger.ipynb)
+
+This is an architecture and local implementation scaffold. External model, sensor, Azure DevOps, audio, geospatial, router, and device integrations are not represented as active unless separately configured and verified. Windows Hello remains the operating-system authentication authority.
