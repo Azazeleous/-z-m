@@ -10,6 +10,8 @@ The repository is now the **master profile and integration spine** for the Azaze
 - [Master integration blueprint](docs/AZAZELEOUS_MASTER_INTEGRATION_BLUEPRINT.md)
 - [Full architecture and security matrix](docs/MUYPDF_AI_LIVING_ARCHITECTURE_EDITION_02.md)
 - [Project registry](ecosystem/PROJECT_REGISTRY.json)
+- [Repository catalog](ecosystem/REPOSITORY_CATALOG.json)
+- [Ecosystem integration map and admission gates](docs/ECOSYSTEM_INTEGRATION_MAP.md)
 - [Workflow registry](ecosystem/WORKFLOW_REGISTRY.json)
 - [Shared NEXUS bridge](core/bridge/server.mjs)
 - [Windows GAIA's Window bootstrap](bootstrap/windows/GAIA-WINDOW.ps1)
@@ -24,6 +26,9 @@ The repository is now the **master profile and integration spine** for the Azaze
 | OMNI-KERNEL | [OMNI-KERNEL-The-Oracle-Singularity](https://github.com/Azazeleous/OMNI-KERNEL-The-Oracle-Singularity) | Audio, Termux recovery, media |
 | CRYPTIC | [CRYPTIC](https://github.com/Azazeleous/CRYPTIC) | Provenance, ingestion, verification, scoped extension trust |
 | Geocore Tone Engine | [Geocore-Shepopalopadousard-Tone-Engine](https://github.com/Azazeleous/Geocore-Shepopalopadousard-Tone-Engine) | Shepard tone synthesis and WAV export |
+| Living System Graphing | [Graphing](https://github.com/Azazeleous/Graphing) | Visualization; gated pending [security review](https://github.com/Azazeleous/Graphing/issues/1) |
+| DEFI Workbench | [Defi-](https://github.com/Azazeleous/Defi-) | Analysis and paper evaluation; gated pending [security review](https://github.com/Azazeleous/Defi-/issues/1) |
+| Golden Atlas Forge | [The-Golden-Atlas-Forge](https://github.com/Azazeleous/The-Golden-Atlas-Forge) | Research archive; inert until artifact review |
 | Welcome Sentience | [Welcome-Sentience](https://github.com/NexusCryptic/Welcome-Sentience) | Public mesh and onboarding |
 
 ## Local bridge quick start

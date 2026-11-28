@@ -23,21 +23,42 @@
       "name": "OMNI-KERNEL / Oracle Singularity",
       "repository": "https://github.com/Azazeleous/OMNI-KERNEL-The-Oracle-Singularity",
       "role": "Audio, Termux recovery, media adapters, source catalog",
-      "status": "existing-repository"
+      "status": "adapter-candidate"
     },
     {
       "id": "cryptic",
       "name": "CRYPTIC",
       "repository": "https://github.com/Azazeleous/CRYPTIC",
       "role": "Provenance, ingestion, verification, extension trust and runtime architecture",
-      "status": "existing-repository"
+      "status": "adapter-candidate"
     },
     {
       "id": "geocore-tone",
       "name": "Geocore Shepard Tone Engine",
       "repository": "https://github.com/Azazeleous/Geocore-Shepopalopadousard-Tone-Engine",
       "role": "Browser-based tone synthesis and WAV export",
-      "status": "existing-repository"
+      "status": "adapter-candidate"
+    },
+    {
+      "id": "living-system-graphing",
+      "name": "Living System Graphing",
+      "repository": "https://github.com/Azazeleous/Graphing",
+      "role": "React/Vite visualizer, D3 graph panels, memory-stream panels and convergence views; disconnected pending API security remediation",
+      "status": "security-review-required"
+    },
+    {
+      "id": "defi-workbench",
+      "name": "DEFI Workbench",
+      "repository": "https://github.com/Azazeleous/Defi-",
+      "role": "Arbitrage analysis, paper evaluation, mining telemetry and ledger interfaces",
+      "status": "security-review-required"
+    },
+    {
+      "id": "golden-atlas",
+      "name": "The Golden Atlas Forge",
+      "repository": "https://github.com/Azazeleous/The-Golden-Atlas-Forge",
+      "role": "Historical specifications, mathematical notes and source archive",
+      "status": "archive-only"
     },
     {
       "id": "welcome-sentience",
@@ -67,6 +88,7 @@
     "No credentials in Git; use OS environment variables and local secret stores.",
     "Local API binds to loopback by default; remote access requires an authenticated encrypted tunnel and explicit configuration.",
     "Treat telemetry and model outputs as untrusted until schema-validated and reviewed.",
-    "Mark each integration planned, configured, healthy, degraded, or disabled based on checks."
+    "Mark each integration planned, configured, healthy, degraded, or disabled based on checks.",
+    "Security-review-required and archive-only projects must not be automatically executed or connected."
   ]
 }

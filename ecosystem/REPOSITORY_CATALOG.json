@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0.0",
+  "catalog_id": "AZAZELEOUS_ECOSYSTEM",
+  "generated_at": "2026-11-28",
+  "owner": "Azazeleous",
+  "master_repository": "Azazeleous/-z-m",
+  "integration_principle": "Preserve specialist repositories as independently versioned sources of truth. Integrate through explicit, versioned, least-privilege adapters. Inventory is not proof of runtime connectivity.",
+  "repositories": [
+    {
+      "id": "nexus-master",
+      "repository": "Azazeleous/-z-m",
+      "url": "https://github.com/Azazeleous/-z-m",
+      "default_branch": "main",
+      "domain": "orchestration",
+      "role": "Profile entry point, project and workflow registries, local NEXUS bridge, Windows and Termux bootstrap.",
+      "integration_state": "master",
+      "evidence": [
+        "README.md",
+        "package.json",
+        "ecosystem/PROJECT_REGISTRY.json",
+        "ecosystem/WORKFLOW_REGISTRY.json",
+        "core/bridge/server.mjs"
+      ],
+      "notes": "NEXUS bridge hardening is isolated in draft PR #6. Its GitHub Actions workflow passed for head d5b98a86181fb9031bc12d148e26d561f6040247; the PR remains unmerged."
+    },
+    {
+      "id": "cryptic-core",
+      "repository": "Azazeleous/CRYPTIC",
+      "url": "https://github.com/Azazeleous/CRYPTIC",
+      "default_branch": "main",
+      "domain": "verification-and-trust",
+      "role": "Provenance, read-only source registry, ingestion, cryptographic verification, error correction, device enrollment, consensus references, storage and capability-scoped runtime.",
+      "integration_state": "adapter-candidate",
+      "evidence": [
+        "README.md",
+        "docs/SOURCE_ADAPTER_CONTRACT_V1_5.md",
+        "docs/CAPABILITY_LEDGER.md",
+        "src/ingestion/source_registry.py",
+        "device/enrollment/"
+      ],
+      "notes": "The repository documents implemented reference components and explicit production boundaries. Provider connectivity, external trust roots, hardware custody, and live device adapters must not be inferred from the presence of interfaces."
+    },
+    {
+      "id": "omni-kernel",
+      "repository": "Azazeleous/OMNI-KERNEL-The-Oracle-Singularity",
+      "url": "https://github.com/Azazeleous/OMNI-KERNEL-The-Oracle-Singularity",
+      "default_branch": "main",
+      "domain": "media-and-device-recovery",
+      "role": "Audio stream and feedback adapters, Termux audio recovery, media utilities, source catalog and reusable landing-page assets.",
+      "integration_state": "adapter-candidate",
+      "evidence": [
+        "README.md",
+        "catalog.md",
+        "docs/audio_stream_v5.0.1.md",
+        "docs/audio_feedback_v5.0.2.md",
+        "docs/termux_audio_recovery_v5.0.3.md",
+        "scripts/test_public_boundary_v1.cjs"
+      ],
+      "notes": "Preserve its versioned installers and evidence limits. Device/audio activation requires local permission and a verified adapter."
+    },
+    {
+      "id": "geocore-tone",
+      "repository": "Azazeleous/Geocore-Shepopalopadousard-Tone-Engine",
+      "url": "https://github.com/Azazeleous/Geocore-Shepopalopadousard-Tone-Engine",
+      "default_branch": "main",
+      "domain": "audio-synthesis",
+      "role": "Standalone browser Shepard-tone synthesis and audio export.",
+      "integration_state": "adapter-candidate",
+      "evidence": [
+        "README.md",
+        "package.json",
+        "index.html",
+        "src/main.tsx",
+        "src/presets/presetSchema.ts",
+        "src/export/exportManifest.ts"
+      ],
+      "notes": "Treat as a browser audio component. No cross-repository adapter or device playback connection has yet been verified."
+    },
+    {
+      "id": "living-system-graphing",
+      "repository": "Azazeleous/Graphing",
+      "url": "https://github.com/Azazeleous/Graphing",
+      "default_branch": "main",
+      "domain": "visualization",
+      "role": "Living System React/Vite visualizer, D3 graph panels, memory-stream panels, drive bridges and convergence views.",
+      "integration_state": "security-review-required",
+      "evidence": [
+        "package.json",
+        "src/main.tsx",
+        "src/livingSystemRegistry.ts"
+      ],
+      "notes": "The source registry fingerprint values and runtime classifications are not independently attested. In addition, server.ts binds to 0.0.0.0 and unauthenticated GET routes expose memory entries and quarantine payload previews. See Graphing issue #1. Keep disconnected until access controls and data minimization are independently tested."
+    },
+    {
+      "id": "defi-workbench",
+      "repository": "Azazeleous/Defi-",
+      "url": "https://github.com/Azazeleous/Defi-",
+      "default_branch": "main",
+      "domain": "simulation-and-financial-interfaces",
+      "role": "Arbitrage analysis, market-data routing, mining telemetry, SQLite ledger, paper-evaluation receipts and Stripe-related code.",
+      "integration_state": "security-review-required",
+      "evidence": [
+        "package.json",
+        "server.ts",
+        "src/engine/arbitrageEngine.test.ts",
+        "src/engine/sqliteLedgerStore.ts",
+        "manifests/"
+      ],
+      "notes": "Do not connect or expose this service until the findings in issue #1 are remediated and independently tested. The repository tree contains SQLite database, WAL and SHM artifacts; their contents were not inspected. No live trading, payout, or external device action is enabled by this catalog."
+    },
+    {
+      "id": "golden-atlas-archive",
+      "repository": "Azazeleous/The-Golden-Atlas-Forge",
+      "url": "https://github.com/Azazeleous/The-Golden-Atlas-Forge",
+      "default_branch": "main",
+      "domain": "research-and-source-archive",
+      "role": "Historical specifications, mathematical notes, HTML captures, source archives, PDFs and supporting artifacts.",
+      "integration_state": "archive-only",
+      "evidence": [
+        "README.md",
+        "Cryptographic Cube Architecture   Engine Impleme.txt",
+        "Mathematical Lattice Engine.txt",
+        "Sephiroth Fully Dynamic Vector and Finite Field.txt"
+      ],
+      "notes": "The current README is a short placeholder. Archive contents require provenance, format, license, integrity and executable-safety review before any artifact is promoted into a runtime."
+    },
+    {
+      "id": "nextjs-upstream-fork",
+      "repository": "Azazeleous/next.js",
+      "url": "https://github.com/Azazeleous/next.js",
+      "default_branch": "canary",
+      "domain": "upstream-framework-fork",
+      "role": "Fork of the Next.js framework, not a GAIA/NEXUS subsystem.",
+      "integration_state": "excluded-from-mesh",
+      "evidence": [
+        "GitHub repository metadata"
+      ],
+      "notes": "Keep separate from the project integration graph unless a specific product dependency and maintenance plan are documented."
+    }
+  ],
+  "required_gates": [
+    "source repository and commit are explicit",
+    "adapter contract and schema version are explicit",
+    "source data is read-only by default",
+    "credentials are never stored in manifests or logs",
+    "capabilities are least-privilege and revocable",
+    "health and freshness are measured rather than inferred",
+    "every result carries source, retrieval time, schema and integrity evidence",
+    "writes, device actions and external side effects require separate authorization",
+    "integration tests run without production credentials",
+    "rollback preserves the prior known-good component"
+  ]
+}
