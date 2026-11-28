@@ -61,7 +61,7 @@ Golem request
 - Add a version-pinned CRYPTIC adapter entry to `ecosystem/PROJECT_REGISTRY.json` and `ecosystem/WORKFLOW_REGISTRY.json` after their schemas are inspected.
 - Add a health-check adapter to the existing NEXUS bridge without exposing the MCP port publicly.
 - Add Termux and Windows launch wrappers that invoke the same CRYPTIC runtime contract.
-- Add a Golem repository reader with bounded file selection, ignore rules, resumable checkpoints, and provenance receipts.
+- Verify the CRYPTIC GitHub manifest and immutable-blob ingestion against the actual GitHub account; then add `.gitignore` parity, resumable checkpoints, and signed acquisition receipts.
 - Add an evaluation and model-artifact pipeline before any fine-tuning or model-creation claim.
 
 ---
