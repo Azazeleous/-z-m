@@ -36,7 +36,7 @@
       "id": "cryptic-golem-runtime",
       "name": "CRYPTIC Golem Runtime",
       "repository": "https://github.com/Azazeleous/CRYPTIC",
-      "role": "Model-agnostic agent API, local Ollama/OpenAI-compatible provider adapter, stateless MCP tools, provenance ingestion",
+      "role": "Model-agnostic agent API, local Ollama/OpenAI-compatible provider adapter, MCP tools, typed capability registry, plan-only dependency DAG planner, provenance ingestion",
       "status": "implementation-branch-open",
       "implementation_branch": "feat/golem-mcp-runtime-v1",
       "architecture_document": "https://github.com/Azazeleous/CRYPTIC/blob/feat/golem-mcp-runtime-v1/docs/CRYPTIC-GOLEM-MODEL-AND-MCP-FOUNDATION.md"
