@@ -6,7 +6,7 @@
 import os from "node:os";
 import fs from "node:fs";
 import path from "node:path";
-import { spawnSync } from "node:child_process";
+import { spawnSync, spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -101,9 +101,9 @@ function openUi() {
   const server = path.join(ROOT,"audio","server.mjs");
   const child = spawnSync(process.execPath,[server,"--check"],{stdio:"inherit"});
   if (child.status !== 0) throw new Error("Audio server preflight failed.");
-  const childProcess = (awaitImportSpawn());
+  
   const port = Number(process.env.NEXUS_AUDIO_PORT || 6081);
-  const proc = childProcess(process.execPath,[server],{detached:true,stdio:"ignore",shell:false,env:{...process.env,NEXUS_AUDIO_PORT:String(port)}});
+  const proc = spawn(process.execPath,[server],{detached:true,stdio:"ignore",shell:false,env:{...process.env,NEXUS_AUDIO_PORT:String(port)}});
   proc.unref();
   const url = `http://127.0.0.1:${port}/`;
   console.log(`Omniaudio UI: ${url}\nStop server PID: ${proc.pid}`);
@@ -114,8 +114,6 @@ function openUi() {
     else spawnSync(opener,[url],{stdio:"ignore",shell:false});
   }
 }
-function awaitImportSpawn(){ return (await import("node:child_process")).spawn; }
-
 async function lyria(prompt) {
   if (!process.env.GEMINI_API_KEY) throw new Error("Set GEMINI_API_KEY in the local environment; do not put it in Git.");
   if (!prompt.trim()) throw new Error("A music prompt is required.");
