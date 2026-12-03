@@ -16,6 +16,7 @@ This register records how the current project uploads were handled during the NE
 - Integration branch: `feat/nexus-cross-platform-bootstrap-v16`.
 - Base: `feat/termux-v15-diagnostics-test-suite`.
 - Existing `tools/nx.mjs` remains the command router; no echo-only replacement is introduced.
+- `nexus-bootstrap` and `apt-cache-maintenance` are registered in the project and workflow registries.
 - Existing NEXUS bridge remains loopback-only at `127.0.0.1:6080`.
 - No existing draft pull request is merged or overwritten by this change.
 
