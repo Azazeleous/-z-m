@@ -40,7 +40,7 @@ if [[ ! -f "$ROOT/tools/nx.mjs" ]]; then
   fi
   mkdir -p "$(dirname "$ROOT")"
   log "Cloning canonical repository into $ROOT"
-  git clone --filter=blob:none https://github.com/Azazeleous/-z-m.git "$ROOT" || { die "Git clone failed."; exit 1; }
+  git clone --filter=blob:none --branch "${NEXUS_REF:-feat/nexus-cross-platform-bootstrap-v16}" --single-branch https://github.com/Azazeleous/-z-m.git "$ROOT" || { die "Git clone failed."; exit 1; }
 fi
 [[ -f "$ROOT/core/bridge/server.mjs" && -f "$ROOT/package.json" ]] || { die "Repository structure is incomplete: $ROOT"; exit 1; }
 
