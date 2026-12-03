@@ -44,7 +44,8 @@ if (-not (Test-Path (Join-Path $Root 'tools\nx.mjs'))) {
     }
     New-Item -ItemType Directory -Force -Path (Split-Path -Parent $Root) | Out-Null
     Write-Log "Cloning canonical repository into $Root"
-    & $Git.Source clone --filter=blob:none 'https://github.com/Azazeleous/-z-m.git' $Root
+    $CloneRef = if ($env:NEXUS_REF) { $env:NEXUS_REF } else { 'feat/nexus-cross-platform-bootstrap-v16' }
+    & $Git.Source clone --filter=blob:none --branch $CloneRef --single-branch 'https://github.com/Azazeleous/-z-m.git' $Root
     if ($LASTEXITCODE -ne 0) { Stop-Bootstrap 'Git clone failed.' }
 }
 if (-not (Test-Path (Join-Path $Root 'core\bridge\server.mjs')) -or -not (Test-Path (Join-Path $Root 'package.json'))) {
