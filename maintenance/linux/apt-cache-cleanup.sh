@@ -10,7 +10,7 @@ LOG="$LOG_DIR/apt-cache-cleanup.log"
 APPLY=0
 
 usage(){ printf 'Usage: sudo %s [--apply] [--help]\n' "$0"; }
-case "\${1:-}" in
+case "${1:-}" in
   --apply) APPLY=1 ;;
   --help|-h) usage; exit 0 ;;
   "") ;;
@@ -26,6 +26,7 @@ chmod 600 "$LOG" 2>/dev/null || true
 log(){ printf '[%s] %s\n' "$(date -Is)" "$*" | tee -a "$LOG"; }
 
 if command -v flock >/dev/null 2>&1; then
+  mkdir -p /run/lock
   exec 9>/run/lock/nexus-apt-cache-cleanup.lock
   flock -n 9 || { log "Another Nexus APT cleanup is running."; exit 1; }
 fi
