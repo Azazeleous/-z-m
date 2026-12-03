@@ -45,6 +45,13 @@
       "repository": "https://github.com/NexusCryptic/Welcome-Sentience",
       "role": "Public mesh gateway and project onboarding",
       "status": "external-organization-repository"
+    },
+    {
+      "id": "nexus-bootstrap",
+      "name": "NEXUS V16 Cross-Platform Bootstrap",
+      "repository": "https://github.com/Azazeleous/-z-m",
+      "role": "Shared host bootstrap, device-independent nx CLI installation, loopback bridge validation, and local execution receipts",
+      "status": "configured-host-validation-pending"
     }
   ],
   "environments": [
@@ -59,6 +66,18 @@
       "platform": "Android / Termux",
       "runtime": "Bash + Node.js",
       "role": "Mobile controller, local automations, audio and archive workflows"
+    },
+    {
+      "id": "linux-node",
+      "platform": "Linux",
+      "runtime": "Bash + Node.js",
+      "role": "Portable host bootstrap and local NEXUS execution node"
+    },
+    {
+      "id": "macos-node",
+      "platform": "macOS",
+      "runtime": "Bash + Node.js",
+      "role": "Portable host bootstrap and local NEXUS execution node"
     }
   ],
   "integration_rules": [

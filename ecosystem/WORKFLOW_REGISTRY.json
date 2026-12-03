@@ -130,6 +130,51 @@
       ],
       "approval": "required-before-write",
       "risk": "medium"
+    },
+    {
+      "id": "nexus-bootstrap",
+      "name": "NEXUS V16 Host Bootstrap and Verification",
+      "projects": [
+        "nested-oracle",
+        "nexus-bootstrap"
+      ],
+      "targets": [
+        "windows",
+        "termux",
+        "linux",
+        "macos"
+      ],
+      "trigger": "manual",
+      "steps": [
+        "verify Git and Node.js 20 or newer",
+        "resolve the existing NEXUS checkout or clone the V16 integration branch",
+        "create local-first AE directories and install the nx command shim",
+        "start or verify the loopback-only NEXUS bridge",
+        "run the bridge regression test suite",
+        "append a local bootstrap receipt and bridge event"
+      ],
+      "approval": "operator-invoked; no automatic package installation, privilege escalation, or remote access",
+      "risk": "medium"
+    },
+    {
+      "id": "apt-cache-maintenance",
+      "name": "Gated APT Cache Maintenance",
+      "projects": [
+        "nested-oracle",
+        "nexus-bootstrap"
+      ],
+      "targets": [
+        "linux"
+      ],
+      "trigger": "manual",
+      "steps": [
+        "inspect APT archive usage and cached package count",
+        "run preview mode without changing package state",
+        "require explicit --apply for apt-get clean and apt-get autoclean",
+        "record before-and-after usage and maintenance log"
+      ],
+      "approval": "explicit --apply required for mutation",
+      "risk": "medium"
     }
   ],
   "policy": "Workflow definitions are declarative. A workflow is not considered operational until its executor, permissions, and acceptance tests exist."

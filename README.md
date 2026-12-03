@@ -172,3 +172,22 @@ This is an architecture and local implementation scaffold. External model, senso
 - [Termux A15 architecture and operations](docs/TERMUX_GAIA_OMNI_NODE_V14.md)
 
 Install on the Samsung A15 from Termux with the commands in the V14 guide. The bridge remains loopback-only by default; cross-device control requires an authenticated encrypted overlay and separately reviewed authorization. BLE presence, ADB pairing, browser automation, and OTA updates are distinct capabilities and are not represented as active until tested.
+
+
+## NEXUS V16 — cross-platform bootstrap and operator profile
+
+The V16 bootstrap installs the existing `tools/nx.mjs` command router; it does not generate an echo-only placeholder.
+
+- [Bash bootstrap (Termux / Linux / macOS)](bootstrap/nexus/NEXUS-BOOTSTRAP.sh)
+- [PowerShell bootstrap (Windows)](bootstrap/nexus/NEXUS-BOOTSTRAP.ps1)
+- [Grok Architect profile](docs/GROK-ARCHITECT-PROFILE.md)
+- [Healing Mesh implementation contract](docs/HEALING-MESH-DESIGN.md) — design/observe-only until acceptance gates pass.
+- [Integration source register](docs/INTEGRATION-SOURCE-REGISTER.md)
+- [Gated APT cache cleanup](maintenance/linux/apt-cache-cleanup.sh) — preview by default; requires `--apply`.
+
+Both bootstrap scripts require Git and Node.js 20+, preserve loopback-only bridge binding, run the bridge regression tests, and append a local bootstrap receipt. They do not install packages or grant Android/Windows permissions automatically.
+
+**Termux/Linux/macOS:** `bash bootstrap/nexus/NEXUS-BOOTSTRAP.sh`  
+**Windows:** `powershell -ExecutionPolicy Bypass -File .\bootstrap\nexus\NEXUS-BOOTSTRAP.ps1`
+
+After opening a new shell, use `nx doctor`, `nx health`, `nx projects`, `nx workflows`, or `nx heartbeat`.
