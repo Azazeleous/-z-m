@@ -1,0 +1,58 @@
+name: NEXUS V16 bootstrap validation
+
+on:
+  push:
+    branches: [feat/nexus-cross-platform-bootstrap-v16]
+    paths:
+      - 'bootstrap/nexus/**'
+      - 'maintenance/linux/**'
+      - 'tools/**'
+      - 'core/bridge/**'
+      - 'package.json'
+      - '.github/workflows/nexus-bootstrap-validation.yml'
+  pull_request:
+    paths:
+      - 'bootstrap/nexus/**'
+      - 'maintenance/linux/**'
+      - 'tools/**'
+      - 'core/bridge/**'
+      - 'package.json'
+      - '.github/workflows/nexus-bootstrap-validation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bash-and-node:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Validate Bash syntax
+        run: |
+          bash -n bootstrap/nexus/NEXUS-BOOTSTRAP.sh
+          bash -n maintenance/linux/apt-cache-cleanup.sh
+      - name: Validate Node syntax
+        run: node --check tools/nx.mjs
+      - name: Run bridge regression tests
+        run: node --test core/bridge/server.test.mjs
+
+  powershell-and-node:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Validate PowerShell syntax
+        shell: powershell
+        run: |
+          $tokens = $null
+          $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile("$PWD/bootstrap/nexus/NEXUS-BOOTSTRAP.ps1", [ref]$tokens, [ref]$errors) | Out-Null
+          if ($errors.Count -gt 0) { $errors | Format-List; exit 1 }
+      - name: Run bridge regression tests
+        run: node --test core/bridge/server.test.mjs
