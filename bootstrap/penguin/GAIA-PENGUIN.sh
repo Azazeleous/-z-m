@@ -74,6 +74,7 @@ esac
 export AE ROOT
 export NEXUS_REPO="$ROOT"
 export NEXUS_URL="http://127.0.0.1:6080"
+export NEXUS_DATA_DIR="$AE/data/nexus"
 log "Reconciling profile and Git hooks."
 bash "$ROOT/bootstrap/penguin/post-pull.sh" --bootstrap
 
