@@ -23,6 +23,8 @@ test('Penguin and Azazel shell files pass bash -n', () => {
 test('recovered profile preserves prompt and command vocabulary without auto-running enforcers', () => {
   const profile = fs.readFileSync(path.join(root,'profiles/azazel/azazel.bash'),'utf8');
   assert.match(profile,/ACTIVE_PROFILE=AZAZEL/);
+  assert.match(profile,/^AZAZEL_PROFILE_LOADED=1$/m);
+  assert.doesNotMatch(profile,/^export AZAZEL_PROFILE_LOADED/m);
   assert.match(profile,/⚛/);
   assert.match(profile,/alias ask=/);
   assert.match(profile,/alias gemini-local=/);
