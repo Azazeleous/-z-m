@@ -146,6 +146,16 @@ exec bash --rcfile "$HOME/.config/azazel/profile.bash" -i
 AZAZEL_WRAPPER
 chmod 700 "$AE/bin/azazel"
 
+write_managed "$AE/bin/azazel-backup" 'AZAZEL_PENGUIN_MANAGED'
+cat > "$AE/bin/azazel-backup" <<'BACKUP_WRAPPER'
+#!/usr/bin/env bash
+# AZAZEL_PENGUIN_MANAGED
+AE="${AE:-$HOME/Æ}"
+NEXUS_REPO="${NEXUS_REPO:-$AE/NEXUS}"
+exec bash "$NEXUS_REPO/bootstrap/penguin/azazel-backup.sh" "$@"
+BACKUP_WRAPPER
+chmod 700 "$AE/bin/azazel-backup"
+
 # Stable user-local hooks live outside the checkout, so pulls cannot delete them.
 HOOK_DIR="$AE/system/git-hooks"
 mkdir -p "$HOOK_DIR"
