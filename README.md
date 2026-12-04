@@ -39,6 +39,8 @@ Requires Node.js 20 or newer. The bridge uses Node built-ins only and binds to `
 
 **Chromebook Crostini (penguin):** `bash bootstrap/penguin/GAIA-PENGUIN.sh`
 
+After setup: `nx doctor` · `nx backup` · `nx sync` · `nexusctl start`
+
 Health: `http://127.0.0.1:6080/health`  
 Projects: `http://127.0.0.1:6080/api/projects`  
 Workflows: `http://127.0.0.1:6080/api/workflows`
