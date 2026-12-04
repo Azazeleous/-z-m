@@ -50,6 +50,7 @@ function help() {
   output('NEXUS CLI\n' +
     '  nx doctor|status\n' +
     '  nx configure\n' +
+    '  nx backup [--include-history]\n' +
     '  nx start             # explicitly start the loopback bridge\n' +
     '  nx sync              # clean-tree, fast-forward-only pull + local profile reconciliation\n' +
     '  nx health|projects|workflows|events [limit]|heartbeat\n' +
@@ -105,6 +106,16 @@ async function doctor() {
 async function configure() {
   const script = path.join(ROOT,'bootstrap','penguin','post-pull.sh');
   const result = spawnSync('bash',[script,'--manual'],{
+    cwd:ROOT,
+    stdio:'inherit',
+    env:{...process.env,AE,NEXUS_REPO:ROOT}
+  });
+  if (result.status !== 0) process.exitCode = result.status || 1;
+}
+
+async function backup() {
+  const script = path.join(ROOT,'bootstrap','penguin','azazel-backup.sh');
+  const result = spawnSync('bash',[script,...argv.slice(1)],{
     cwd:ROOT,
     stdio:'inherit',
     env:{...process.env,AE,NEXUS_REPO:ROOT}
@@ -174,6 +185,7 @@ try {
   if (command === 'help' || command === '--help' || command === '-h') help();
   else if (command === 'doctor' || command === 'status') await doctor();
   else if (command === 'configure') await configure();
+  else if (command === 'backup') await backup();
   else if (command === 'start') await startBridge();
   else if (command === 'sync') await sync();
   else if (command === 'health') output(await getJson('/health'));
