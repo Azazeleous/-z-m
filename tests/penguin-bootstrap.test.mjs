@@ -34,6 +34,9 @@ test('recovered profile preserves prompt and command vocabulary without auto-run
 test('post-pull reconciler is local-only and does not install or pull', () => {
   const script = fs.readFileSync(path.join(root,'bootstrap/penguin/post-pull.sh'),'utf8');
   assert.match(script,/core\.hooksPath/);
+  assert.match(script,/LEGACY_PROFILE/);
+  assert.match(script,/AE\/config\/env\.sh/);
+  assert.match(script,/AE\/bin\/gemini/);
   assert.match(script,/ledger\.appendonly/);
   assert.doesNotMatch(script,/apt-get|npm install|git pull|nohup/);
 });
