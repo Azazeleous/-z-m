@@ -33,7 +33,7 @@ backup_file(){
 [[ -f "$PROFILE_SOURCE" ]] || { log "ERROR: missing profile source: $PROFILE_SOURCE"; exit 1; }
 mkdir -p "$CONFIG_DIR"
 ENV_FILE="$CONFIG_DIR/environment"
-ENV_TMP="$ENV_FILE.tmp-$STAMP"
+ENV_TMP="$(mktemp "$ENV_FILE.tmp.XXXXXX")"
 {
   printf 'export AE=%q\n' "$AE"
   printf 'export NEXUS_REPO=%q\n' "$ROOT"
