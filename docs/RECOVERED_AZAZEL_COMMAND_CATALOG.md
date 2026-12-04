@@ -6,7 +6,7 @@ This is a provenance-aware catalog assembled from the January-era Termux termina
 
 - ~/.bashrc — historical NEXUS PRIME / AZAZEL / AETHER interactive profile.
 - ~/.bash_aliases — captured by the historical dotfile-vault routine.
-- Æ/config/env.sh — restored Genesis-era POSIX environment loader.
+- Æ/config/env.sh — restored Genesis-era Bash environment loader.
 - Æ/profiles/azazel/bash.rc — compatibility symlink to the repository profile.
 - Æ/bin/gemini — PATH-delegating wrapper; it requires an independently installed Gemini CLI.
 - ~/.active_profile — selects AZAZEL by default.
