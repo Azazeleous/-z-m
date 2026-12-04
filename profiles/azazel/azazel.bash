@@ -10,7 +10,7 @@ fi
 if [[ "${AZAZEL_PROFILE_LOADED:-0}" == "1" ]]; then
   return 0 2>/dev/null || true
 fi
-export AZAZEL_PROFILE_LOADED=1
+AZAZEL_PROFILE_LOADED=1
 
 export AE="${AE:-$HOME/Æ}"
 export AE_ROOT="${AE_ROOT:-$AE}"
