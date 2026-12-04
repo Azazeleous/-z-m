@@ -5,6 +5,10 @@
 set -Eeuo pipefail
 umask 077
 
+CONFIG_DIR="$HOME/.config/azazel"
+if [[ -r "$CONFIG_DIR/environment" ]]; then
+  . "$CONFIG_DIR/environment"
+fi
 ROOT="${NEXUS_REPO:-$(git rev-parse --show-toplevel 2>/dev/null || true)}"
 [[ -n "$ROOT" && -d "$ROOT" ]] || { printf '[NEXUS] Cannot resolve repository root.\n' >&2; exit 1; }
 ROOT="$(cd "$ROOT" && pwd -P)"
@@ -13,7 +17,6 @@ LOG_DIR="$AE/logs"
 STAMP="$(date +%Y%m%d_%H%M%S)"
 LOG="$LOG_DIR/penguin-post-pull_${STAMP}.log"
 PROFILE_SOURCE="$ROOT/profiles/azazel/azazel.bash"
-CONFIG_DIR="$HOME/.config/azazel"
 PROFILE_LINK="$CONFIG_DIR/profile.bash"
 
 mkdir -p "$LOG_DIR" "$AE/archive" "$AE/artifacts" "$AE/autonomous" "$AE/bin" "$AE/build" \
@@ -29,6 +32,21 @@ backup_file(){
 
 [[ -f "$PROFILE_SOURCE" ]] || { log "ERROR: missing profile source: $PROFILE_SOURCE"; exit 1; }
 mkdir -p "$CONFIG_DIR"
+ENV_FILE="$CONFIG_DIR/environment"
+ENV_TMP="$ENV_FILE.tmp.$"
+{
+  printf 'export AE=%q\n' "$AE"
+  printf 'export NEXUS_REPO=%q\n' "$ROOT"
+  printf 'export NEXUS_URL=%q\n' "http://127.0.0.1:6080"
+} > "$ENV_TMP"
+chmod 600 "$ENV_TMP"
+if ! cmp -s "$ENV_TMP" "$ENV_FILE" 2>/dev/null; then
+  backup_file "$ENV_FILE"
+  mv -f "$ENV_TMP" "$ENV_FILE"
+  log "Persisted local AE and NEXUS_REPO paths in $ENV_FILE."
+else
+  rm -f "$ENV_TMP"
+fi
 if [[ -e "$PROFILE_LINK" && ! -L "$PROFILE_LINK" ]]; then
   backup_file "$PROFILE_LINK"
   mv "$PROFILE_LINK" "$PROFILE_LINK.pre-azazel-$STAMP"
