@@ -88,7 +88,7 @@ async function doctor() {
   });
   try {
     const health = await getJson('/health');
-    checks.push({name:'bridge',ok:health.ok === true,details:health});
+    checks.push({name:'bridge',ok:health.ok === true && health.service === 'azazeleous-nexus-bridge',details:health});
   } catch (error) {
     checks.push({name:'bridge',ok:false,details:error.message});
   }
@@ -148,7 +148,7 @@ async function startBridge() {
   if (nodeMajor < 20) throw new Error('Node.js 20+ is required to start the NEXUS bridge.');
   try {
     const current = await getJson('/health');
-    if (current.ok === true) {
+    if (current.ok === true && current.service === 'azazeleous-nexus-bridge') {
       output({ok:true,started:false,already_running:true,health:current});
       return;
     }
@@ -172,7 +172,7 @@ async function startBridge() {
     await new Promise(resolve=>setTimeout(resolve,1000));
     try {
       const health = await getJson('/health');
-      if (health.ok === true) {
+      if (health.ok === true && health.service === 'azazeleous-nexus-bridge') {
         output({ok:true,started:true,pid:child.pid,bind:'127.0.0.1:6080',health});
         return;
       }
