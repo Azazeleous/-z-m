@@ -189,7 +189,7 @@ else
   log "WARN: existing core.hooksPath retained ($CURRENT_HOOKS); manual hook integration is required."
 fi
 
-for script in "$PROFILE_SOURCE" "$ROOT/bootstrap/penguin/GAIA-PENGUIN.sh" "$ROOT/bootstrap/penguin/post-pull.sh"; do
+for script in "$PROFILE_SOURCE" "$ROOT/bootstrap/penguin/GAIA-PENGUIN.sh" "$ROOT/bootstrap/penguin/post-pull.sh" "$ROOT/bootstrap/penguin/azazel-backup.sh"; do
   bash -n "$script"
 done
 if command -v python3 >/dev/null 2>&1; then
