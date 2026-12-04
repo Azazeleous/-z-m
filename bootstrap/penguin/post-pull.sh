@@ -102,7 +102,7 @@ write_managed(){
 
 write_managed "$AE/config/env.sh" 'AZAZEL_PENGUIN_MANAGED'
 cat > "$AE/config/env.sh" <<'LEGACY_ENV'
-#!/usr/bin/env sh
+#!/usr/bin/env bash
 # AZAZEL_PENGUIN_MANAGED
 [ -r "$HOME/.config/azazel/environment" ] && . "$HOME/.config/azazel/environment"
 AE_ROOT="${AE_ROOT:-${AE:-$HOME/Æ}}"
