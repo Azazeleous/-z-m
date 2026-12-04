@@ -59,6 +59,12 @@
       "platform": "Android / Termux",
       "runtime": "Bash + Node.js",
       "role": "Mobile controller, local automations, audio and archive workflows"
+    },
+    {
+      "id": "chromebook-penguin",
+      "platform": "ChromeOS Crostini (Debian container)",
+      "runtime": "Bash + Git + Node.js 20+",
+      "role": "Linux hub for GAIA/NEXUS development, repository orchestration, profile continuity, and local bridge operations"
     }
   ],
   "integration_rules": [
