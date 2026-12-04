@@ -21,7 +21,7 @@ PROFILE_SOURCE="$ROOT/profiles/azazel/azazel.bash"
 PROFILE_LINK="$CONFIG_DIR/profile.bash"
 
 mkdir -p "$LOG_DIR" "$AE/archive" "$AE/artifacts" "$AE/autonomous" "$AE/bin" "$AE/build" \
-  "$AE/cloud/NexusDrive" "$AE/config" "$AE/data" "$AE/data/nexus" "$AE/diary/azazel" "$AE/docs" \
+  "$AE/cloud/NexusDrive" "$AE/config" "$AE/profiles/azazel" "$AE/data" "$AE/data/nexus" "$AE/diary/azazel" "$AE/docs" \
   "$AE/downloads" "$AE/logs" "$AE/memory" "$AE/nexus" "$AE/projects" "$AE/remedy" \
   "$AE/service" "$AE/system" "$AE/tmp" "$AE/ui"
 log(){ printf '[%s] %s\n' "$(date -Is)" "$*" | tee -a "$LOG"; }
@@ -55,6 +55,13 @@ if [[ -e "$PROFILE_LINK" && ! -L "$PROFILE_LINK" ]]; then
 fi
 ln -sfn "$PROFILE_SOURCE" "$PROFILE_LINK"
 
+LEGACY_PROFILE="$AE/profiles/azazel/bash.rc"
+if [[ -e "$LEGACY_PROFILE" && ! -L "$LEGACY_PROFILE" ]]; then
+  backup_file "$LEGACY_PROFILE"
+  mv "$LEGACY_PROFILE" "$LEGACY_PROFILE.pre-azazel-$STAMP"
+fi
+ln -sfn "$PROFILE_SOURCE" "$LEGACY_PROFILE"
+
 BASHRC="$HOME/.bashrc"
 if [[ -L "$BASHRC" ]]; then
   log "~/.bashrc is a symlink; left unchanged. Add the profile source to its target if needed."
@@ -83,6 +90,41 @@ write_managed(){
     backup_file "$target"
   fi
 }
+
+write_managed "$AE/config/env.sh" 'AZAZEL_PENGUIN_MANAGED'
+cat > "$AE/config/env.sh" <<'LEGACY_ENV'
+#!/usr/bin/env sh
+# AZAZEL_PENGUIN_MANAGED
+[ -r "$HOME/.config/azazel/environment" ] && . "$HOME/.config/azazel/environment"
+AE_ROOT="${AE_ROOT:-${AE:-$HOME/Æ}}"
+AE="${AE:-$AE_ROOT}"
+NEXUS_HOME="${NEXUS_HOME:-$AE_ROOT}"
+NEXUS_REPO="${NEXUS_REPO:-$AE_ROOT/NEXUS}"
+NEXUS_DATA_DIR="${NEXUS_DATA_DIR:-$AE_ROOT/data/nexus}"
+export AE_ROOT AE NEXUS_HOME NEXUS_REPO NEXUS_DATA_DIR
+case ":${PATH:-}:" in *":$AE_ROOT/bin:"*) ;; *) PATH="$AE_ROOT/bin:$PATH" ;; esac
+case ":${PATH:-}:" in *":$AE_ROOT/autonomous:"*) ;; *) PATH="$AE_ROOT/autonomous:$PATH" ;; esac
+export PATH
+LEGACY_ENV
+chmod 600 "$AE/config/env.sh"
+
+write_managed "$AE/bin/gemini" 'AZAZEL_PENGUIN_MANAGED'
+cat > "$AE/bin/gemini" <<'GEMINI_WRAPPER'
+#!/usr/bin/env bash
+# AZAZEL_PENGUIN_MANAGED
+[ -r "$HOME/.config/azazel/environment" ] && . "$HOME/.config/azazel/environment"
+AE="${AE:-$HOME/Æ}"
+IFS=: read -r -a _gemini_path_parts <<< "${PATH:-}"
+for _gemini_dir in "${_gemini_path_parts[@]}"; do
+  [[ -n "$_gemini_dir" && "$_gemini_dir" != "$AE/bin" ]] || continue
+  if [[ -x "$_gemini_dir/gemini" && ! -d "$_gemini_dir/gemini" ]]; then
+    exec "$_gemini_dir/gemini" "$@"
+  fi
+done
+printf '[AZAZEL] Gemini CLI not found. Install your preferred Gemini CLI; no package was installed.\n' >&2
+exit 127
+GEMINI_WRAPPER
+chmod 700 "$AE/bin/gemini"
 write_managed "$AE/bin/nx" 'AZAZEL_PENGUIN_MANAGED'
 cat > "$AE/bin/nx" <<'NX_WRAPPER'
 #!/usr/bin/env bash
@@ -197,7 +239,7 @@ else
   log "WARN: existing core.hooksPath retained ($CURRENT_HOOKS); manual hook integration is required."
 fi
 
-for script in "$PROFILE_SOURCE" "$ROOT/bootstrap/penguin/GAIA-PENGUIN.sh" "$ROOT/bootstrap/penguin/post-pull.sh" "$ROOT/bootstrap/penguin/azazel-backup.sh"; do
+for script in "$PROFILE_SOURCE" "$ROOT/bootstrap/penguin/GAIA-PENGUIN.sh" "$ROOT/bootstrap/penguin/post-pull.sh" "$ROOT/bootstrap/penguin/azazel-backup.sh" "$AE/config/env.sh" "$AE/bin/gemini"; do
   bash -n "$script"
 done
 if command -v python3 >/dev/null 2>&1; then
