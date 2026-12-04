@@ -20,7 +20,7 @@ PROFILE_SOURCE="$ROOT/profiles/azazel/azazel.bash"
 PROFILE_LINK="$CONFIG_DIR/profile.bash"
 
 mkdir -p "$LOG_DIR" "$AE/archive" "$AE/artifacts" "$AE/autonomous" "$AE/bin" "$AE/build" \
-  "$AE/cloud/NexusDrive" "$AE/config" "$AE/data" "$AE/diary/azazel" "$AE/docs" \
+  "$AE/cloud/NexusDrive" "$AE/config" "$AE/data" "$AE/data/nexus" "$AE/diary/azazel" "$AE/docs" \
   "$AE/downloads" "$AE/logs" "$AE/memory" "$AE/nexus" "$AE/projects" "$AE/remedy" \
   "$AE/service" "$AE/system" "$AE/tmp" "$AE/ui"
 log(){ printf '[%s] %s\n' "$(date -Is)" "$*" | tee -a "$LOG"; }
@@ -38,6 +38,7 @@ ENV_TMP="$ENV_FILE.tmp-$STAMP"
   printf 'export AE=%q\n' "$AE"
   printf 'export NEXUS_REPO=%q\n' "$ROOT"
   printf 'export NEXUS_URL=%q\n' "http://127.0.0.1:6080"
+  printf 'export NEXUS_DATA_DIR=%q\n' "$AE/data/nexus"
 } > "$ENV_TMP"
 chmod 600 "$ENV_TMP"
 if ! cmp -s "$ENV_TMP" "$ENV_FILE" 2>/dev/null; then
