@@ -4,6 +4,9 @@
 # Project: The Nexus Generation: GaiaSSoul / Series: The Nexus of Gaia
 
 # This file is sourced by ~/.bashrc. Keep it quiet and idempotent.
+if [[ -r "$HOME/.config/azazel/environment" ]]; then
+  . "$HOME/.config/azazel/environment"
+fi
 if [[ "${AZAZEL_PROFILE_LOADED:-0}" == "1" ]]; then
   return 0 2>/dev/null || true
 fi
