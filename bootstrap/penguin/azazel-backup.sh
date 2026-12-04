@@ -5,17 +5,17 @@
 set -Eeuo pipefail
 umask 077
 
-AE="\${AE:-$HOME/Æ}"
-ROOT="\${NEXUS_REPO:-$AE/NEXUS}"
+AE="${AE:-$HOME/Æ}"
+ROOT="${NEXUS_REPO:-$AE/NEXUS}"
 INCLUDE_HISTORY=0
 for arg in "$@"; do
   case "$arg" in
     --include-history) INCLUDE_HISTORY=1 ;;
     --help|-h)
-      printf 'Usage: azazel-backup [--include-history]\\nDefault: profile/config snapshot + full Æ file hash inventory.\\n'
+      printf 'Usage: azazel-backup [--include-history]\nDefault: profile/config snapshot + full Æ file hash inventory.\n'
       exit 0
       ;;
-    *) printf 'Unknown option: %s\\n' "$arg" >&2; exit 2 ;;
+    *) printf 'Unknown option: %s\n' "$arg" >&2; exit 2 ;;
   esac
 done
 
