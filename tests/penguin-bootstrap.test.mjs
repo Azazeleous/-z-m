@@ -9,7 +9,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const bashFiles = [
   'profiles/azazel/azazel.bash',
   'bootstrap/penguin/GAIA-PENGUIN.sh',
-  'bootstrap/penguin/post-pull.sh'
+  'bootstrap/penguin/post-pull.sh',
+  'bootstrap/penguin/azazel-backup.sh'
 ];
 
 test('Penguin and Azazel shell files pass bash -n', () => {
@@ -33,6 +34,15 @@ test('post-pull reconciler is local-only and does not install or pull', () => {
   assert.match(script,/core\.hooksPath/);
   assert.match(script,/ledger\.appendonly/);
   assert.doesNotMatch(script,/apt-get|npm install|git pull|nohup/);
+});
+
+test('Azazel backup defaults to redacted profile capture and keeps history opt-in', () => {
+  const script = fs.readFileSync(path.join(root,'bootstrap/penguin/azazel-backup.sh'),'utf8');
+  assert.match(script,/INCLUDE_HISTORY=0/);
+  assert.match(script,/--include-history/);
+  assert.match(script,/MANIFEST\.sha256/);
+  assert.match(script,/<REDACTED>/);
+  assert.match(script,/EXCLUDED_BY_DEFAULT/);
 });
 
 test('nx help is deterministic and does not require a running bridge', () => {
