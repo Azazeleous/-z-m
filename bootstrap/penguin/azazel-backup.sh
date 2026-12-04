@@ -37,7 +37,7 @@ copy_redacted(){
     mkdir -p "$(dirname "$destination")"
     sed -E \
       -e '/(API[_-]?KEY|ACCESS[_-]?TOKEN|REFRESH[_-]?TOKEN|CLIENT[_-]?SECRET|TOKEN|SECRET|PASSWORD|PASSWD|PRIVATE[_-]?KEY|BEARER|CREDENTIAL)/I s/([=:][[:space:]]*).*/\1<REDACTED>/' \
-      -e 's/(sk-[A-Za-z0-9_-]{16,})/<REDACTED>/g' \
+      -e 's/(sk-[A-Za-z0-9_-]{16,}|gh[pousr]_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,}|AIza[A-Za-z0-9_-]{20,}|ya29\.[A-Za-z0-9_-]{20,})/<REDACTED>/g' \
       "$source" > "$destination"
     printf 'INCLUDED_REDACTED\t%s\n' "$source" >> "$MANIFEST"
   else
@@ -71,7 +71,9 @@ fi
 {
   printf 'git_branch=%s\n' "$(git -C "$ROOT" branch --show-current 2>/dev/null || printf unknown)"
   printf 'git_commit=%s\n' "$(git -C "$ROOT" rev-parse HEAD 2>/dev/null || printf unknown)"
-  printf 'git_origin=%s\n' "$(git -C "$ROOT" remote get-url origin 2>/dev/null || printf unknown)"
+  REMOTE="$(git -C "$ROOT" remote get-url origin 2>/dev/null || printf unknown)"
+  REMOTE_SAFE="$(printf '%s' "$REMOTE" | sed -E 's#(https?://)[^/@]+@#\1#')"
+  printf 'git_origin=%s\n' "$REMOTE_SAFE"
   printf 'git_hooks_path=%s\n' "$(git -C "$ROOT" config --local --get core.hooksPath 2>/dev/null || printf unset)"
 } >> "$STAGE/README.txt"
 
@@ -98,6 +100,6 @@ printf '{"schema_version":"1.0.0","event":"azazel.profile.backup","timestamp":"%
 
 printf '[AZAZEL] Backup created: %s\n' "$ARCHIVE"
 printf '[AZAZEL] SHA-256: %s\n' "$ARCHIVE_HASH"
-printf '[AZAZEL] File inventory: %s\n' "$AE_FILE_INVENTORY"
+printf '[AZAZEL] File inventory: %s\n' "$STAGE/AE_FILE_INVENTORY.sha256"
 printf '[AZAZEL] No upload performed. Inspect the archive before moving it elsewhere.\n'
 printf '[AZAZEL] SESSION ALIVE\n'
