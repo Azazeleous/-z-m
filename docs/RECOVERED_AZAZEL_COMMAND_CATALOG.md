@@ -8,7 +8,7 @@ This is a provenance-aware catalog assembled from the January-era Termux termina
 - ~/.bash_aliases — captured by the historical dotfile-vault routine.
 - Æ/config/env.sh — restored Genesis-era Bash environment loader.
 - Æ/profiles/azazel/bash.rc — compatibility symlink to the repository profile.
-- Æ/bin/gemini — PATH-delegating wrapper; it requires an independently installed Gemini CLI.
+- Æ/bin/gemini — managed entry point; preserves an existing executable or delegates to an independently installed Gemini CLI.
 - ~/.active_profile — selects AZAZEL by default.
 - ~/.aether_profile — captured by the historical dotfile-vault routine.
 - ~/.eternal_history — captured by the historical dotfile-vault routine.
