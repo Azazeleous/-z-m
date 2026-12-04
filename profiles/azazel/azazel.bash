@@ -17,7 +17,14 @@ export AE_ROOT="${AE_ROOT:-$AE}"
 export NEXUS_HOME="${NEXUS_HOME:-$AE}"
 export NEXUS_REPO="${NEXUS_REPO:-$AE/NEXUS}"
 export NEXUS_DATA_DIR="${NEXUS_DATA_DIR:-$AE/data/nexus}"
-export PATH="$AE/bin:$AE/autonomous:$HOME/bin:$HOME/.local/bin:$PATH"
+for _ae_path in "$AE/bin" "$AE/autonomous" "$HOME/bin" "$HOME/.local/bin"; do
+  case ":$PATH:" in
+    *":$_ae_path:"*) ;;
+    *) PATH="$_ae_path:$PATH" ;;
+  esac
+done
+export PATH
+unset _ae_path
 export HISTFILE="${HISTFILE:-$AE/diary/azazel/eternal_history.log}"
 export HISTSIZE="${HISTSIZE:-999999}"
 export HISTFILESIZE="${HISTFILESIZE:-999999}"
