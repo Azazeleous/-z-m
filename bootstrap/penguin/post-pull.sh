@@ -9,7 +9,8 @@ CONFIG_DIR="$HOME/.config/azazel"
 if [[ -r "$CONFIG_DIR/environment" ]]; then
   . "$CONFIG_DIR/environment"
 fi
-ROOT="${NEXUS_REPO:-$(git rev-parse --show-toplevel 2>/dev/null || true)}"
+GIT_ROOT="$(git rev-parse --show-toplevel 2>/dev/null || true)"
+ROOT="${GIT_ROOT:-${NEXUS_REPO:-}}"
 [[ -n "$ROOT" && -d "$ROOT" ]] || { printf '[NEXUS] Cannot resolve repository root.\n' >&2; exit 1; }
 ROOT="$(cd "$ROOT" && pwd -P)"
 AE="${AE:-$HOME/Æ}"
