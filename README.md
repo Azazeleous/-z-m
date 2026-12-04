@@ -14,6 +14,9 @@ The repository is now the **master profile and integration spine** for the Azaze
 - [Shared NEXUS bridge](core/bridge/server.mjs)
 - [Windows GAIA's Window bootstrap](bootstrap/windows/GAIA-WINDOW.ps1)
 - [Samsung Termux bootstrap](bootstrap/termux/GAIA-TERMUX.sh)
+- [Chromebook Crostini (penguin) bootstrap](bootstrap/penguin/GAIA-PENGUIN.sh)
+- [Recovered AZAZEL profile and January-era recovery notes](docs/AZAZEL_ERA_RECOVERY_AND_PENGUIN.md)
+- [Recovered AZAZEL command and file catalog](docs/RECOVERED_AZAZEL_COMMAND_CATALOG.md)
 - [Termux safe ZIP Archive Forge](termux/nexus_archive_forge.sh)
 - [AZAZEL / Marino ledger notebook](notebooks/azazel_living_ledger.ipynb)
 
@@ -33,6 +36,8 @@ Requires Node.js 20 or newer. The bridge uses Node built-ins only and binds to `
 **Windows:** `powershell -ExecutionPolicy Bypass -File .\bootstrap\windows\GAIA-WINDOW.ps1`
 
 **Termux:** `bash bootstrap/termux/GAIA-TERMUX.sh`
+
+**Chromebook Crostini (penguin):** `bash bootstrap/penguin/GAIA-PENGUIN.sh`
 
 Health: `http://127.0.0.1:6080/health`  
 Projects: `http://127.0.0.1:6080/api/projects`  
