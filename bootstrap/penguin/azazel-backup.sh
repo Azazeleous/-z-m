@@ -49,6 +49,8 @@ for name in .bashrc .bash_profile .profile .bash_aliases .active_profile .aether
   copy_redacted "$HOME/$name" "home/$name"
 done
 copy_redacted "$HOME/.config/azazel/environment" "home/.config/azazel/environment"
+copy_redacted "$AE/config/env.sh" "ae/config/env.sh"
+copy_redacted "$AE/bin/gemini" "ae/bin/gemini"
 copy_redacted "$ROOT/profiles/azazel/azazel.bash" "repository/profiles/azazel/azazel.bash"
 copy_redacted "$ROOT/bootstrap/penguin/GAIA-PENGUIN.sh" "repository/bootstrap/penguin/GAIA-PENGUIN.sh"
 copy_redacted "$ROOT/bootstrap/penguin/post-pull.sh" "repository/bootstrap/penguin/post-pull.sh"
