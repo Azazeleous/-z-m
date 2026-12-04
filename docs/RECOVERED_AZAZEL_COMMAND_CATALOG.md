@@ -25,6 +25,18 @@ This is a provenance-aware catalog assembled from the January-era Termux termina
 
 The Genesis-era profile aliases were: ask=aichat, shell=aichat -r shell, explain=aichat -r explain-shell, code=aichat --code, chat=aichat -s, gemini-local=gemini --mode=browser-local, plus godmode, azazel, apocrypha, remedy, and audiophile.
 
+## Portable commands added for penguin
+
+- nx doctor / nx status — inspect Node, Git origin, profile, hook, and bridge health.
+- nx configure — re-run the idempotent local profile and hook reconciler.
+- nx backup — create a redacted profile archive plus a SHA-256 inventory of the Æ tree.
+- nx backup --include-history — opt in to redacted command-history capture; review the privacy risk first.
+- nx sync — require a clean worktree and canonical origin, then perform a fast-forward-only pull and reconcile configuration.
+- nx start / nexusctl start — explicitly start the local NEXUS bridge on loopback.
+- azazel-backup — direct wrapper for the local backup utility.
+
+These are the reconstructed penguin command entry points. Historical names whose original source bodies were not recovered remain catalog-only and are not aliased to guessed implementations.
+
 ## Observed ~/Æ directory structure
 
     Æ/
