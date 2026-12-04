@@ -177,7 +177,8 @@ The January screenshot also showed a literal $Æ entry at both $HOME and within 
 - Observed in current chat: the January ls output and the live prompt/error output.
 - Recovered from project/library history: eternal_history.log, eternal_history(1).log, and Tdoc-termux-gemini-genesis-0000§.pdf.
 - Metadata only: HOME.Æ.20260127_080615-COPY.dmg with the digest documented in AZAZEL_ERA_RECOVERY_AND_PENGUIN.md.
-- Additional recovered source artifact: NEXUS-Termux-Node-Recovery-v5.1.sh. It is Termux-specific native Node/NVM startup repair; preserve it as legacy source and do not run it in Crostini.
+- Additional recovered source artifact: NEXUS-Termux-Node-Recovery-v5.1.sh (6,188 bytes; SHA-256 54ffcd56a0305e8503f4d164a365de06f9dcb3797ff0e5950df2c48c7caf8346). It is Termux-specific native Node/NVM startup repair; preserve it as legacy source and do not run it in Crostini.
+- Dynamic project pointer: Nexus-Gaia-Dynamic-Evolving-Runtime.html (2,238,246 bytes; SHA-256 bbba0a9bb96fd15a7cb5c659d043e6afa485c22a5979e9191fcdc954cb8ebad4) appears in the 407-source offline explorer manifest, but its payload is not currently accessible here.
 - Name observed, source body not recovered: repair_azazel_env.sh, restore_godmode.sh, force_bootstrap.sh, AZAZELSCLI*, and many other listed commands.
 - Not safe to infer: a filename is not proof of function, executable validity, dependency state, or permission to run. Recover the original bytes and validate them before promoting them into the active penguin PATH.
 
