@@ -38,12 +38,12 @@ The available GAIA-Assimilation-407-Offline-Explorer.html is an offline inventor
 | .bashrc / .active_profile | preserved; managed loader added idempotently |
 | Æ/profiles/azazel/bash.rc | compatibility symlink to repository-managed profiles/azazel/azazel.bash |
 | Æ/config/env.sh | Bash-compatible Genesis-era environment loader |
-| Æ/bin/gemini | PATH-delegating wrapper for an already-installed Gemini CLI; does not install one |
+| Æ/bin/gemini | managed entry point; preserves an existing executable or delegates to an installed CLI |
 | gaia, nexus, nexusctl, ae | managed wrappers route to tools/nx.mjs |
 | Termux package manager / Termux:API / ADB / wake-lock | not carried into Crostini; these are Android-specific capabilities |
 | Termux startup mutation / background enforcer | intentionally disabled; no hidden loops or auto-started repair daemons |
 
-The Genesis-compatible layout restores Æ/config/env.sh and Æ/profiles/azazel/bash.rc. The Æ/bin/gemini wrapper searches PATH outside its own directory and delegates to an existing Gemini CLI; it never installs or downloads a provider client. The profile retains the recognizable prompt and command vocabulary but uses safe history append behavior. It does not run enforce_nexus.js, initiate ADB connections, acquire Android wake locks, install packages, or start background services at shell startup.
+The Genesis-compatible layout restores Æ/config/env.sh and Æ/profiles/azazel/bash.rc. If no existing executable is present, the managed Æ/bin/gemini compatibility wrapper searches PATH outside its own directory and delegates to an existing Gemini CLI; it never installs or downloads a provider client. Existing executables are preserved. The profile retains the recognizable prompt and command vocabulary but uses safe history append behavior. It does not run enforce_nexus.js, initiate ADB connections, acquire Android wake locks, install packages, or start background services at shell startup.
 
 ## Install
 
