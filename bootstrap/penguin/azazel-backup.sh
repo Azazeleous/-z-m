@@ -31,7 +31,9 @@ printf 'AZAZEL PROFILE BACKUP\ncreated=%s\nhome=%s\nAE=%s\nrepository=%s\n' \
 printf 'status\tpath\n' > "$MANIFEST"
 
 copy_redacted(){
-  local source="$1" relative="$2" destination="$STAGE/$relative"
+  local source="$1"
+  local relative="$2"
+  local destination="$STAGE/$relative"
   if [[ -f "$source" && ! -L "$source" ]]; then
     mkdir -p "$(dirname "$destination")"
     sed -E \
