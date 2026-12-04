@@ -120,23 +120,25 @@ chmod 600 "$AE/config/env.sh"
 if [[ -x "$AE/bin/gemini" ]] && ! grep -Fq 'AZAZEL_PENGUIN_MANAGED' "$AE/bin/gemini" 2>/dev/null; then
   log "Existing executable $AE/bin/gemini preserved; no provider CLI was replaced."
 else
+  write_managed "$AE/bin/gemini" 'AZAZEL_PENGUIN_MANAGED'
   cat > "$AE/bin/gemini" <<'GEMINI_WRAPPER'
-  #!/usr/bin/env bash
-  # AZAZEL_PENGUIN_MANAGED
-  [ -r "$HOME/.config/azazel/environment" ] && . "$HOME/.config/azazel/environment"
-  AE="${AE:-$HOME/Æ}"
-  IFS=: read -r -a _gemini_path_parts <<< "${PATH:-}"
-  for _gemini_dir in "${_gemini_path_parts[@]}"; do
-    [[ -n "$_gemini_dir" && "$_gemini_dir" != "$AE/bin" ]] || continue
-    if [[ -x "$_gemini_dir/gemini" && ! -d "$_gemini_dir/gemini" ]]; then
-      exec "$_gemini_dir/gemini" "$@"
-    fi
-  done
-  printf '[AZAZEL] Gemini CLI not found. Install your preferred Gemini CLI; no package was installed.\n' >&2
-  exit 127
-  GEMINI_WRAPPER
-  
+#!/usr/bin/env bash
+# AZAZEL_PENGUIN_MANAGED
+[ -r "$HOME/.config/azazel/environment" ] && . "$HOME/.config/azazel/environment"
+AE="${AE:-$HOME/Æ}"
+IFS=: read -r -a _gemini_path_parts <<< "${PATH:-}"
+for _gemini_dir in "${_gemini_path_parts[@]}"; do
+  [[ -n "$_gemini_dir" && "$_gemini_dir" != "$AE/bin" ]] || continue
+  if [[ -x "$_gemini_dir/gemini" && ! -d "$_gemini_dir/gemini" ]]; then
+    exec "$_gemini_dir/gemini" "$@"
+  fi
+done
+printf '[AZAZEL] Gemini CLI not found. Install your preferred Gemini CLI; no package was installed.\n' >&2
+exit 127
+GEMINI_WRAPPER
+  chmod 700 "$AE/bin/gemini"
 fi
+
 write_managed "$AE/bin/nx" 'AZAZEL_PENGUIN_MANAGED'
 cat > "$AE/bin/nx" <<'NX_WRAPPER'
 #!/usr/bin/env bash
