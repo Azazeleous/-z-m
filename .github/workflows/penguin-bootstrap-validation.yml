@@ -1,0 +1,42 @@
+name: Penguin bootstrap validation
+on:
+  push:
+    paths:
+      - 'bootstrap/penguin/**'
+      - 'profiles/azazel/**'
+      - 'tools/nx.mjs'
+      - 'tests/penguin-bootstrap.test.mjs'
+      - 'package.json'
+      - 'ecosystem/**'
+      - '.github/workflows/penguin-bootstrap-validation.yml'
+  pull_request:
+    paths:
+      - 'bootstrap/penguin/**'
+      - 'profiles/azazel/**'
+      - 'tools/nx.mjs'
+      - 'tests/penguin-bootstrap.test.mjs'
+      - 'package.json'
+      - 'ecosystem/**'
+      - '.github/workflows/penguin-bootstrap-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Validate shell syntax
+        run: |
+          bash -n profiles/azazel/azazel.bash
+          bash -n bootstrap/penguin/GAIA-PENGUIN.sh
+          bash -n bootstrap/penguin/post-pull.sh
+      - name: Validate JavaScript syntax
+        run: node --check tools/nx.mjs
+      - name: Validate JSON manifests
+        run: node -e "for (const f of ['package.json','ecosystem/PROJECT_REGISTRY.json','ecosystem/WORKFLOW_REGISTRY.json']) JSON.parse(require('node:fs').readFileSync(f,'utf8'))"
+      - name: Run regression tests
+        run: npm test

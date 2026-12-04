@@ -130,6 +130,33 @@
       ],
       "approval": "required-before-write",
       "risk": "medium"
+    },
+    {
+      "id": "penguin-post-pull-configure",
+      "name": "Penguin Post-Pull Profile Reconciliation",
+      "projects": [
+        "nested-oracle"
+      ],
+      "targets": [
+        "chromebook-penguin"
+      ],
+      "trigger": "git-post-merge / git-post-checkout / nx sync",
+      "steps": [
+        "verify the checkout and canonical Git origin",
+        "reconcile the allowlisted AZAZEL profile link and Æ directory tree",
+        "install or preserve local user-level Git hooks and command wrappers",
+        "validate shell syntax and project registry JSON",
+        "append a non-secret profile reconciliation receipt"
+      ],
+      "approval": "none-for-local-idempotent-configuration",
+      "risk": "low",
+      "boundaries": [
+        "no package installation",
+        "no credential access",
+        "no background service start",
+        "no reset, clean, stash, force-pull, or push",
+        "existing conflicting core.hooksPath is preserved and reported"
+      ]
     }
   ],
   "policy": "Workflow definitions are declarative. A workflow is not considered operational until its executor, permissions, and acceptance tests exist."

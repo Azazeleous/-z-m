@@ -3,13 +3,17 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Shared local-first integration spine for GAIA's Window and Samsung Termux",
+  "description": "Shared local-first integration spine for GAIA's Window, Chromebook Crostini, and Samsung Termux",
   "engines": {
     "node": ">=20"
   },
   "scripts": {
     "start": "node core/bridge/server.mjs",
-    "test": "node --test core/bridge/server.test.mjs",
-    "health": "node -e \"fetch('http://127.0.0.1:6080/health').then(r=>r.text()).then(console.log).catch(e=>{console.error(e.message);process.exitCode=1})\""
+    "test": "node --test core/bridge/server.test.mjs tests/penguin-bootstrap.test.mjs",
+    "health": "node -e \"fetch('http://127.0.0.1:6080/health').then(r=>r.text()).then(console.log).catch(e=>{console.error(e.message);process.exitCode=1})\"",
+    "doctor": "node tools/nx.mjs doctor",
+    "configure": "node tools/nx.mjs configure",
+    "sync": "node tools/nx.mjs sync",
+    "backup": "node tools/nx.mjs backup"
   }
 }
