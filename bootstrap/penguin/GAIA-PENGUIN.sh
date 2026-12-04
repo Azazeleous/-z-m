@@ -93,20 +93,7 @@ fi
 
 if [[ "$START_BRIDGE" == "1" ]]; then
   (( NODE_MAJOR >= 20 )) || fail "--start-bridge requires Node.js 20+."
-  command -v curl >/dev/null 2>&1 || fail "--start-bridge requires curl; install it and retry."
-  if curl -fsS --max-time 2 "$NEXUS_URL/health" >/dev/null 2>&1; then
-    log "NEXUS bridge already healthy on 127.0.0.1:6080."
-  else
-    log "Starting NEXUS bridge on loopback only."
-    (cd "$ROOT" && nohup node core/bridge/server.mjs >>"$LOG" 2>&1 </dev/null &)
-    READY=0
-    for _ in $(seq 1 15); do
-      if curl -fsS --max-time 2 "$NEXUS_URL/health" >/dev/null 2>&1; then READY=1; break; fi
-      sleep 1
-    done
-    (( READY == 1 )) || fail "Bridge did not pass health check. Inspect $LOG."
-    log "NEXUS bridge healthy on 127.0.0.1:6080."
-  fi
+  node "$ROOT/tools/nx.mjs" start
 fi
 
 log "GAIA Penguin bootstrap complete."
