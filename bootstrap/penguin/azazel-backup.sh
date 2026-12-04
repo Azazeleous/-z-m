@@ -94,9 +94,10 @@ find "$AE" \
 tar -czf "$ARCHIVE" -C "$STAGE" .
 sha256sum "$ARCHIVE" > "$ARCHIVE.sha256"
 ARCHIVE_HASH="$(awk '{print $1}' "$ARCHIVE.sha256")"
+if [[ "$INCLUDE_HISTORY" == "1" ]]; then HISTORY_JSON=true; else HISTORY_JSON=false; fi
 mkdir -p "$AE"
 printf '{"schema_version":"1.0.0","event":"azazel.profile.backup","timestamp":"%s","archive":"%s","sha256":"%s","history_included":%s}\n' \
-  "$(date -Is)" "$ARCHIVE" "$ARCHIVE_HASH" "$INCLUDE_HISTORY" >> "$AE/ledger.appendonly"
+  "$(date -Is)" "$ARCHIVE" "$ARCHIVE_HASH" "$HISTORY_JSON" >> "$AE/ledger.appendonly"
 
 printf '[AZAZEL] Backup created: %s\n' "$ARCHIVE"
 printf '[AZAZEL] SHA-256: %s\n' "$ARCHIVE_HASH"
