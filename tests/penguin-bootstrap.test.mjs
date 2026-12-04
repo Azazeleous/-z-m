@@ -39,5 +39,6 @@ test('nx help is deterministic and does not require a running bridge', () => {
   const result = spawnSync(process.execPath,[path.join(root,'tools/nx.mjs'),'help'],{encoding:'utf8'});
   assert.equal(result.status,0,result.stderr);
   assert.match(result.stdout,/nx sync/);
+  assert.match(result.stdout,/nx start/);
   assert.match(result.stdout,/fast-forward-only pull/);
 });
