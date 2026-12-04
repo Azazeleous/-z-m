@@ -21,9 +21,8 @@ done
 
 STAMP="$(date +%Y%m%d_%H%M%S)"
 OUT_DIR="$AE/artifacts/azazel-backups"
-mkdir -p "$OUT_DIR" "$AE/tmp" "$AE/logs"
-STAGE="$(mktemp -d "$AE/tmp/azazel-backup.XXXXXX")"
-trap 'rm -rf -- "$STAGE"' EXIT
+mkdir -p "$OUT_DIR" "$AE/artifacts" "$AE/logs"
+STAGE="$(mktemp -d "$AE/artifacts/dotfiles_${STAMP}_XXXXXX")"
 ARCHIVE="$OUT_DIR/azazel-profile-$STAMP.tar.gz"
 MANIFEST="$STAGE/MANIFEST.txt"
 
