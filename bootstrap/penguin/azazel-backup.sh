@@ -100,6 +100,6 @@ printf '{"schema_version":"1.0.0","event":"azazel.profile.backup","timestamp":"%
 
 printf '[AZAZEL] Backup created: %s\n' "$ARCHIVE"
 printf '[AZAZEL] SHA-256: %s\n' "$ARCHIVE_HASH"
-printf '[AZAZEL] File inventory: %s\n' "$STAGE/AE_FILE_INVENTORY.sha256"
+printf '[AZAZEL] File inventory: AE_FILE_INVENTORY.sha256 (inside archive)\n'
 printf '[AZAZEL] No upload performed. Inspect the archive before moving it elsewhere.\n'
 printf '[AZAZEL] SESSION ALIVE\n'
