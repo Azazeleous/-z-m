@@ -53,7 +53,7 @@ Node.js 20+ is required for the NEXUS CLI and bridge. The bootstrap does not add
 
 To explicitly start the local bridge after Node.js 20+ is installed, run the bootstrap with --start-bridge or use nx start. The bridge remains bound to 127.0.0.1:6080. The historical nexusctl start command is preserved through the managed wrapper.
 
-Create a redacted local profile snapshot and a SHA-256 inventory of the Æ tree with nx backup. Command history is excluded by default; use nx backup --include-history only after considering the privacy risk. The archive is stored under Æ/artifacts/azazel-backups and is not uploaded to GitHub.
+Create a redacted local profile snapshot and a SHA-256 inventory of the Æ tree with nx backup. It preserves the historical dotfiles_TIMESTAMP folder convention under Æ/artifacts and also creates a compressed archive under Æ/artifacts/azazel-backups. Command history is excluded by default; use nx backup --include-history only after considering the privacy risk. The archive is local and is not uploaded to GitHub.
 
 ## Pull-to-configure behavior
 
