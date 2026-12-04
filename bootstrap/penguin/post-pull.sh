@@ -87,6 +87,7 @@ write_managed "$AE/bin/nx" 'AZAZEL_PENGUIN_MANAGED'
 cat > "$AE/bin/nx" <<'NX_WRAPPER'
 #!/usr/bin/env bash
 # AZAZEL_PENGUIN_MANAGED
+[ -r "$HOME/.config/azazel/environment" ] && . "$HOME/.config/azazel/environment"
 AE="${AE:-$HOME/Æ}"
 NEXUS_REPO="${NEXUS_REPO:-$AE/NEXUS}"
 exec node "$NEXUS_REPO/tools/nx.mjs" "$@"
@@ -97,6 +98,7 @@ write_managed "$AE/bin/ae" 'AZAZEL_PENGUIN_MANAGED'
 cat > "$AE/bin/ae" <<'AE_WRAPPER'
 #!/usr/bin/env bash
 # AZAZEL_PENGUIN_MANAGED
+[ -r "$HOME/.config/azazel/environment" ] && . "$HOME/.config/azazel/environment"
 AE="${AE:-$HOME/Æ}"
 if [[ $# -eq 0 ]]; then set -- doctor; fi
 exec "$AE/bin/nx" "$@"
@@ -107,6 +109,7 @@ write_managed "$AE/bin/gaia" 'AZAZEL_PENGUIN_MANAGED'
 cat > "$AE/bin/gaia" <<'GAIA_WRAPPER'
 #!/usr/bin/env bash
 # AZAZEL_PENGUIN_MANAGED
+[ -r "$HOME/.config/azazel/environment" ] && . "$HOME/.config/azazel/environment"
 AE="${AE:-$HOME/Æ}"
 exec "$AE/bin/nx" "$@"
 GAIA_WRAPPER
@@ -116,6 +119,7 @@ write_managed "$AE/bin/gaia-status" 'AZAZEL_PENGUIN_MANAGED'
 cat > "$AE/bin/gaia-status" <<'STATUS_WRAPPER'
 #!/usr/bin/env bash
 # AZAZEL_PENGUIN_MANAGED
+[ -r "$HOME/.config/azazel/environment" ] && . "$HOME/.config/azazel/environment"
 AE="${AE:-$HOME/Æ}"
 exec "$AE/bin/nx" doctor
 STATUS_WRAPPER
@@ -125,6 +129,7 @@ write_managed "$AE/bin/nexus" 'AZAZEL_PENGUIN_MANAGED'
 cat > "$AE/bin/nexus" <<'NEXUS_WRAPPER'
 #!/usr/bin/env bash
 # AZAZEL_PENGUIN_MANAGED
+[ -r "$HOME/.config/azazel/environment" ] && . "$HOME/.config/azazel/environment"
 AE="${AE:-$HOME/Æ}"
 exec "$AE/bin/nx" "$@"
 NEXUS_WRAPPER
@@ -134,6 +139,7 @@ write_managed "$AE/bin/nexusctl" 'AZAZEL_PENGUIN_MANAGED'
 cat > "$AE/bin/nexusctl" <<'NEXUSCTL_WRAPPER'
 #!/usr/bin/env bash
 # AZAZEL_PENGUIN_MANAGED
+[ -r "$HOME/.config/azazel/environment" ] && . "$HOME/.config/azazel/environment"
 AE="${AE:-$HOME/Æ}"
 exec "$AE/bin/nx" "$@"
 NEXUSCTL_WRAPPER
@@ -151,6 +157,7 @@ write_managed "$AE/bin/azazel-backup" 'AZAZEL_PENGUIN_MANAGED'
 cat > "$AE/bin/azazel-backup" <<'BACKUP_WRAPPER'
 #!/usr/bin/env bash
 # AZAZEL_PENGUIN_MANAGED
+[ -r "$HOME/.config/azazel/environment" ] && . "$HOME/.config/azazel/environment"
 AE="${AE:-$HOME/Æ}"
 NEXUS_REPO="${NEXUS_REPO:-$AE/NEXUS}"
 exec bash "$NEXUS_REPO/bootstrap/penguin/azazel-backup.sh" "$@"
