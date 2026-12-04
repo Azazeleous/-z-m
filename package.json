@@ -13,6 +13,7 @@
     "health": "node -e \"fetch('http://127.0.0.1:6080/health').then(r=>r.text()).then(console.log).catch(e=>{console.error(e.message);process.exitCode=1})\"",
     "doctor": "node tools/nx.mjs doctor",
     "configure": "node tools/nx.mjs configure",
-    "sync": "node tools/nx.mjs sync"
+    "sync": "node tools/nx.mjs sync",
+    "backup": "node tools/nx.mjs backup"
   }
 }
