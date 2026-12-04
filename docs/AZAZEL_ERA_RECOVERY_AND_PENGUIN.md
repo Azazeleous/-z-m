@@ -25,6 +25,10 @@ The catalog classifies it as a mounted project attachment but does not include t
 
 The command-history record documents the dotfile-vault routine, but it does not prove that a particular dotfiles_* output directory still exists. repair_azazel_env.sh and restore_godmode.sh appear in command history and audit output; their original script bodies were not recovered, so they are catalogued as missing source rather than recreated from their names.
 
+## Dynamic project archive pointer
+
+The available GAIA-Assimilation-407-Offline-Explorer.html is an offline inventory/index, not a complete restoration of its referenced payloads. Its source manifest identifies Nexus-Gaia-Dynamic-Evolving-Runtime.html (2,238,246 bytes; SHA-256 bbba0a9bb96fd15a7cb5c659d043e6afa485c22a5979e9191fcdc954cb8ebad4), Nexus-Spine-True-Api-Calls-Fixed.html (46,045 bytes; SHA-256 720d2d46fe95953b3ffc2798a59fc0205f014b2f03d82e2eabad6ede02e66ab2), and Memory Fabric Kronosphere (2).html (21,602 bytes; SHA-256 36d86e28f17c456ffaf7209dd2576e04d6b485da57296ae5fd0100fd046dc31f). These are catalogued as mounted project attachments with contents not published in the accessible index. The index also marks many of its 407 URL records as unrecovered, unassessed, and not publishable. Treat it as a recovery map; do not treat those names as available source code or execute unverified payloads.
+
 ## Chromebook / penguin mapping
 
 | Historical Termux concept | penguin implementation |
