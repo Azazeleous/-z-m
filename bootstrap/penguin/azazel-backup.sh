@@ -95,11 +95,12 @@ sha256sum "$ARCHIVE" > "$ARCHIVE.sha256"
 ARCHIVE_HASH="$(awk '{print $1}' "$ARCHIVE.sha256")"
 if [[ "$INCLUDE_HISTORY" == "1" ]]; then HISTORY_JSON=true; else HISTORY_JSON=false; fi
 mkdir -p "$AE"
-printf '{"schema_version":"1.0.0","event":"azazel.profile.backup","timestamp":"%s","archive":"%s","sha256":"%s","history_included":%s}\n' \
-  "$(date -Is)" "$ARCHIVE" "$ARCHIVE_HASH" "$HISTORY_JSON" >> "$AE/ledger.appendonly"
+printf '{"schema_version":"1.0.0","event":"azazel.profile.backup","timestamp":"%s","snapshot":"%s","archive":"%s","sha256":"%s","history_included":%s}\n' \
+  "$(date -Is)" "$STAGE" "$ARCHIVE" "$ARCHIVE_HASH" "$HISTORY_JSON" >> "$AE/ledger.appendonly"
 
-printf '[AZAZEL] Backup created: %s\n' "$ARCHIVE"
+printf '[AZAZEL] Snapshot folder: %s\n' "$STAGE"
+printf '[AZAZEL] Backup archive: %s\n' "$ARCHIVE"
 printf '[AZAZEL] SHA-256: %s\n' "$ARCHIVE_HASH"
-printf '[AZAZEL] File inventory: AE_FILE_INVENTORY.sha256 (inside archive)\n'
+printf '[AZAZEL] File inventory: %s/AE_FILE_INVENTORY.sha256\n' "$STAGE"
 printf '[AZAZEL] No upload performed. Inspect the archive before moving it elsewhere.\n'
 printf '[AZAZEL] SESSION ALIVE\n'
