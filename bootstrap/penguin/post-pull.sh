@@ -42,6 +42,9 @@ ENV_TMP="$(mktemp "$ENV_FILE.tmp.XXXXXX")"
   printf 'export NEXUS_DATA_DIR=%q\n' "$AE/data/nexus"
 } > "$ENV_TMP"
 chmod 600 "$ENV_TMP"
+if [[ -L "$ENV_FILE" ]]; then
+  mv "$ENV_FILE" "$ENV_FILE.symlink-backup-$STAMP"
+fi
 if ! cmp -s "$ENV_TMP" "$ENV_FILE" 2>/dev/null; then
   backup_file "$ENV_FILE"
   mv -f "$ENV_TMP" "$ENV_FILE"
@@ -49,14 +52,20 @@ if ! cmp -s "$ENV_TMP" "$ENV_FILE" 2>/dev/null; then
 else
   rm -f "$ENV_TMP"
 fi
-if [[ -e "$PROFILE_LINK" && ! -L "$PROFILE_LINK" ]]; then
+if [[ -L "$PROFILE_LINK" ]]; then
+  CURRENT_PROFILE_LINK="$(readlink "$PROFILE_LINK")"
+  if [[ "$CURRENT_PROFILE_LINK" != "$PROFILE_SOURCE" ]]; then mv "$PROFILE_LINK" "$PROFILE_LINK.symlink-backup-$STAMP"; fi
+elif [[ -e "$PROFILE_LINK" ]]; then
   backup_file "$PROFILE_LINK"
   mv "$PROFILE_LINK" "$PROFILE_LINK.pre-azazel-$STAMP"
 fi
 ln -sfn "$PROFILE_SOURCE" "$PROFILE_LINK"
 
 LEGACY_PROFILE="$AE/profiles/azazel/bash.rc"
-if [[ -e "$LEGACY_PROFILE" && ! -L "$LEGACY_PROFILE" ]]; then
+if [[ -L "$LEGACY_PROFILE" ]]; then
+  CURRENT_LEGACY_PROFILE="$(readlink "$LEGACY_PROFILE")"
+  if [[ "$CURRENT_LEGACY_PROFILE" != "$PROFILE_SOURCE" ]]; then mv "$LEGACY_PROFILE" "$LEGACY_PROFILE.symlink-backup-$STAMP"; fi
+elif [[ -e "$LEGACY_PROFILE" ]]; then
   backup_file "$LEGACY_PROFILE"
   mv "$LEGACY_PROFILE" "$LEGACY_PROFILE.pre-azazel-$STAMP"
 fi
