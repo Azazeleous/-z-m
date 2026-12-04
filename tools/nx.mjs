@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
-import {spawnSync} from 'node:child_process';
+import {spawn,spawnSync} from 'node:child_process';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(process.env.NEXUS_REPO || path.join(HERE, '..'));
@@ -48,8 +48,9 @@ async function postJson(route, body) {
 }
 function help() {
   output('NEXUS CLI\n' +
-    '  nx doctor\n' +
+    '  nx doctor|status\n' +
     '  nx configure\n' +
+    '  nx start             # explicitly start the loopback bridge\n' +
     '  nx sync              # clean-tree, fast-forward-only pull + local profile reconciliation\n' +
     '  nx health|projects|workflows|events [limit]|heartbeat\n' +
     '  nx help\n\n' +
@@ -131,10 +132,49 @@ async function sync() {
   await configure();
 }
 
+async function startBridge() {
+  const nodeMajor = Number(process.versions.node.split('.')[0]);
+  if (nodeMajor < 20) throw new Error('Node.js 20+ is required to start the NEXUS bridge.');
+  try {
+    const current = await getJson('/health');
+    if (current.ok === true) {
+      output({ok:true,started:false,already_running:true,health:current});
+      return;
+    }
+  } catch {}
+  const server = path.join(ROOT,'core','bridge','server.mjs');
+  if (!fs.existsSync(server)) throw new Error('NEXUS bridge server file is missing: ' + server);
+  const logDir = path.join(AE,'logs');
+  fs.mkdirSync(logDir,{recursive:true});
+  const logFd = fs.openSync(path.join(logDir,'nexus-bridge.log'),'a',0o600);
+  const child = spawn(process.execPath,[server],{
+    cwd:ROOT,
+    detached:true,
+    stdio:['ignore',logFd,logFd],
+    env:{...process.env,NEXUS_HOST:'127.0.0.1',NEXUS_PORT:process.env.NEXUS_PORT || '6080',
+      NEXUS_DATA_DIR:process.env.NEXUS_DATA_DIR || path.join(AE,'data','nexus')}
+  });
+  fs.closeSync(logFd);
+  child.on('error',()=>{});
+  child.unref();
+  for (let attempt=0; attempt<15; attempt++) {
+    await new Promise(resolve=>setTimeout(resolve,1000));
+    try {
+      const health = await getJson('/health');
+      if (health.ok === true) {
+        output({ok:true,started:true,pid:child.pid,bind:'127.0.0.1:6080',health});
+        return;
+      }
+    } catch {}
+  }
+  throw new Error('NEXUS bridge did not pass its loopback health check. Inspect ' + path.join(logDir,'nexus-bridge.log'));
+}
+
 try {
   if (command === 'help' || command === '--help' || command === '-h') help();
-  else if (command === 'doctor') await doctor();
+  else if (command === 'doctor' || command === 'status') await doctor();
   else if (command === 'configure') await configure();
+  else if (command === 'start') await startBridge();
   else if (command === 'sync') await sync();
   else if (command === 'health') output(await getJson('/health'));
   else if (command === 'projects') output(await getJson('/api/projects'));
