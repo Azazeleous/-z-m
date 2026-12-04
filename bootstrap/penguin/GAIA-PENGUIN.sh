@@ -51,7 +51,7 @@ if [[ "$INSTALL_DEPS" == "1" ]]; then
     APT=(sudo apt-get)
   fi
   "${APT[@]}" update
-  "${APT[@]}" install -y git curl ca-certificates jq unzip zip rsync ripgrep tmux python3
+  "${APT[@]}" install -y git curl ca-certificates coreutils findutils sed tar jq unzip zip rsync ripgrep tmux python3
 fi
 
 command -v git >/dev/null 2>&1 || fail "Git is required. Install with: sudo apt-get install git"
