@@ -45,6 +45,104 @@
       "repository": "https://github.com/NexusCryptic/Welcome-Sentience",
       "role": "Public mesh gateway and project onboarding",
       "status": "external-organization-repository"
+    },
+    {
+      "id": "gaia-generation",
+      "name": "GAIA / The Nexus Generation",
+      "repository": "https://github.com/machackabook/Gaia-The-Nexus-Generation",
+      "role": "GAIA software architecture and project documentation",
+      "status": "existing-repository"
+    },
+    {
+      "id": "nexus-generation",
+      "name": "The Nexus Generation",
+      "repository": "https://github.com/machackabook/The-Nexus-Generation",
+      "role": "Umbrella project identity and public project surface",
+      "status": "existing-repository"
+    },
+    {
+      "id": "nexus-core",
+      "name": "Nexus Core",
+      "repository": "https://github.com/machackabook/Nexus_Core",
+      "role": "NEXUS core gateway and Python runtime",
+      "status": "existing-repository"
+    },
+    {
+      "id": "continuity-sync",
+      "name": "NEXUS Repository Sync",
+      "repository": "https://github.com/machackabook/nexus-repo-sync",
+      "role": "Repository synchronization and bounded continuity cascade",
+      "status": "existing-repository"
+    },
+    {
+      "id": "nexus-living-runtime",
+      "name": "NEXUS Living System",
+      "repository": "https://github.com/NexusCryptic/NEXUS",
+      "role": "Living System runtime convergence, memory, event mesh, and orchestration",
+      "status": "existing-repository"
+    },
+    {
+      "id": "nexus-protocol",
+      "name": "NEXUS Protocol",
+      "repository": "https://github.com/NexusCryptic/NEXUS_Protocol",
+      "role": "Shared protocol and interface definitions",
+      "status": "existing-repository"
+    },
+    {
+      "id": "nexus-ledger",
+      "name": "The Ledger",
+      "repository": "https://github.com/NexusCryptic/The-Ledger",
+      "role": "Historical archive and provenance continuity",
+      "status": "existing-repository"
+    },
+    {
+      "id": "golden-atlas",
+      "name": "The Golden Atlas Forge",
+      "repository": "https://github.com/Azazeleous/The-Golden-Atlas-Forge",
+      "role": "Source discovery, parsing, evaluation, and integration proposals",
+      "status": "existing-repository"
+    },
+    {
+      "id": "ncbre-provenance",
+      "name": "NEXUS NCBRE",
+      "repository": "https://github.com/Azazeleous/nexus-ncbre-provenance-ledger-",
+      "role": "Bitcoin work observation and model provenance",
+      "status": "existing-repository"
+    },
+    {
+      "id": "welcome-sentience-fork",
+      "name": "Welcome Sentience (Machackabook fork)",
+      "repository": "https://github.com/machackabook/Welcome-Sentience",
+      "role": "Consent-first public invitation and onboarding fork",
+      "status": "existing-repository"
+    },
+    {
+      "id": "graphing",
+      "name": "Graphing",
+      "repository": "https://github.com/Azazeleous/Graphing",
+      "role": "Visual graphing and rendering application",
+      "status": "existing-repository"
+    },
+    {
+      "id": "cvc",
+      "name": "Cryptic Computational Core",
+      "repository": "https://github.com/Azazeleous/CVC",
+      "role": "Computational core and application runtime",
+      "status": "existing-repository"
+    },
+    {
+      "id": "the-mint",
+      "name": "The Mint",
+      "repository": "https://github.com/Azazeleous/The-Mint",
+      "role": "Minting, cryptographic, and asset workflows",
+      "status": "existing-repository"
+    },
+    {
+      "id": "nexus-forensic-lineage",
+      "name": "Nexus Forensic Lineage",
+      "repository": "https://github.com/Azazeleous/A-Space-Above-The-Clouds",
+      "role": "Read-only forensic lineage and IRDatabase ERD workbench",
+      "status": "existing-repository"
     }
   ],
   "environments": [
@@ -68,5 +166,10 @@
     "Local API binds to loopback by default; remote access requires an authenticated encrypted tunnel and explicit configuration.",
     "Treat telemetry and model outputs as untrusted until schema-validated and reviewed.",
     "Mark each integration planned, configured, healthy, degraded, or disabled based on checks."
-  ]
+  ],
+  "private_project_scope": {
+    "recipient_count": 6,
+    "source_of_truth": "https://github.com/Azazeleous/CRYPTIC/blob/main/config/nexus-project-scope.json",
+    "identity_policy": "Private repository names are resolved only inside authenticated workflow execution."
+  }
 }
