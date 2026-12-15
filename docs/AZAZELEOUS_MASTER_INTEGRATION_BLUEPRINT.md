@@ -106,3 +106,28 @@ curl http://127.0.0.1:6080/health
 The bridge is local-only and intentionally does not yet relay data between devices. The Windows browser terminal, full three-region compositor, authenticated remote transport, model container runtime, live sensor adapters, Azure DevOps workers, and audio/media adapters still require implementation and acceptance testing. Existing specialist repositories are linked as sources of truth; their full contents have not been copied into this repository.
 ---
 **The Architect / Nexus / Cryptic News LLC / Project: The Nexus Generation: GaiaSSoul / SERIES: The Nexus of Gaia / ID: 137451921129154222|040592|433855274**
+
+
+## Project-wide mesh and repository integration
+
+The master integration spine now maintains the public project and workflow registries in `ecosystem/PROJECT_REGISTRY.json` and `ecosystem/WORKFLOW_REGISTRY.json`.
+
+The CRYPTIC publisher uses the versioned project-scope manifest at `config/nexus-project-scope.json` and currently addresses 24 first-party recipient repositories: 18 public recipients and six private recipients. Private repository names are represented by numeric repository IDs in the public manifest and are resolved only during authenticated workflow execution.
+
+Each recipient has a receipt-only `nexus-mesh/2` receiver. Receivers validate the event envelope, lattice address, and integrity fields, then publish a workflow artifact receipt. They do not merge source code, rewrite repository history, or promote a deployment.
+
+The integration boundary is shared contracts, versioned interfaces, registry entries, and independently verifiable receipts. Specialist repositories remain independently versioned sources of truth. Cross-repository source changes require a reviewed pull request and successful target-specific checks; transport acceptance is not a source merge or production verification.
+
+### Activation gate
+
+The sender and receiver workflows are committed, and the source repository's CI and production-gate checks have passed. Cross-repository transport remains inactive until the required owner-scoped GitHub Actions secrets are configured:
+
+- `NEXUS_MESH_TOKEN_AZAZELEOUS`
+- `NEXUS_MESH_TOKEN_MACHACKABOOK`
+- `NEXUS_MESH_TOKEN_NEXUSCRYPTIC`
+
+The latest observed sender run found these credentials empty and skipped dispatch. No receiver execution or receipt artifact is claimed until a live run proves it.
+
+### Historical reference
+
+`GAIA-Genesis-v12` remains a historical target marked `historical-target-unverified` in the project registry. It was not found in the connected repository inventory or repository search, so it is not treated as a live mesh participant until its repository identity is recovered.
