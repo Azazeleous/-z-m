@@ -130,6 +130,44 @@
       ],
       "approval": "required-before-write",
       "risk": "medium"
+    },
+    {
+      "id": "nexus-project-mesh",
+      "name": "NEXUS Lattice Project Mesh",
+      "projects": [
+        "nested-oracle",
+        "omni-kernel",
+        "cryptic",
+        "gaia-generation",
+        "nexus-generation",
+        "nexus-core",
+        "continuity-sync",
+        "nexus-living-runtime",
+        "nexus-protocol",
+        "nexus-ledger",
+        "golden-atlas",
+        "ncbre-provenance",
+        "welcome-sentience-fork",
+        "graphing",
+        "cvc",
+        "the-mint",
+        "nexus-forensic-lineage",
+        "geocore-tone",
+        "welcome-sentience"
+      ],
+      "targets": [
+        "github-repositories"
+      ],
+      "trigger": "successful-cryptic-ci-or-manual-workflow_dispatch",
+      "steps": [
+        "load the versioned project scope manifest",
+        "publish lattice-addressed repository_dispatch events",
+        "validate each receiver envelope and publish its receipt artifact",
+        "record accepted, failed, and skipped outcomes per repository",
+        "keep source-code merges separate from transport and require target checks plus review"
+      ],
+      "approval": "owner-scoped credentials required; human review required before source-code merges",
+      "risk": "medium"
     }
   ],
   "policy": "Workflow definitions are declarative. A workflow is not considered operational until its executor, permissions, and acceptance tests exist."
