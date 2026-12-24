@@ -12,3 +12,6 @@ __all__ = [
     "make_xor_stage", "make_rotate_stage", "make_lane_permutation_stage",
     "inverse32", "recover_seed32", "target_mask_256", "roundtrip_verify",
 ]
+
+from .engine import InverseAdmission, admit_inverse, admit_stage
+__all__ += ["InverseAdmission", "admit_inverse", "admit_stage"]
