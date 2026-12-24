@@ -83,3 +83,4 @@ The affine-XOR inverse/admission primitive has additive, behaviorally aligned pa
 - [NEXUS NCBRE](https://github.com/Azazeleous/nexus-ncbre-provenance-ledger-): `src/nexus_ncbre/carrytrace.py`, exported by `src/nexus_ncbre/__init__.py`; reference tests in `tests/test_carrytrace_inverse.py`. Source commit: `b4acd418a1b0e6d69b5019fe38c7a6cad536fb0f845bbf1fd1bd200aac11c8f2`; test commit: `a460075089afa1104a0c1cd5269cc1b88bb1c688014df3fbbc43a514cda2cf8a`.
 
 The central CARRYTRACE implementation remains the canonical mathematical reference. These local package surfaces are additive adapters, not separate definitions of SHA-256d. They are not inserted into consensus-critical header or nonce bytes. CI execution, target-device execution, and Cloudflare deployment remain separate evidence gates and are not implied by source commits.
+
