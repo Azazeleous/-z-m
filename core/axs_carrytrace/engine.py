@@ -231,3 +231,48 @@ def admit_stage(stage: Stage, *, parameters_preserved: bool,
         verification_passed=verification_passed,
         evidence={"stage": stage.name, **(evidence or {})}
     )
+
+
+def synthesize_affine_xor_inverse(a: int, b: int, k: int):
+    """Synthesize exact scalar inverse for y=((x*a+b) mod 2^32) XOR k.
+
+    The inverse exists on all uint32 values iff a is odd. The returned
+    callables close over the normalized parameters; callers should retain
+    those parameters in provenance/evidence when registering the stage.
+    """
+    a &= MASK32
+    b &= MASK32
+    k &= MASK32
+    a_inv = inverse32(a)
+
+    def forward(x: int) -> int:
+        x = int(x) & MASK32
+        return (((x * a) + b) & MASK32) ^ k
+
+    def inverse(y: int) -> int:
+        y = int(y) & MASK32
+        unmasked = (y ^ k) & MASK32
+        return ((unmasked - b) * a_inv) & MASK32
+
+    return forward, inverse
+
+
+def verify_inverse(forward: Callable[[int], int],
+                   inverse: Callable[[int], int],
+                   samples: Sequence[int]) -> dict:
+    """Return explicit round-trip records for scalar uint32 samples."""
+    results = []
+    for original in samples:
+        original = int(original) & MASK32
+        transformed = forward(original)
+        recovered = inverse(transformed)
+        results.append({
+            "original": original,
+            "transformed": transformed,
+            "recovered": recovered,
+            "verified": recovered == original,
+        })
+    return {
+        "passed": all(record["verified"] for record in results),
+        "samples": results,
+    }
