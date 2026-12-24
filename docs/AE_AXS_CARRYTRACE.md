@@ -79,7 +79,7 @@ The new tests/test_affine_xor_inverse.py checks the five reference vectors, even
 
 The affine-XOR inverse/admission primitive has additive, behaviorally aligned package surfaces in:
 
-- [CRYPTIC](https://github.com/Azazeleous/CRYPTIC): `src/mining/carrytrace.py`, exported by `src/mining/__init__.py`; reference tests in `tests/test_carrytrace_inverse.py`. Source commit: `ba63ffc820b82cd7b1aaad89d1c98297cd711123`; test commit: `3f679396f26690704fb74adba257f92759ed8085`.
+- [CRYPTIC](https://github.com/Azazeleous/CRYPTIC): `src/mining/carrytrace.py`, exported by `src/mining/__init__.py`; reference tests in `tests/test_carrytrace_inverse.py`. Source commit: `ba63ffc820b82cd7b1aaad89d1c98297cd711123`; mining-receipt integration: `a1e4ee6f5ba2e83b68231aefb9d3ba59477628a4`; test commit: `515b6a39cd4f7fc5e4ff02e59dbacdfa3cfc95db`.
 - [NEXUS NCBRE](https://github.com/Azazeleous/nexus-ncbre-provenance-ledger-): `src/nexus_ncbre/carrytrace.py`, exported by `src/nexus_ncbre/__init__.py`; reference tests in `tests/test_carrytrace_inverse.py`. Source commit: `b4acd418a1b0e6d69b5019fe38c7a6cad536fb0f845bbf1fd1bd200aac11c8f2`; test commit: `a460075089afa1104a0c1cd5269cc1b88bb1c688014df3fbbc43a514cda2cf8a`.
 
 The central CARRYTRACE implementation remains the canonical mathematical reference. These local package surfaces are additive adapters, not separate definitions of SHA-256d. They are not inserted into consensus-critical header or nonce bytes. CI execution, target-device execution, and Cloudflare deployment remain separate evidence gates and are not implied by source commits.
