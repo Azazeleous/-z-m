@@ -60,3 +60,16 @@ Every inverse must satisfy the four-part admission predicate:
 - **V — Verification:** pass independent round-trip or differential verification against the original input.
 
 All four gates are mandatory. A failed B gate is REJECTED_NON_BIJECTIVE. Other failed or incomplete gates produce HOLD_INCOMPLETE_PROOF. Neither state is eligible for reverse-execution promotion. The admission receipt records gate values and supplied evidence; it does not claim a cryptographic signature or immutable storage unless a separate signing/ledger system verifies that property.
+
+
+## Scalar affine-XOR inverse synthesizer
+
+The function synthesize_affine_xor_inverse(a, b, k) returns forward and inverse callables for
+
+\[
+F(x)=((ax+b)\bmod 2^{32})\oplus k.
+\]
+
+The synthesizer normalizes all parameters to uint32 and rejects an even multiplier because it has no unique multiplicative inverse modulo 2^32. For odd a, the inverse removes the XOR mask, subtracts b, and multiplies by a inverse modulo 2^32. The verify_inverse function emits per-sample original/transformed/recovered records and an aggregate pass flag.
+
+The new tests/test_affine_xor_inverse.py checks the five reference vectors, even-multiplier rejection, uint32 parameter normalization, and integration of the verification result into the four-gate admission receipt. Sample round trips are executable evidence for V; the odd-multiplier modular argument establishes B over the full declared uint32 domain. P and D remain explicit admission assertions and must be backed by retained parameters and operation-order evidence.
