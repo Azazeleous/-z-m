@@ -73,3 +73,13 @@ F(x)=((ax+b)\bmod 2^{32})\oplus k.
 The synthesizer normalizes all parameters to uint32 and rejects an even multiplier because it has no unique multiplicative inverse modulo 2^32. For odd a, the inverse removes the XOR mask, subtracts b, and multiplies by a inverse modulo 2^32. The verify_inverse function emits per-sample original/transformed/recovered records and an aggregate pass flag.
 
 The new tests/test_affine_xor_inverse.py checks the five reference vectors, even-multiplier rejection, uint32 parameter normalization, and integration of the verification result into the four-gate admission receipt. Sample round trips are executable evidence for V; the odd-multiplier modular argument establishes B over the full declared uint32 domain. P and D remain explicit admission assertions and must be backed by retained parameters and operation-order evidence.
+
+
+## Mining-system adoption register
+
+The affine-XOR inverse/admission primitive has additive, behaviorally aligned package surfaces in:
+
+- [CRYPTIC](https://github.com/Azazeleous/CRYPTIC): `src/mining/carrytrace.py`, exported by `src/mining/__init__.py`; reference tests in `tests/test_carrytrace_inverse.py`. Source commit: `ba63ffc820b82cd7b1aaad89d1c98297cd711123`; test commit: `3f679396f26690704fb74adba257f92759ed8085`.
+- [NEXUS NCBRE](https://github.com/Azazeleous/nexus-ncbre-provenance-ledger-): `src/nexus_ncbre/carrytrace.py`, exported by `src/nexus_ncbre/__init__.py`; reference tests in `tests/test_carrytrace_inverse.py`. Source commit: `b4acd418a1b0e6d69b5019fe38c7a6cad536fb0f845bbf1fd1bd200aac11c8f2`; test commit: `a460075089afa1104a0c1cd5269cc1b88bb1c688014df3fbbc43a514cda2cf8a`.
+
+The central CARRYTRACE implementation remains the canonical mathematical reference. These local package surfaces are additive adapters, not separate definitions of SHA-256d. They are not inserted into consensus-critical header or nonce bytes. CI execution, target-device execution, and Cloudflare deployment remain separate evidence gates and are not implied by source commits.
