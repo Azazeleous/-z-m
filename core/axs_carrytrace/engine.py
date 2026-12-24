@@ -179,3 +179,55 @@ def expand_seeds(seeds: np.ndarray) -> np.ndarray:
         for lane in range(LANES):
             out[:,lane] ^= s * U32(104729 + lane*34)
     return out
+
+from dataclasses import asdict, dataclass
+from typing import Any
+
+@dataclass(frozen=True)
+class InverseAdmission:
+    """Four-gate contract for admitting an inverse into reverse execution."""
+    B: bool
+    P: bool
+    D: bool
+    V: bool
+    evidence: dict[str, Any]
+
+    @property
+    def admitted(self) -> bool:
+        return self.B and self.P and self.D and self.V
+
+    @property
+    def status(self) -> str:
+        if self.admitted:
+            return "ADMITTED"
+        if not self.B:
+            return "REJECTED_NON_BIJECTIVE"
+        return "HOLD_INCOMPLETE_PROOF"
+
+    def receipt(self) -> dict[str, Any]:
+        return {**asdict(self), "admitted": self.admitted, "status": self.status}
+
+
+def admit_inverse(*, bijective: bool, parameters_preserved: bool,
+                  dependencies_preserved: bool, verification_passed: bool,
+                  evidence: dict[str, Any] | None = None) -> InverseAdmission:
+    """Evaluate ADMIT(F^-1) = B AND P AND D AND V."""
+    gates = (bijective, parameters_preserved, dependencies_preserved, verification_passed)
+    if any(type(v) is not bool for v in gates):
+        raise TypeError("all four admission gates must be explicit booleans")
+    return InverseAdmission(
+        B=bijective, P=parameters_preserved, D=dependencies_preserved,
+        V=verification_passed, evidence=dict(evidence or {})
+    )
+
+
+def admit_stage(stage: Stage, *, parameters_preserved: bool,
+                dependencies_preserved: bool, verification_passed: bool,
+                evidence: dict[str, Any] | None = None) -> InverseAdmission:
+    return admit_inverse(
+        bijective=stage.bijective,
+        parameters_preserved=parameters_preserved,
+        dependencies_preserved=dependencies_preserved,
+        verification_passed=verification_passed,
+        evidence={"stage": stage.name, **(evidence or {})}
+    )
