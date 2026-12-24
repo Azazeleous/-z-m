@@ -1,0 +1,47 @@
+# AE.AXS.CARRYTRACE — Reversible Arithmetic Intelligence
+
+**Status:** additive research implementation; testable Python reference engine.  
+**Branch:** `main`  
+**Scope:** explicit bijections over eight 32-bit lanes.
+
+## Contract
+
+CARRYTRACE admits an inverse only when the operation is bijective over its stated domain and all parameters needed by the inverse are retained. A stage records its name, domain, inverse, and preconditions. Reverse execution applies stages in reverse order and verifies exact equality with the original state.
+
+## Arithmetic domains
+
+- In \(\mathbb Z/2^{32}\mathbb Z\), addition by a known constant is inverted by subtraction.
+- Multiplication has a unique inverse exactly when the multiplier is odd.
+- XOR masks and fixed rotations are bijections.
+- Lane permutations require a permutation; a stride must be coprime to lane count.
+- In a prime field \(\mathbb F_P\), every nonzero multiplier has an inverse. This implementation deliberately does not silently coerce binary-ring values into a prime field; a future field module must specify encoding and range semantics.
+
+## Carry telemetry
+
+`carry_trace_add32` emits carry bits \(c_0\ldots c_{32}\) for diagnostic inspection. The carry trace is not needed to invert a known modular addition and does not recover an unknown operand from a sum. The exact inverse still requires the addend.
+
+## Eight-lane ARX cascade
+
+The forward cascade updates lanes sequentially. Its inverse walks the lane indices in reverse, so each dependency is read in the state in which it was used during the forward pass. Round constants and step values are parameters and must match exactly.
+
+## Seed mapping
+
+The included `expand_seeds` maps a uint32 seed to eight lanes. Lane zero can be inverted because its multiplier (104729) is odd. Recovery is specific to this mapping; it is not generic inversion of a 256-bit digest.
+
+## Target sieve
+
+`target_mask_256` performs a lexicographic unsigned comparison of all eight words in big-endian order. A threshold on lane zero alone is not a 256-bit proof-of-work target check.
+
+## Explicit non-goals
+
+This engine is not SHA-256, does not implement SHA-256 compression, does not invert SHA-256, does not increase cryptographic preimage probability, and does not claim a mining speedup. Its value is exact reverse execution, diagnostics, deterministic traversal support, and auditable recovery of transformations that were designed to be bijective.
+
+## Test
+
+Run from repository root:
+
+```sh
+python -m unittest discover -s tests -v
+```
+
+Requires NumPy. The tests cover carry telemetry, odd/even multiplier behavior, affine-XOR inversion, eight-lane ARX round trips, seed recovery, and full-width target comparison.
