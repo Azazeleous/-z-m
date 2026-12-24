@@ -13,5 +13,5 @@ __all__ = [
     "inverse32", "recover_seed32", "target_mask_256", "roundtrip_verify",
 ]
 
-from .engine import InverseAdmission, admit_inverse, admit_stage
-__all__ += ["InverseAdmission", "admit_inverse", "admit_stage"]
+from .engine import (InverseAdmission, admit_inverse, admit_stage,\n                     synthesize_affine_xor_inverse, verify_inverse)
+__all__ += ["InverseAdmission", "admit_inverse", "admit_stage",\n            "synthesize_affine_xor_inverse", "verify_inverse"]
