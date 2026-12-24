@@ -45,3 +45,18 @@ python -m unittest discover -s tests -v
 ```
 
 Requires NumPy. The tests cover carry telemetry, odd/even multiplier behavior, affine-XOR inversion, eight-lane ARX round trips, seed recovery, and full-width target comparison.
+
+## Inverse admission gate
+
+Every inverse must satisfy the four-part admission predicate:
+
+\[
+\operatorname{ADMIT}(F^{-1}) = B \land P \land D \land V
+\]
+
+- **B — Bijectivity:** prove the forward operation is one-to-one and onto on its declared domain (or prove a valid inverse for a declared restricted domain).
+- **P — Parameters:** preserve and bind every key, constant, modulus, round number, seed, and configuration value required by the inverse.
+- **D — Dependencies:** preserve operation order, lane dependencies, domain/encoding conversions, and state needed by reverse execution.
+- **V — Verification:** pass independent round-trip or differential verification against the original input.
+
+All four gates are mandatory. A failed B gate is REJECTED_NON_BIJECTIVE. Other failed or incomplete gates produce HOLD_INCOMPLETE_PROOF. Neither state is eligible for reverse-execution promotion. The admission receipt records gate values and supplied evidence; it does not claim a cryptographic signature or immutable storage unless a separate signing/ledger system verifies that property.
