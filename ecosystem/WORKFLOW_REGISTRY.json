@@ -168,6 +168,37 @@
       ],
       "approval": "owner-scoped credentials required; human review required before source-code merges",
       "risk": "medium"
+    },
+    {
+      "id": "lineage-reconciliation",
+      "name": "GAIA Lineage Reconciliation",
+      "projects": [
+        "nested-oracle",
+        "cryptic",
+        "graphing",
+        "ncbre-provenance",
+        "nexus-sentinel-ledger",
+        "project-nexuscryptic",
+        "sovereign-operating-system",
+        "cvc"
+      ],
+      "targets": [
+        "github-repositories"
+      ],
+      "trigger": "manual",
+      "steps": [
+        "resolve each repository's canonical owner, default branch, and pinned commit SHA",
+        "classify each artifact as canonical implementation, adapter, visual shell, historical reference, or unverified claim",
+        "compare schemas and full source paths without copying specialist code",
+        "verify exact TDOC and ledger artifacts by content hash and signature; quarantine unresolved references",
+        "run target-specific contract, integrity, and security tests",
+        "publish per-repository evidence receipts and a consolidated lineage report",
+        "open reviewed pull requests for approved adapter, registry, or contract changes"
+      ],
+      "approval": "required-before-any-write; human review required before source merges or deployment",
+      "risk": "high",
+      "status": "planned",
+      "acceptance": "Every source is pinned; no unresolved reference is marked integrated; no aggregate status hides a failing child repository."
     }
   ],
   "policy": "Workflow definitions are declarative. A workflow is not considered operational until its executor, permissions, and acceptance tests exist."

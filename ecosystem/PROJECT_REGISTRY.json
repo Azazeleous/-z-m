@@ -143,6 +143,27 @@
       "repository": "https://github.com/Azazeleous/A-Space-Above-The-Clouds",
       "role": "Read-only forensic lineage and IRDatabase ERD workbench",
       "status": "existing-repository"
+    },
+    {
+      "id": "nexus-sentinel-ledger",
+      "name": "NEXUS Sentinel Ledger",
+      "repository": "https://github.com/machackabook/NEXUS-SENTINEL-LEDGER",
+      "role": "Append-only continuity claim surface, TDOC wrapper lineage, and remedy verification gates",
+      "status": "existing-repository"
+    },
+    {
+      "id": "project-nexuscryptic",
+      "name": "Project NexusCryptic",
+      "repository": "https://github.com/machackabook/Project-NexusCryptic",
+      "role": "ADAM admission contract and orchestration continuity source",
+      "status": "existing-repository"
+    },
+    {
+      "id": "sovereign-operating-system",
+      "name": "Sovereign Operating System",
+      "repository": "https://github.com/machackabook/Sovereign-Operating-System",
+      "role": "Historical UI and manifest reference carrying a TDOC-9901 label; not authoritative ledger evidence until the original TDOC payload is recovered",
+      "status": "historical-reference-unverified"
     }
   ],
   "environments": [
