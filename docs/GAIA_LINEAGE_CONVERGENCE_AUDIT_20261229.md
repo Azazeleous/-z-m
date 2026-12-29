@@ -18,6 +18,7 @@ The present investigation found useful canonical components, but it did **not** 
 | [Azazeleous/-z-m](https://github.com/Azazeleous/-z-m) | `5af9d70f3dc9471d881145d5cc1a7f715dc8da22` | Master profile, project/workflow registries, loopback NEXUS bridge, Windows and Termux bootstrap, integration blueprint | Master spine documented and implemented; cross-device relay remains gated |
 | [Azazeleous/CRYPTIC](https://github.com/Azazeleous/CRYPTIC) | `3f0336db69bfa5155c562caafd81f11352c1dfd1` | Canonical provenance, ingestion, verification, scoped extension trust, and mesh publisher/project scope | Specialist source; adapter/mesh activation is separately gated |
 | [Azazeleous/Graphing](https://github.com/Azazeleous/Graphing) | `fa27027f2c7c66d48f2f51e76de0fa848349247d` | Visual graphing/rendering application | GitHub source and current AI Studio workspace require reconciliation |
+| [Azazeleous/CVC](https://github.com/Azazeleous/CVC) | `5136ff6e0d72489f5fbeb0bb2ec6759185af7c1d` | Computational/visual runtime, Oasis/Pearl package, local multi-scheme PoW experiment | Specialist compute/visual source; not a Bitcoin consensus miner |
 | [Azazeleous/nexus-ncbre-provenance-ledger-](https://github.com/Azazeleous/nexus-ncbre-provenance-ledger-) | `3ef23cdd9e2b84e6ec5aa0d3e4cfb54956dd80f273a74eba6ad0224bcb07ec90` | Bitcoin-specific SHA-256d work observation, bounded nonce lanes, target comparison, and hash-linked provenance | Strongest current Bitcoin verification boundary; complete block assembly and production payouts are not claimed |
 | [machackabook/NEXUS-SENTINEL-LEDGER](https://github.com/machackabook/NEXUS-SENTINEL-LEDGER) | `bfa9fac294baf72fa11a3bf0c1a2e9e8320eded6` | Append-only continuity claims, TDOC wrapper v8/v9, remedy and promotion gates | Canonical Sentinel claim surface; its current `ledger.appendonly` contains TDOC entries 1–9, not TDOC-9901 |
 | [machackabook/Project-NexusCryptic](https://github.com/machackabook/Project-NexusCryptic) | README observed on `main` | ADAM admission contract / orchestration continuity source | Specialist reference; pin exact source revision before adapter work |
@@ -60,7 +61,15 @@ Its current documentation explicitly leaves complete coinbase/transaction/merkle
 
 Sentinel may validate and append NCBRE receipt envelopes. The Sentinel NCBRE contract prohibits a mining alert from directly invoking remediation, shell, package-manager, device, or network mutation functions.
 
-### 3.5 Boundary Summation Core
+### 3.5 CVC compute and Oasis source
+
+The connected GitHub inventory includes `Azazeleous/CVC`. Its `src/modules/ProofOfWorkMiningEngine.ts` is a local in-memory chain supporting `totient-prime`, single `sha256`, `algebraic-tensor`, and `blake2b-merkle` schemes. It uses a leading-zero prefix difficulty, a synthetic genesis payload/hash, and a bounded local nonce loop. It does not construct Bitcoin's 80-byte header, perform SHA-256d, decode nBits, query a Bitcoin node, or submit a complete block. Treat it as a research/visual compute engine, not the Bitcoin consensus boundary.
+
+The same repository's `PearlOasisPackage.ts` lists archive assets with hard-coded `crcVerified: true` flags and entry counts. Those declarations are not proof that the referenced archives were opened and CRC-checked. `NexusNodeTunnelBus.ts` maintains in-memory orb/bead state and builds data-URL panels; the `postMessage('*')` call shown in its generated panel is not an authenticated secure tunnel. These components can be adapted as visualization and local messaging features only after explicit contract, origin, and archive-integrity tests.
+
+The Google AI Studio tab titled **Universal Factorial Lattice Co** could not be read through the connected browser permissions in this session. CVC is a related repository discovered in GitHub, but its identity as that exact AI Studio project remains unconfirmed.
+
+### 3.6 Boundary Summation Core
 
 The supplied HTML is a visual boundary/summation panel, not a runtime integration. Its external stylesheet/script URLs point at the generic `https://jsdelivr.net` root rather than concrete KaTeX assets, so `renderMathInElement` is not guaranteed to exist. The weight normalizer returns a vector summing to (M) only when the clamped input sum is nonzero and (M) is valid. The skew-order statements require additional distribution assumptions; a floor or ceiling alone does not prove mode/median/mean ordering.
 
