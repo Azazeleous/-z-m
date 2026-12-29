@@ -179,7 +179,8 @@
         "ncbre-provenance",
         "nexus-sentinel-ledger",
         "project-nexuscryptic",
-        "sovereign-operating-system"
+        "sovereign-operating-system",
+        "cvc"
       ],
       "targets": [
         "github-repositories"
